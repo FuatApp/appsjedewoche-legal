@@ -21,7 +21,8 @@
   <p>Fangbuch ist „privacy by design". Deine Fänge (Fischart, Gewässer, Maße, Fotos, Notizen)
   werden <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert (Apple SwiftData). Wir
   betreiben keine eigenen Server und übertragen diese Inhalte nicht an uns. Es ist <strong>kein Konto</strong>
-  erforderlich, und es gibt <strong>keine Werbung</strong>.</p>
+  erforderlich. Die Gratisversion zeigt ab Version 1.2 ein Werbebanner (Abschnitt 5); an den Werbepartner
+  gehen dabei <strong>keine</strong> Fänge, Gewässer, Fotos oder Angler- und Vereinsangaben.</p>
 
   <h2>3. Kamera (Fang-Fotos)</h2>
   <p>Wenn du einem Fang ein Foto hinzufügst, wird die Kamera genutzt. Die Fotos werden <strong>ausschließlich
@@ -34,8 +35,27 @@
   StoreKit geprüft — es sind <strong>keine weiteren Dienstleister</strong> beteiligt und wir erhalten keine
   personenbezogenen Kaufdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</p>
 
-  <h2>5. Kein Tracking / keine Analyse</h2>
-  <p>Fangbuch enthält keine Werbe-Netzwerke und kein App-Tracking im Sinne des App-Tracking-Transparency-Frameworks.</p>
+  <h2>5. Werbung in der Gratisversion (Unity LevelPlay)</h2>
+  <p><strong>Wer:</strong> Unity Technologies bzw. ironSource Mobile Ltd. (Unity-Konzern) mit dem Dienst
+  Unity LevelPlay. Als Werbenetzwerk ist nur „ironSource Ads“ eingeschaltet.</p>
+  <p><strong>Wo:</strong> ein Banner (320×50) am unteren Rand der Fangliste und der Statistik. Kein Banner im
+  Onboarding, im Kauf-Fenster, beim Kauf, beim Erfassen eines Fangs, beim Export oder in den Einstellungen.
+  Wer Fangbuch Pro abonniert hat (auch nach „Käufe wiederherstellen“), sieht keine Werbung; das Werbe-SDK
+  wird dann gar nicht gestartet.</p>
+  <p><strong>Wann:</strong> Das SDK startet erst, nachdem du die Frage am Werbeplatz beantwortet hast.
+  „Ja, erlauben“ bedeutet personalisierte Werbung; erst dann fragt iOS nach der Tracking-Erlaubnis (App-Tracking-Transparenz).
+  „Nein, neutral bleiben“ bedeutet Werbung ohne Werbe-ID. Du kannst die Wahl jederzeit unter
+  Einstellungen &gt; „Werbung in der Gratisversion“ ändern; die Tracking-Erlaubnis widerrufst du in den iOS-Einstellungen.</p>
+  <p><strong>Welche Daten:</strong> eine Geräte-Kennung (die Werbe-ID/IDFA nur mit deiner Tracking-Erlaubnis,
+  sonst die Hersteller-Kennung IDFV), die IP-Adresse (zur groben Regionsbestimmung), Geräte- und Systemangaben,
+  Angaben zur Interaktion mit Anzeigen und Leistungsdaten des SDK. Nach Angaben von Unity werden diese Daten nicht
+  mit deiner Identität verknüpft. Sie gehen an Unity/ironSource und können dabei in Länder außerhalb des EWR
+  (z. B. USA, Israel) übermittelt werden. Fangbuch nutzt keinen Standort; deine Fänge, Gewässer, Ausflüge,
+  Regeln, Fotos sowie Name, Verein und Mitgliedsnummer werden nie an das SDK übergeben.</p>
+  <p><strong>Zweck und Rechtsgrundlage:</strong> Finanzierung der Gratisversion durch Werbung; deine Einwilligung
+  nach Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.</p>
+  <p><strong>Mehr dazu:</strong> <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Datenschutzhinweise von Unity</a>.</p>
+  <p>Eine eigene Analyse oder ein eigenes Tracking durch uns gibt es nicht.</p>
 
   <h2>6. Deine Rechte</h2>
   <p>Du hast nach DSGVO Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit.
@@ -59,7 +79,8 @@
   <h2>2. Principle: your data stays on your device</h2>
   <p>Fangbuch is privacy by design. Your catches (species, waters, measurements, photos, notes) are stored
   <strong>only locally on your device</strong> (Apple SwiftData). We run no servers of our own and do not
-  transmit this content to us. <strong>No account</strong> is required and there are <strong>no ads</strong>.</p>
+  transmit this content to us. <strong>No account</strong> is required. From version 1.2 the free version shows an
+  ad banner (section 5); <strong>no</strong> catches, waters, photos or angler/club details are passed to the ad partner.</p>
 
   <h2>3. Camera (catch photos)</h2>
   <p>When you add a photo to a catch, the camera is used. Photos are stored <strong>only locally on your
@@ -72,8 +93,26 @@
   StoreKit — <strong>no additional service providers</strong> are involved and we receive no personal
   purchase data. Legal basis: Art. 6(1)(b) GDPR (performance of a contract).</p>
 
-  <h2>5. No tracking / no analytics</h2>
-  <p>Fangbuch contains no ad networks and no app tracking under Apple's App Tracking Transparency framework.</p>
+  <h2>5. Ads in the free version (Unity LevelPlay)</h2>
+  <p><strong>Who:</strong> Unity Technologies / ironSource Mobile Ltd. (Unity group) with the Unity LevelPlay
+  service. The only ad network switched on is “ironSource Ads”.</p>
+  <p><strong>Where:</strong> one banner (320×50) at the bottom of the catch list and the statistics. No banner in
+  onboarding, on the unlock screen, during a purchase, while logging a catch, during export or in Settings.
+  Fangbuch Pro subscribers (also after “Restore purchases”) see no ads; the ad SDK is not started at all.</p>
+  <p><strong>When:</strong> the SDK starts only after you answer the question in the banner space. “Yes, allow”
+  means personalised ads; only then does iOS ask for tracking permission (App Tracking Transparency). “No, keep it
+  neutral” means ads without the advertising ID. You can change your choice anytime under Settings &gt; “Ads in the
+  free version”; tracking permission can be withdrawn in iOS Settings.</p>
+  <p><strong>Which data:</strong> a device identifier (the advertising ID/IDFA only with your tracking permission,
+  otherwise the vendor identifier IDFV), the IP address (for a rough region), device and system details, data
+  about your interaction with ads and SDK performance data. According to Unity this data is not linked to your
+  identity. It goes to Unity/ironSource and may be transferred to countries outside the EEA (e.g. the USA, Israel).
+  Fangbuch does not use your location; your catches, waters, trips, rules, photos and your name, club and member
+  number are never passed to the SDK.</p>
+  <p><strong>Purpose and legal basis:</strong> funding the free version through advertising; your consent under
+  Art. 6(1)(a) GDPR and § 25(1) TDDDG (German ePrivacy rules).</p>
+  <p><strong>More:</strong> <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity privacy policy</a>.</p>
+  <p>We run no analytics or tracking of our own.</p>
 
   <h2>6. Your rights</h2>
   <p>Under the GDPR you have rights to access, rectification, erasure, restriction and portability. As your
@@ -86,7 +125,7 @@
   <h2>8. Changes</h2>
   <p>We may update this policy; the current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-07-07 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-11-13 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>

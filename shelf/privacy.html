@@ -21,7 +21,7 @@
   <p>Shelf ist „privacy by design". Deine Lese-Daten (Bücher, Lese-Sessions, Bewertungen, Fortschritt)
   werden <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert (Apple SwiftData). Wir
   betreiben keine eigenen Server und übertragen diese Inhalte nicht an uns. Es ist <strong>kein Konto</strong>
-  erforderlich, und es gibt <strong>keine Werbung</strong>.</p>
+  erforderlich. Einzige Ausnahme von diesem Grundsatz ist die Werbung in der kostenlosen Version (Abschnitt 6).</p>
 
   <h2>3. Kamera (Barcode-Scan)</h2>
   <p>Wenn du ein Buch per Barcode hinzufügst, wird die Kamera genutzt, um den Code <strong>direkt auf dem
@@ -37,8 +37,30 @@
   <p>Das Home-Screen-Widget liest eine lokale Zusammenfassung (z. B. Streak, Buchanzahl) aus einem
   geräteinternen geteilten Speicher (App Group). Diese Daten verlassen das Gerät nicht.</p>
 
-  <h2>6. Kein Tracking / keine Analyse</h2>
-  <p>Shelf enthält keine Werbe-Netzwerke und kein App-Tracking im Sinne des App-Tracking-Transparency-Frameworks.</p>
+  <h2>6. Werbung in der kostenlosen Version</h2>
+  <p>Seit Version 1.1 zeigt die kostenlose Version von Shelf ein kleines Werbebanner (unten in Bibliothek und
+  Statistik). Dafür nutzen wir das SDK <strong>Unity LevelPlay</strong> (Anbieter: ironSource Mobile Ltd.,
+  ein Unternehmen von Unity Technologies; Netzwerk: ironSource Ads). <strong>Shelf Pro ist werbefrei</strong>:
+  Bei einem aktiven Abo – auch nach „Käufe wiederherstellen“ – wird das Werbe-SDK gar nicht gestartet.</p>
+  <ul>
+    <li><strong>Erst fragen, dann laden:</strong> Bevor das SDK startet, fragt Shelf am Werbeplatz, ob die Anzeigen
+        zu deinen Interessen passen dürfen. Nur wenn du „Passend zu mir“ wählst, fragt iOS zusätzlich nach der
+        Tracking-Erlaubnis (App-Tracking-Transparenz).</li>
+    <li><strong>Welche Daten:</strong> Zur Auslieferung und Abrechnung verarbeitet Unity LevelPlay Geräte- und
+        Werbedaten: IP-Adresse, Gerätetyp und Betriebssystem, Sprache, die werbebezogene Geräte-ID (IDFV; die
+        Werbe-ID IDFA nur mit deiner Tracking-Erlaubnis), Interaktionen mit Anzeigen (Einblendung, Klick) sowie
+        Leistungsdaten. Deine Lese-Daten (Bücher, Sessions, Bewertungen) werden <strong>nicht</strong> übertragen.</li>
+    <li><strong>Rechtsgrundlage:</strong> Personalisierte Werbung nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a
+        DSGVO, § 25 Abs. 1 TDDDG). Allgemeine, nicht personalisierte Werbung zur Finanzierung der kostenlosen
+        Version auf Grundlage unseres berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO, § 25 Abs. 2 TDDDG).</li>
+    <li><strong>Widerruf:</strong> In der App unter Einstellungen &gt; Werbung (Schalter „Werbung nach meinen
+        Interessen“) sowie in den iOS-Einstellungen unter Datenschutz &gt; Tracking. Mit Shelf Pro entfällt die
+        Werbung ganz.</li>
+    <li><strong>Drittlandübermittlung:</strong> Unity kann Daten in die USA übermitteln; Grundlage sind die
+        EU-Standardvertragsklauseln bzw. das EU-US Data Privacy Framework. Details:
+        <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Datenschutzerklärung von Unity</a>.</li>
+  </ul>
+  <p>Darüber hinaus enthält Shelf keine Analyse-Werkzeuge.</p>
 
   <h2>7. Deine Rechte</h2>
   <p>Du hast nach DSGVO Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit.
@@ -62,7 +84,8 @@
   <h2>2. Principle: your data stays on your device</h2>
   <p>Shelf is privacy by design. Your reading data (books, sessions, ratings, progress) is stored
   <strong>only locally on your device</strong> (Apple SwiftData). We run no servers of our own and do not
-  transmit this content to us. <strong>No account</strong> is required and there are <strong>no ads</strong>.</p>
+  transmit this content to us. <strong>No account</strong> is required. The only exception to this principle is
+  advertising in the free version (section 6).</p>
 
   <h2>3. Camera (barcode scanning)</h2>
   <p>When you add a book by barcode, the camera is used to read the code <strong>entirely on device</strong>.
@@ -78,8 +101,29 @@
   <p>The home-screen widget reads a local summary (e.g. streak, book count) from an on-device shared
   container (App Group). This data never leaves your device.</p>
 
-  <h2>6. No tracking / no analytics</h2>
-  <p>Shelf contains no ad networks and no app tracking under Apple’s App Tracking Transparency framework.</p>
+  <h2>6. Advertising in the free version</h2>
+  <p>Since version 1.1 the free version of Shelf shows a small banner ad (at the bottom of Library and Stats).
+  It uses the <strong>Unity LevelPlay</strong> SDK (provider: ironSource Mobile Ltd., a Unity Technologies
+  company; network: ironSource Ads). <strong>Shelf Pro is ad-free</strong>: with an active subscription –
+  including after “Restore purchases” – the ad SDK is never started.</p>
+  <ul>
+    <li><strong>We ask first:</strong> before the SDK starts, Shelf asks in the ad space whether ads may match your
+        interests. Only if you choose “Match my interests” does iOS also ask for tracking permission (App Tracking
+        Transparency).</li>
+    <li><strong>What data:</strong> to deliver and bill ads, Unity LevelPlay processes device and advertising data:
+        IP address, device type and OS, language, the vendor device ID (IDFV; the advertising ID IDFA only with
+        your tracking permission), ad interactions (impression, click) and performance data. Your reading data
+        (books, sessions, ratings) is <strong>not</strong> transmitted.</li>
+    <li><strong>Legal basis:</strong> personalized ads only with your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).
+        Generic, non-personalized ads that fund the free version are based on our legitimate interest
+        (Art. 6(1)(f) GDPR, § 25(2) TDDDG).</li>
+    <li><strong>Opt-out:</strong> in the app under Settings &gt; Ads (“Ads based on my interests” switch) and in iOS
+        Settings under Privacy &gt; Tracking. Shelf Pro removes ads entirely.</li>
+    <li><strong>Transfers outside the EU:</strong> Unity may transfer data to the USA based on the EU Standard
+        Contractual Clauses or the EU-US Data Privacy Framework. Details:
+        <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity privacy policy</a>.</li>
+  </ul>
+  <p>Beyond that, Shelf contains no analytics tools.</p>
 
   <h2>7. Your rights</h2>
   <p>Under the GDPR you have rights to access, rectification, erasure, restriction and portability. As your
@@ -92,7 +136,7 @@
   <h2>9. Changes</h2>
   <p>We may update this policy; the current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-06-28 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-11-13 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>

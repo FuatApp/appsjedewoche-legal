@@ -21,7 +21,7 @@
   <p>Doughy ist „privacy by design". Deine Inhalte (Starter, Fütterungen, Notizen, Rechner-Eingaben,
   Brot-Galerie samt Fotos) werden <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert
   (Apple SwiftData). Wir betreiben keine eigenen Server und übertragen diese Inhalte nicht an uns. Es ist
-  <strong>kein Konto</strong> erforderlich, und es gibt <strong>keine Werbung</strong>.</p>
+  <strong>kein Konto</strong> erforderlich. Ausnahme ist nur das Werbebanner der Gratisversion (Abschnitt 6).</p>
 
   <h2>3. Fotos (Brot-Galerie)</h2>
   <p>Wenn du einem Brot ein Foto hinzufügst, werden Kamera oder Fotomediathek genutzt. Die Fotos werden
@@ -40,8 +40,28 @@
   StoreKit geprüft — es sind <strong>keine weiteren Dienstleister</strong> beteiligt und wir erhalten keine
   personenbezogenen Kaufdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</p>
 
-  <h2>6. Kein Tracking / keine Analyse</h2>
-  <p>Doughy enthält keine Werbe-Netzwerke und kein App-Tracking im Sinne des App-Tracking-Transparency-Frameworks.</p>
+  <h2>6. Werbung in der Gratisversion</h2>
+  <p>Seit Version 1.1 zeigt die <strong>Gratisversion</strong> ein kleines Werbebanner (unter der Brot-Galerie
+  und dem Teig-Rechner). Dafür nutzen wir <strong>Unity LevelPlay</strong> mit dem Netzwerk ironSource Ads
+  (Unity Technologies und verbundene Unternehmen). Im Onboarding, auf der Kaufseite und in Eingabe-Formularen
+  gibt es keine Werbung. Mit <strong>Doughy Pro</strong> ist die App werbefrei: Das Werbe-SDK wird dann gar nicht
+  gestartet, auch nicht nach dem Wiederherstellen eines Kaufs.</p>
+  <p><strong>Deine Wahl zuerst:</strong> Bevor das SDK startet, fragt Doughy an der Stelle des Banners, ob die
+  Werbung zu deinen Interessen passen darf. Nur wenn du „Passend zu mir" wählst, erscheint die iOS-Abfrage zum
+  App-Tracking (ATT); erst mit deiner Erlaubnis darf die Werbe-ID (IDFA) verwendet werden. Wählst du „Lieber
+  allgemein" oder lehnst die iOS-Abfrage ab, wird nur allgemeine, nicht personalisierte Werbung gezeigt. Deine
+  Wahl änderst du jederzeit unter Einstellungen &gt; Werbung.</p>
+  <p><strong>Verarbeitete Daten</strong> (durch Unity, nicht durch uns): Geräte- und Werbe-Kennungen (IDFA nur mit
+  ATT-Erlaubnis, sonst IDFV), Geräte- und Netzwerkinformationen (Modell, Betriebssystem, Sprache, ungefähre
+  Region aus der IP-Adresse), Interaktionen mit der Werbung (Einblendungen, Klicks) und technische
+  Leistungsdaten. Deine Inhalte aus Doughy (Starter, Fütterungen, Notizen, Fotos) werden <strong>nie</strong>
+  an Unity übertragen. Rechtsgrundlagen: für personalisierte Werbung deine Einwilligung (Art. 6 Abs. 1 lit. a
+  DSGVO, § 25 Abs. 1 TDDDG), widerrufbar in der App; für allgemeine Werbung unser berechtigtes Interesse an der
+  Finanzierung der Gratisversion (Art. 6 Abs. 1 lit. f DSGVO). Unity kann Daten in Länder außerhalb der EU
+  (u. a. USA, Israel) übermitteln; dafür gelten Angemessenheitsbeschlüsse bzw. EU-Standardvertragsklauseln.
+  Datenschutzhinweise von Unity:
+  <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">unity.com/legal/game-player-and-app-user-privacy-policy</a>.</p>
+  <p>Eigene Analyse- oder Tracking-Dienste setzt Doughy nicht ein.</p>
 
   <h2>7. Deine Rechte</h2>
   <p>Du hast nach DSGVO Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit.
@@ -65,8 +85,8 @@
   <h2>2. Principle: your data stays on your device</h2>
   <p>Doughy is privacy by design. Your content (starters, feedings, notes, calculator inputs, the bread
   gallery including photos) is stored <strong>only locally on your device</strong> (Apple SwiftData). We run
-  no servers of our own and do not transmit this content to us. <strong>No account</strong> is required and
-  there are <strong>no ads</strong>.</p>
+  no servers of our own and do not transmit this content to us. <strong>No account</strong> is required. The
+  only exception is the ad banner in the free version (section 6).</p>
 
   <h2>3. Photos (bread gallery)</h2>
   <p>When you add a photo to a loaf, the camera or your photo library is used. Photos are stored
@@ -83,8 +103,27 @@
   StoreKit — <strong>no additional service providers</strong> are involved and we receive no personal
   purchase data. Legal basis: Art. 6(1)(b) GDPR (performance of a contract).</p>
 
-  <h2>6. No tracking / no analytics</h2>
-  <p>Doughy contains no ad networks and no app tracking under Apple's App Tracking Transparency framework.</p>
+  <h2>6. Advertising in the free version</h2>
+  <p>Since version 1.1 the <strong>free version</strong> shows a small ad banner (below the bread gallery and the
+  dough calculator). It is served by <strong>Unity LevelPlay</strong> with the ironSource Ads network (Unity
+  Technologies and its affiliates). There are no ads during onboarding, on the purchase screen or in input
+  forms. With <strong>Doughy Pro</strong> the app is ad-free: the ad SDK is never started, including after you
+  restore a purchase.</p>
+  <p><strong>Your choice first:</strong> before the SDK starts, Doughy asks in the banner spot whether the ads may
+  match your interests. Only if you choose "Match my interests" does the iOS App Tracking Transparency (ATT)
+  prompt appear, and only with your permission may the advertising ID (IDFA) be used. If you choose "Keep them
+  general" or decline the iOS prompt, only general, non-personalized ads are shown. You can change your choice
+  anytime under Settings &gt; Ads.</p>
+  <p><strong>Data processed</strong> (by Unity, not by us): device and advertising identifiers (IDFA only with ATT
+  permission, otherwise IDFV), device and network information (model, operating system, language, approximate
+  region from the IP address), interactions with ads (impressions, clicks) and technical performance data. Your
+  Doughy content (starters, feedings, notes, photos) is <strong>never</strong> sent to Unity. Legal bases: for
+  personalized ads your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you can withdraw in the app; for
+  general ads our legitimate interest in funding the free version (Art. 6(1)(f) GDPR). Unity may transfer data to
+  countries outside the EU (including the USA and Israel) on the basis of adequacy decisions or EU Standard
+  Contractual Clauses. Unity's privacy notice:
+  <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">unity.com/legal/game-player-and-app-user-privacy-policy</a>.</p>
+  <p>Doughy uses no analytics or tracking services of its own.</p>
 
   <h2>7. Your rights</h2>
   <p>Under the GDPR you have rights to access, rectification, erasure, restriction and portability. As your
@@ -97,7 +136,7 @@
   <h2>9. Changes</h2>
   <p>We may update this policy; the current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-08-11 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-11-13 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
