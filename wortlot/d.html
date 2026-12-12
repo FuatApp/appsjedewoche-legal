@@ -57,6 +57,12 @@
     $("codebox").hidden = false;
     $("open").setAttribute("href", "wortlot://d/" + code);
     $("open").hidden = false;
+    // Drittes Bit des ersten Zeichens = Rolle: 1 heißt Antwort auf eine eigene Herausforderung.
+    if (("0123456789ABCDEFGHJKMNPQRSTVWXYZ".indexOf(code.charAt(2)) >> 2) & 1) {
+      $("t").textContent = en ? "The answer is in!" : "Die Antwort ist da!";
+      $("b").textContent = en ? "Your word duel has been played. Open the code in Wortlot to see who won."
+        : "Dein Wort-Duell ist gespielt. Öffne den Code in Wortlot, dann siehst du, wer gewonnen hat.";
+    }
   } else {
     $("bad").hidden = false;
   }
