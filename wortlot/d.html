@@ -47,12 +47,12 @@
     $("store").textContent = "Get Wortlot on the App Store";
     $("n").textContent = "Not installed yet? Get it first, then tap this link again, or paste the code in the app under “Duel”.";
   }
-  // Code-Format: L-XXXX-XXXX, Crockford-Base32 (ohne I, L, O, U). Alles andere wird verworfen.
+  // Code-Format: L-XXXX-XXXX-XXXX (12 Zeichen, 60 Bit inkl. CRC-16), Crockford-Base32 (ohne I, L, O, U). Alles andere wird verworfen.
   var m = /[?&]c=([^&#]*)/.exec(location.search);
   var raw = "";
   try { raw = m ? decodeURIComponent(m[1]) : ""; } catch (e) { raw = ""; }
   var code = raw.toUpperCase().replace(/\s+/g, "");
-  if (/^L-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/.test(code)) {
+  if (/^L-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/.test(code)) {
     $("code").textContent = code;           // nur als Text, nie als HTML
     $("codebox").hidden = false;
     $("open").setAttribute("href", "wortlot://d/" + code);
