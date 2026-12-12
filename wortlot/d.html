@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wortlot: Duell / Duel</title>
+<style>
+  :root { --paper:#F4EFE4; --ink:#1B1A17; --red:#C8352B; --soft:#6B655A; --line:#D9D1BF; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 Georgia, "Times New Roman", serif; }
+  .card { max-width: 440px; margin: 2.5rem auto; padding: 1.6rem 1.4rem; border-top: 4px solid var(--red); border-bottom: 1px solid var(--line); text-align: center; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .6rem; }
+  .code { font: 700 2.2rem/1.2 "Courier New", ui-monospace, monospace; letter-spacing: .08em; margin: 1.2rem 0 .3rem; word-break: break-all; user-select: all; }
+  .btn { display: block; margin: .8rem auto; padding: .85rem 1rem; max-width: 300px; background: var(--red); color: #fff; text-decoration: none; font: 600 1rem -apple-system, "Segoe UI", sans-serif; border-radius: 2px; }
+  .btn.quiet { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .muted { color: var(--soft); font-size: .9rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<!-- Duell-Link aus Wortlot. Kein Server, kein Tracking, keine fremden Skripte: die Seite zeigt den Code aus dem Link
+     (nur als Text, geprueft gegen das Code-Format) und reicht ihn an die App weiter (wortlot://d/<Code>). -->
+<div class="card">
+  <h1 id="t">Ein Wort-Duell!</h1>
+  <p id="b">Jemand fordert dich heraus: zehn Wörter, gleiche Fragen für beide. Wer kennt mehr?</p>
+  <div id="codebox" hidden>
+    <p class="muted" id="cl">Dein Duell-Code zum Abtippen:</p>
+    <div class="code" id="code"></div>
+  </div>
+  <p id="bad" class="muted" hidden>Dieser Link enthält keinen gültigen Duell-Code. Lass dir den Link noch einmal schicken.</p>
+  <a id="open" class="btn" href="#" hidden>In Wortlot öffnen</a>
+  <a id="store" class="btn quiet" href="https://apps.apple.com/de/search?term=Wortlot">Wortlot im App Store</a>
+  <p id="n" class="muted">Noch nicht installiert? Erst laden, dann diesen Link noch einmal antippen oder den Code in der App unter „Duell“ einfügen.</p>
+</div>
+<script>
+(function () {
+  var en = !/^de/i.test(navigator.language || "");
+  var $ = function (id) { return document.getElementById(id); };
+  if (en) {
+    document.documentElement.lang = "en";
+    $("t").textContent = "A word duel!";
+    $("b").textContent = "Someone challenges you: ten words, the same questions for both of you. Who knows more?";
+    $("cl").textContent = "Your duel code to type in:";
+    $("bad").textContent = "This link has no valid duel code. Ask to be sent the link again.";
+    $("open").textContent = "Open in Wortlot";
+    $("store").textContent = "Get Wortlot on the App Store";
+    $("n").textContent = "Not installed yet? Get it first, then tap this link again, or paste the code in the app under “Duel”.";
+  }
+  // Code-Format: L-XXXX-XXXX, Crockford-Base32 (ohne I, L, O, U). Alles andere wird verworfen.
+  var m = /[?&]c=([^&#]*)/.exec(location.search);
+  var raw = "";
+  try { raw = m ? decodeURIComponent(m[1]) : ""; } catch (e) { raw = ""; }
+  var code = raw.toUpperCase().replace(/\s+/g, "");
+  if (/^L-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/.test(code)) {
+    $("code").textContent = code;           // nur als Text, nie als HTML
+    $("codebox").hidden = false;
+    $("open").setAttribute("href", "wortlot://d/" + code);
+    $("open").hidden = false;
+  } else {
+    $("bad").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
