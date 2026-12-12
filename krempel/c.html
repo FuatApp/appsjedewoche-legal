@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Krempel: Herausforderung / Challenge</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .card { max-width: 420px; margin: 2rem auto; padding: 1.5rem; border: 4px solid #3B2A1F; background: #F3E9D2; color: #2B1E16; text-align: center; }
+  .card h1 { margin-top: 0; }
+  .btn { display: block; margin: .8rem auto; padding: .8rem 1rem; max-width: 280px; background: #B5442E; color: #fff; text-decoration: none; font-weight: 600; }
+  .btn.quiet { background: #E6D6B4; color: #2B1E16; }
+  .muted { color: #5A4536; font-size: .9rem; }
+</style>
+</head>
+<body>
+<!-- Herausforderungs-Link aus Krempel 1.1. Kein Server, kein Tracking, keine fremden Skripte: die Seite reicht die
+     Angaben aus dem Link nur an die App weiter (krempel://challenge?…). -->
+<div class="wrap">
+  <div class="card">
+    <h1 id="t">Eine Herausforderung!</h1>
+    <p id="b">Jemand hat dich auf den Krempel-Flohmarkt herausgefordert: gleicher Markt, gleiche Kisten. Schaffst du mehr?</p>
+    <p id="target" class="muted"></p>
+    <a id="open" class="btn" href="krempel://challenge">In Krempel öffnen</a>
+    <a id="store" class="btn quiet" href="https://apps.apple.com/app/id6844279449">Krempel im App Store</a>
+    <p id="n" class="muted">Noch nicht installiert? Erst laden, dann diesen Link noch einmal antippen.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var q = location.search;
+  // Nur die bekannten, harmlosen Zeichen weiterreichen; alles andere ergibt einen leeren Link.
+  if (!/^\?[A-Za-z0-9=&_.,%-]{0,400}$/.test(q)) { q = ""; }
+  var app = "krempel://challenge" + q;
+  document.getElementById("open").setAttribute("href", app);
+  var en = !/^de/i.test(navigator.language || "");
+  if (en) {
+    document.documentElement.lang = "en";
+    document.getElementById("t").textContent = "A challenge!";
+    document.getElementById("b").textContent = "Someone challenged you at the Krempel flea market: same market, same crates. Can you beat them?";
+    document.getElementById("open").textContent = "Open in Krempel";
+    document.getElementById("store").textContent = "Get Krempel on the App Store";
+    document.getElementById("n").textContent = "Not installed yet? Get it first, then tap this link again.";
+  }
+  var m = /[?&]t=(\d{1,8})(&|$)/.exec(q);
+  if (m) {
+    var n = Number(m[1]).toLocaleString(en ? "en-US" : "de-DE");
+    document.getElementById("target").textContent = (en ? "Target: " : "Ziel: ") + n;
+  }
+  if (q) { setTimeout(function () { location.href = app; }, 300); }
+})();
+</script>
+</body>
+</html>
