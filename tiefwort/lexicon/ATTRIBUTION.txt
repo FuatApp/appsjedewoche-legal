@@ -1,4 +1,4 @@
-Wortlot – word data / Wortdaten
+Tiefwort – word data / Wortdaten
 =================================
 
 ENGLISH
@@ -22,14 +22,14 @@ https://creativecommons.org/licenses/by-sa/4.0/
   SUBTLEX-NL; freely available data, http://crr.ugent.be/programs-data/subtitle-frequencies); and the Creative Commons sources
   Wikipedia, the Leeds Internet Corpus (University of Leeds) and ParaCrawl, as well as
   News Crawl, Global Voices, OSCAR, Reddit and Twitter.
-* Pseudowords were generated locally by Wortlot and are not taken from any source.
+* Pseudowords were generated locally by Tiefwort and are not taken from any source.
 * The test method follows the yes/no vocabulary test principle (LexTALE: Lemhöfer &
   Broersma 2012; Brysbaert et al. 2016). No test items were copied from these studies.
 
 Changes: entries were selected by frequency, filtered for family-friendly content and
 against technical terms, shortened, in part joined from two senses, and reformatted.
 The same files are available without any technical protection at
-https://fuatapp.github.io/appsjedewoche-legal/wortlot/lexicon/ - the license applies in full.
+https://fuatapp.github.io/appsjedewoche-legal/tiefwort/lexicon/ - the license applies in full.
 The material is provided "as is" without warranty.
 
 DEUTSCH
@@ -49,12 +49,12 @@ International (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/dee
   (Namensnennung OpenSubtitles), den SUBTLEX-Wortlisten von Marc Brysbaert u. a. (frei
   verfügbare Daten, http://crr.ugent.be/programs-data/subtitle-frequencies), Wikipedia, dem Leeds Internet Corpus, ParaCrawl,
   News Crawl, Global Voices, OSCAR, Reddit und Twitter.
-* Die Pseudowörter wurden von Wortlot lokal erzeugt und stammen aus keiner Quelle.
+* Die Pseudowörter wurden von Tiefwort lokal erzeugt und stammen aus keiner Quelle.
 * Das Testverfahren folgt dem Ja/Nein-Prinzip (LexTALE: Lemhöfer & Broersma 2012;
   Brysbaert u. a. 2016). Es wurden keine Testwörter aus diesen Studien übernommen.
 
 Änderungen: Einträge nach Häufigkeit ausgewählt, auf Familientauglichkeit und gegen
 Fachbegriffe gefiltert, gekürzt, teils aus zwei Bedeutungen zusammengefügt und umformatiert.
 Dieselben Dateien stehen ohne technischen Kopierschutz unter
-https://fuatapp.github.io/appsjedewoche-legal/wortlot/lexicon/ - die Lizenz gilt uneingeschränkt.
+https://fuatapp.github.io/appsjedewoche-legal/tiefwort/lexicon/ - die Lizenz gilt uneingeschränkt.
 Bereitstellung ohne Gewähr.

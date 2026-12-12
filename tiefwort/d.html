@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Wortlot: Duell / Duel</title>
+<title>Tiefwort: Duell / Duel</title>
 <style>
   :root { --paper:#ACD8F2; --ink:#1E3812; --red:#A6003A; --soft:#33502A; --line:#85AEBB; }
   * { box-sizing: border-box; }
@@ -19,8 +19,8 @@
 </style>
 </head>
 <body>
-<!-- Duell-Link aus Wortlot. Kein Server, kein Tracking, keine fremden Skripte: die Seite zeigt den Code aus dem Link
-     (nur als Text, geprueft gegen das Code-Format) und reicht ihn an die App weiter (wortlot://d/<Code>). -->
+<!-- Duell-Link aus Tiefwort. Kein Server, kein Tracking, keine fremden Skripte: die Seite zeigt den Code aus dem Link
+     (nur als Text, geprueft gegen das Code-Format) und reicht ihn an die App weiter (tiefwort://d/<Code>). -->
 <div class="card">
   <h1 id="t">Ein Wort-Duell!</h1>
   <p id="b">Jemand fordert dich heraus: zehn Wörter, gleiche Fragen für beide. Wer kennt mehr?</p>
@@ -29,8 +29,8 @@
     <div class="code" id="code"></div>
   </div>
   <p id="bad" class="muted" hidden>Dieser Link enthält keinen gültigen Duell-Code. Lass dir den Link noch einmal schicken.</p>
-  <a id="open" class="btn" href="#" hidden>In Wortlot öffnen</a>
-  <a id="store" class="btn quiet" href="https://apps.apple.com/de/search?term=Wortlot">Wortlot im App Store</a>
+  <a id="open" class="btn" href="#" hidden>In Tiefwort öffnen</a>
+  <a id="store" class="btn quiet" href="https://apps.apple.com/de/search?term=Tiefwort">Tiefwort im App Store</a>
   <p id="n" class="muted">Noch nicht installiert? Erst laden, dann diesen Link noch einmal antippen oder den Code in der App unter „Duell“ einfügen.</p>
 </div>
 <script>
@@ -43,8 +43,8 @@
     $("b").textContent = "Someone challenges you: ten words, the same questions for both of you. Who knows more?";
     $("cl").textContent = "Your duel code to type in:";
     $("bad").textContent = "This link has no valid duel code. Ask to be sent the link again.";
-    $("open").textContent = "Open in Wortlot";
-    $("store").textContent = "Get Wortlot on the App Store";
+    $("open").textContent = "Open in Tiefwort";
+    $("store").textContent = "Get Tiefwort on the App Store";
     $("n").textContent = "Not installed yet? Get it first, then tap this link again, or paste the code in the app under “Duel”.";
   }
   // Code-Format: L-XXXX-XXXX-XXXX (12 Zeichen, 60 Bit inkl. CRC-16), Crockford-Base32 (ohne I, L, O, U). Alles andere wird verworfen.
@@ -55,13 +55,13 @@
   if (/^L-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/.test(code)) {
     $("code").textContent = code;           // nur als Text, nie als HTML
     $("codebox").hidden = false;
-    $("open").setAttribute("href", "wortlot://d/" + code);
+    $("open").setAttribute("href", "tiefwort://d/" + code);
     $("open").hidden = false;
     // Drittes Bit des ersten Zeichens = Rolle: 1 heißt Antwort auf eine eigene Herausforderung.
     if (("0123456789ABCDEFGHJKMNPQRSTVWXYZ".indexOf(code.charAt(2)) >> 2) & 1) {
       $("t").textContent = en ? "The answer is in!" : "Die Antwort ist da!";
-      $("b").textContent = en ? "Your word duel has been played. Open the code in Wortlot to see who won."
-        : "Dein Wort-Duell ist gespielt. Öffne den Code in Wortlot, dann siehst du, wer gewonnen hat.";
+      $("b").textContent = en ? "Your word duel has been played. Open the code in Tiefwort to see who won."
+        : "Dein Wort-Duell ist gespielt. Öffne den Code in Tiefwort, dann siehst du, wer gewonnen hat.";
     }
   } else {
     $("bad").hidden = false;
