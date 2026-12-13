@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="Murmelwerk: eine Murmelbahn für dich / a marble run for you">
+<meta property="og:description" content="Antippen, abspielen, weiterbauen. Tap, play, build on it.">
+<title>Murmelwerk: Bahn abspielen / Play marble run</title>
+<style>
+  :root { --papier: #F3EBDD; --holz: #D9A86C; --nuss: #7A4B2A; --messing: #C99A2E; --tinte: #2B2118; --akzent: #8A4526; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papier); color: var(--tinte); font: 17px/1.45 ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+  main { max-width: 440px; margin: 0 auto; padding: 18px 18px 28px; text-align: center; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: .2rem 0 .3rem; }
+  p { margin: .5rem 0; }
+  #brett { display: block; width: auto; max-width: 100%; height: min(58vh, 560px); margin: 12px auto; border: 4px solid var(--nuss);
+           border-radius: 16px; background: var(--papier); cursor: pointer; }
+  button, .knopf { display: block; width: 100%; min-height: 52px; margin: 10px 0; padding: 13px 16px; border: 2px solid var(--nuss);
+           border-radius: 14px; background: var(--holz); color: var(--tinte); font: inherit; font-weight: 700; text-decoration: none;
+           box-shadow: 0 4px 0 var(--nuss); cursor: pointer; }
+  .gross { background: var(--messing); }
+  button:active, .knopf:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--nuss); }
+  .klein { font-size: .88rem; }
+  footer { margin-top: 20px; font-size: .82rem; }
+  a { color: var(--akzent); }
+  a.knopf { color: var(--tinte); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<!-- Bahnpost aus Murmelwerk 1.1. Die Bahn steht hinter dem „#“ der Adresse; diesen Teil schickt der Browser nicht
+     an den Server. Diese Seite lädt nichts nach, speichert nichts und zählt nichts: Lesen, Rechnen, Zeichnen und
+     Töne passieren hier im Browser. Rechnet wie Bahnbrief.swift und Rollwerk.swift
+     (Abgleich: tools/murmelwerk_bahnpost.py). -->
+<main>
+  <h1 id="titel">Eine Murmelbahn für dich</h1>
+  <p id="zeile"></p>
+  <canvas id="brett" width="720" height="1200" role="img"></canvas>
+  <button id="spielen" class="gross" type="button"></button>
+  <p id="stumm" class="klein"></p>
+  <a id="oeffnen" class="knopf" href="murmelwerk://bahn/"></a>
+  <a id="laden" class="knopf" href="https://apps.apple.com/app/id6844337636"></a>
+  <p id="pro" class="klein" hidden></p>
+  <p id="hilfe" class="klein"></p>
+  <footer><a id="datenschutz" href="privacy.html"></a> · <a id="support" href="index.html">Support</a> · <a href="../impressum.html">Impressum</a></footer>
+</main>
+
+<script id="rechenwerk">
+// ---------------------------------------------------------------- Bahnbrief (= Bahnbrief.swift)
+const ZEICHEN = "23456789abcdefghijkmnpqrstuvwxyz";
+const ARTEN = ["rampe", "bogen", "trichter", "wippe", "trampolin", "weiche", "band", "klangbrett"];
+const PRO = ["wippe", "weiche", "band", "klangbrett"];
+const HOECHSTZAHL = 80, LAENGSTES = 376;
+
+function siegel(rumpf) {
+  let h = 0x811C9DC5;
+  for (let i = 0; i < rumpf.length; i++) h = Math.imul(h ^ rumpf.charCodeAt(i), 0x01000193) >>> 0;
+  const g = ((h ^ (h >>> 25)) & 0x1FFFFFF) >>> 0;
+  let s = "";
+  for (let i = 4; i >= 0; i--) s += ZEICHEN[(g >>> (i * 5)) & 31];
+  return s;
+}
+
+/** Liefert die Teile oder null, "neuer" bei einer neueren Fassung. Prüft dasselbe wie die App. */
+function lesen(wort) {
+  if (wort.length <= 7 || wort.length > LAENGSTES) return null;
+  wort = wort.replace(/[A-Z]/g, c => c.toLowerCase());
+  for (const c of wort) if (!ZEICHEN.includes(c)) return null;
+  const rumpf = wort.slice(0, -5);
+  if (siegel(rumpf) !== wort.slice(-5)) return null;
+  let stelle = 0;
+  const ende = rumpf.length * 5;
+  const nimm = breite => {
+    if (stelle + breite > ende) return -1;
+    let w = 0;
+    for (let i = 0; i < breite; i++, stelle++) {
+      w = w * 2 + ((ZEICHEN.indexOf(rumpf[Math.floor(stelle / 5)]) >> (4 - stelle % 5)) & 1);
+    }
+    return w;
+  };
+  const fassung = nimm(5);
+  if (fassung === 0) return null;
+  if (fassung !== 1) return "neuer";
+  const anzahl = nimm(7);
+  if (anzahl < 1 || anzahl > HOECHSTZAHL) return null;
+  const teile = [];
+  for (let i = 0; i < anzahl; i++) {
+    const art = nimm(3), x = nimm(6), y = nimm(6), dreh = nimm(5);
+    if (art < 0 || x < 0 || y < 0 || dreh < 0 || x > 36 || y > 60 || dreh > 23) return null;
+    const teil = { teil: ARTEN[art], x: x * 10, y: y * 10, dreh };
+    if (teil.teil === "klangbrett") {
+      teil.ton = nimm(3);
+      if (teil.ton < 0) return null;
+    }
+    for (const t of teile) if (zuNah(teil, t)) return null;
+    if (!frei(teil)) return null;
+    teile.push(teil);
+  }
+  const rest = ende - stelle;
+  if (rest >= 5 || (rest > 0 && nimm(rest) !== 0)) return null;
+  return teile;
+}
+
+// ---------------------------------------------------------------- Brett und Teile (= Bauteile.swift, Wiesenbrett)
+const DT = 1 / 240, R = 8;
+const C15 = 0.9659258262890683, S15 = 0.25881904510252074, C30 = 0.8660254037844387, C45 = 0.7071067811865476;
+const DREHUNG = (() => {
+  const q = [[1, 0], [C15, S15], [C30, 0.5], [C45, C45], [0.5, C30], [S15, C15]];
+  const alle = q.slice();
+  for (const [c, s] of q) alle.push([-s, c]);
+  for (const [c, s] of alle.slice()) alle.push([-c, -s]);
+  return alle;
+})();
+const drehe = (x, y, k) => { const [c, s] = DREHUNG[k]; return [x * c - y * s, x * s + y * c]; };
+const BOGEN = [12, 13, 14, 15, 16, 17, 18].map(k => [20 + 40 * DREHUNG[k][0], 20 + 40 * DREHUNG[k][1]]);
+const FORMEN = {
+  rampe: [[[-40, 0], [40, 0], "holz"]],
+  bogen: [0, 1, 2, 3, 4, 5].map(i => [BOGEN[i], BOGEN[i + 1], "holz"]),
+  trichter: [[[-40, 30], [-12, 2], "holz"], [[12, 2], [40, 30], "holz"]],
+  trampolin: [[[-22, 0], [22, 0], "feder"]],
+  band: [[[-40, 0], [40, 0], "band"]],
+  klangbrett: [[[-28, 0], [28, 0], "klang"]],
+  weiche: [[[-34, 28], [-12, 6], "holz"], [[12, 6], [34, 28], "holz"]],
+  wippe: []
+};
+const KLAPPE = [[[-16, -4], [16, -14]], [[-16, -14], [16, -4]]];
+const STOFF = { holz: [0.30, 0.0006], messing: [0.45, 0.0004], klang: [0.40, 0.0006], klappe: [0.25, 0.0008], brett: [0.25, 0.0006] };
+const START = { x: 46, y: 568, vx: 60, vy: 0, murmeln: [0, 1, 2] };
+const SCHALEN = [[70, 24], [290, 24]];
+const GLOCKEN = [0, 1, 2, 3, 4, 5, 6, 7].map(i => [52 + i * 36, 300 - i * 18 + (i % 2 === 0 ? 0 : 24), i]);
+
+const kanten = p => FORMEN[p.teil].map(([a, b, stoff]) => {
+  const [x1, y1] = drehe(a[0], a[1], p.dreh), [x2, y2] = drehe(b[0], b[1], p.dreh);
+  return [p.x + x1, p.y + y1, p.x + x2, p.y + y2, stoff];
+});
+function wippe(p, lage) {
+  const [ux, uy] = DREHUNG[p.dreh];
+  const da = [ux * C15 - uy * S15, ux * S15 + uy * C15], db = [ux * C15 + uy * S15, -ux * S15 + uy * C15];
+  let dx = da[0] * (1 - lage) + db[0] * lage, dy = da[1] * (1 - lage) + db[1] * lage;
+  const n = Math.sqrt(dx * dx + dy * dy);
+  dx = dx / n; dy = dy / n;
+  return [p.x - dx * 40, p.y - dy * 40, p.x + dx * 40, p.y + dy * 40];
+}
+function klappe(p, lage) {
+  const [a, b] = KLAPPE[lage];
+  const [x1, y1] = drehe(a[0], a[1], p.dreh), [x2, y2] = drehe(b[0], b[1], p.dreh);
+  return [p.x + x1, p.y + y1, p.x + x2, p.y + y2];
+}
+const schalenwaende = ([x, y]) => [[x - 22, y + 30, x - 22, y], [x - 22, y, x + 22, y], [x + 22, y, x + 22, y + 30]];
+function umriss(p) {
+  const out = kanten(p).map(k => k.slice(0, 4));
+  if (p.teil === "wippe") out.push(wippe(p, 0), wippe(p, 1));
+  if (p.teil === "weiche") out.push(klappe(p, 0), klappe(p, 1));
+  return out;
+}
+
+// ---------------------------------------------------------------- Platzregeln (= Bauplatz.swift)
+function abstand2(px, py, ax, ay, bx, by) {
+  const abx = bx - ax, aby = by - ay, len2 = abx * abx + aby * aby;
+  let t = ((px - ax) * abx + (py - ay) * aby) / len2;
+  if (t < 0) t = 0; else if (t > 1) t = 1;
+  const dx = px - (ax + abx * t), dy = py - (ay + aby * t);
+  return dx * dx + dy * dy;
+}
+const kreuz = (ax, ay, bx, by, cx, cy) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+function strecken2([ax, ay, bx, by], [cx, cy, dx, dy]) {
+  const d1 = kreuz(ax, ay, bx, by, cx, cy), d2 = kreuz(ax, ay, bx, by, dx, dy);
+  const d3 = kreuz(cx, cy, dx, dy, ax, ay), d4 = kreuz(cx, cy, dx, dy, bx, by);
+  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return 0;
+  return Math.min(abstand2(ax, ay, cx, cy, dx, dy), abstand2(bx, by, cx, cy, dx, dy),
+                  abstand2(cx, cy, ax, ay, bx, by), abstand2(dx, dy, ax, ay, bx, by));
+}
+const FESTES = SCHALEN.flatMap(s => [...schalenwaende(s), [s[0] - 22, s[1] + 30, s[0] + 22, s[1] + 30]]);
+function frei(p) {
+  for (const s of umriss(p)) {
+    for (const [x, y] of [[s[0], s[1]], [s[2], s[3]]]) if (x < 6 || x > 354 || y < 6 || y > 594) return false;
+    if (abstand2(START.x, START.y, ...s) < 900) return false;
+    for (const g of GLOCKEN) if (abstand2(g[0], g[1], ...s) < 256) return false;
+    for (const o of FESTES) if (strecken2(s, o) < 36) return false;
+  }
+  return true;
+}
+const zuNah = (p, q) => umriss(p).some(s => umriss(q).some(o => strecken2(s, o) < 36));
+
+// ---------------------------------------------------------------- Lauf (= Rollwerk.swift, Schritt für Schritt)
+class Lauf {
+  constructor(teile) {
+    this.teile = teile;
+    this.kanten = [];
+    this.kugeln = [];
+    this.klaenge = [];           // [Schritt, Ton, Quelle]
+    this.warten = START.murmeln.slice();
+    this.naechste = 0;
+    this.schritt = 0;
+    this.zeit = 0;
+    this.fertig = false;
+    this.wippen = new Map();
+    this.klappen = new Map();
+    for (const s of SCHALEN) for (const w of schalenwaende(s)) this.kante(w, "messing", -1, 0);
+    teile.forEach((p, i) => {
+      for (const k of kanten(p)) this.kante(k, k[4], i, 0);
+      if (p.teil === "wippe") { this.kante(wippe(p, 0), "brett", i, 1); this.wippen.set(i, { lage: 0, ziel: 0, kante: this.kanten.length - 1 }); }
+      if (p.teil === "weiche") { this.kante(klappe(p, 0), "klappe", i, 2); this.klappen.set(i, { lage: 0, scharf: false, kante: this.kanten.length - 1 }); }
+    });
+  }
+  kante(e, stoff, besitzer, rolle) {
+    const k = { stoff, besitzer, rolle, vax: 0, vay: 0, vbx: 0, vby: 0 };
+    this.lege(k, e);
+    this.kanten.push(k);
+  }
+  lege(k, e) {
+    k.ax = e[0]; k.ay = e[1]; k.bx = e[2]; k.by = e[3];
+    k.minx = Math.min(k.ax, k.bx); k.maxx = Math.max(k.ax, k.bx);
+    k.miny = Math.min(k.ay, k.by); k.maxy = Math.max(k.ay, k.by);
+  }
+  vor() {
+    if (this.warten.length && this.zeit >= this.naechste - 1e-9) {
+      this.kugeln.push({ x: START.x, y: START.y, vx: START.vx, vy: START.vy, farbe: this.warten.shift(), lebt: true, lage: 0,
+                         ruhe: 0, klemm: 0, glocken: new Set(), beruehrt: new Set(), kuehl: new Map() });
+      this.naechste = this.naechste + 0.8;
+    }
+    for (const [i, w] of this.wippen) {
+      const k = this.kanten[w.kante];
+      if (w.lage < w.ziel) w.lage = Math.min(w.ziel, w.lage + 4 * DT);
+      else if (w.lage > w.ziel) w.lage = Math.max(w.ziel, w.lage - 4 * DT);
+      const e = wippe(this.teile[i], w.lage);
+      k.vax = (e[0] - k.ax) / DT; k.vay = (e[1] - k.ay) / DT; k.vbx = (e[2] - k.bx) / DT; k.vby = (e[3] - k.by) / DT;
+      this.lege(k, e);
+    }
+    const lebend = this.kugeln.filter(m => m.lebt);
+    for (const m of lebend) {
+      m.vy = m.vy + -980 * DT;
+      const s2 = m.vx * m.vx + m.vy * m.vy;
+      if (s2 > 1400 * 1400) { const f = 1400 / Math.sqrt(s2); m.vx = m.vx * f; m.vy = m.vy * f; }
+      m.x = m.x + m.vx * DT;
+      m.y = m.y + m.vy * DT;
+    }
+    const treffer = lebend.map(() => new Map());
+    for (let runde = 0; runde < 2; runde++) {
+      lebend.forEach((m, mi) => {
+        this.kanten.forEach((k, si) => {
+          if (m.x + R < k.minx || m.x - R > k.maxx || m.y + R < k.miny || m.y - R > k.maxy) return;
+          const hit = this.stoss(m, k);
+          if (hit && k.besitzer >= 0 && !treffer[mi].has(si)) treffer[mi].set(si, hit);
+        });
+      });
+      this.paare();
+    }
+    lebend.forEach((m, mi) => {
+      const jetzt = new Set();
+      const folge = [...treffer[mi]].sort((a, b) => this.kanten[a[0]].besitzer - this.kanten[b[0]].besitzer || a[0] - b[0]);
+      for (const [si, [t, wucht]] of folge) {
+        const k = this.kanten[si], wem = k.besitzer, p = this.teile[wem];
+        jetzt.add(wem);
+        if (p.teil === "klangbrett" && !m.beruehrt.has(wem) && wucht > 30) {
+          const zuletzt = m.kuehl.has(wem) ? m.kuehl.get(wem) : -1;
+          if (zuletzt < 0 || this.zeit - zuletzt >= 0.2) { this.klaenge.push([this.schritt, p.ton, wem]); m.kuehl.set(wem, this.zeit); }
+        }
+        if (k.rolle === 1) this.wippen.get(wem).ziel = t < 0.5 ? 0 : 1;
+        if (k.rolle === 2) this.klappen.get(wem).scharf = true;
+      }
+      m.beruehrt = jetzt;
+      GLOCKEN.forEach(([gx, gy, ton], gi) => {
+        if (m.glocken.has(gi)) return;
+        const dx = m.x - gx, dy = m.y - gy;
+        if (dx * dx + dy * dy < 400) { m.glocken.add(gi); this.klaenge.push([this.schritt, ton, 1000 + gi]); }
+      });
+    });
+    for (const [i, f] of this.klappen) {
+      if (!f.scharf) continue;
+      const k = this.kanten[f.kante];
+      if (lebend.some(m => abstand2(m.x, m.y, k.ax, k.ay, k.bx, k.by) < 144)) continue;
+      f.scharf = false;
+      f.lage = 1 - f.lage;
+      this.lege(k, klappe(this.teile[i], f.lage));
+    }
+    for (const m of lebend) {
+      if (m.x < -30 || m.x > 390 || m.y < -30) { m.lebt = false; m.lage = 2; continue; }
+      const tempo2 = m.vx * m.vx + m.vy * m.vy;
+      const drin = SCHALEN.some(([cx, cy]) => cx - 22 < m.x && m.x < cx + 22 && cy < m.y && m.y < cy + 34);
+      if (drin && tempo2 < 625) {
+        m.ruhe = m.ruhe + DT;
+        if (m.ruhe >= 0.4) { m.lebt = false; m.lage = 1; m.vx = 0; m.vy = 0; }
+        continue;
+      }
+      m.ruhe = 0;
+      if (tempo2 < 64) {
+        m.klemm = m.klemm + DT;
+        if (m.klemm >= 1.5) { m.lebt = false; m.lage = 3; m.vx = 0; m.vy = 0; }
+      } else m.klemm = 0;
+    }
+    this.schritt += 1;
+    this.zeit = this.schritt * DT;
+    if (!this.warten.length && this.kugeln.every(m => !m.lebt)) this.fertig = true;
+    if (this.zeit >= 30) this.fertig = true;
+  }
+  stoss(m, k) {
+    const abx = k.bx - k.ax, aby = k.by - k.ay, len2 = abx * abx + aby * aby;
+    let t = ((m.x - k.ax) * abx + (m.y - k.ay) * aby) / len2;
+    if (t < 0) t = 0; else if (t > 1) t = 1;
+    const dx = m.x - (k.ax + abx * t), dy = m.y - (k.ay + aby * t), d2 = dx * dx + dy * dy;
+    if (d2 >= R * R || d2 < 1e-12) return null;
+    const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, tief = R - d;
+    m.x = m.x + nx * tief;
+    m.y = m.y + ny * tief;
+    let svx = k.vax + (k.vbx - k.vax) * t, svy = k.vay + (k.vby - k.vay) * t;
+    if (k.stoff === "band") { const ln = Math.sqrt(len2); svx = svx + abx / ln * 150; svy = svy + aby / ln * 150; }
+    let rvx = m.vx - svx, rvy = m.vy - svy;
+    const vn = rvx * nx + rvy * ny;
+    let wucht = 0;
+    if (vn < 0) {
+      wucht = -vn;
+      const tvx = rvx - nx * vn, tvy = rvy - ny * vn;
+      let raus, halt;
+      if (k.stoff === "feder") { raus = -vn * 0.9; if (raus < 520) raus = 520; halt = 1; }
+      else if (k.stoff === "band") { raus = 0; halt = 0.85; }
+      else { const [e, gleit] = STOFF[k.stoff]; raus = -vn > 40 ? -vn * e : 0; halt = 1 - gleit; }
+      rvx = tvx * halt + nx * raus;
+      rvy = tvy * halt + ny * raus;
+      m.vx = rvx + svx;
+      m.vy = rvy + svy;
+    }
+    return [t, wucht];
+  }
+  paare() {
+    const ms = this.kugeln.filter(m => m.lage !== 2);
+    for (let i = 0; i < ms.length; i++) for (let j = i + 1; j < ms.length; j++) {
+      const a = ms[i], b = ms[j];
+      if (!a.lebt && !b.lebt) continue;
+      const dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy;
+      if (d2 >= 256 || d2 < 1e-12) continue;
+      const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, tief = 16 - d;
+      let wa = a.lebt ? 0.5 : 0, wb = b.lebt ? 0.5 : 0;
+      if (!a.lebt) wb = 1;
+      if (!b.lebt) wa = 1;
+      a.x = a.x - nx * tief * wa; a.y = a.y - ny * tief * wa;
+      b.x = b.x + nx * tief * wb; b.y = b.y + ny * tief * wb;
+      const vn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+      if (vn < 0) {
+        const imp = -1.5 * vn;
+        a.vx = a.vx - nx * imp * wa; a.vy = a.vy - ny * imp * wa;
+        b.vx = b.vx + nx * imp * wb; b.vy = b.vy + ny * imp * wb;
+      }
+    }
+  }
+}
+</script>
+
+<script>
+(() => {
+  const de = /^de/i.test(navigator.language || "");
+  const T = de ? {
+    titel: "Eine Murmelbahn für dich", zeile: "Antippen, zuhören, weiterbauen.", spielen: "▶ Abspielen", nochmal: "▶ Noch mal", halt: "■ Halt",
+    stumm: "Kein Ton? Schau nach dem Stummschalter am iPhone.", oeffnen: "In Murmelwerk öffnen und weiterbauen", laden: "Murmelwerk im App Store",
+    hilfe: "Passiert beim Öffnen nichts, fehlt die App oder sie ist älter als Version 1.1. Nach dem Laden diesen Link noch einmal antippen.",
+    pro: "In dieser Bahn stecken Teile aus Murmelwerk Pro. Abspielen kannst du sie in der App gratis. Zum Weiterbauen mit allen Teilen brauchst du Murmelwerk Pro.",
+    kaputt: "Dieser Link ist unvollständig", kaputtZeile: "Lass ihn dir noch einmal schicken.",
+    neuer: "Diese Bahn ist neuer als diese Seite", neuerZeile: "Lade die Seite neu oder öffne die Bahn in der aktuellen Version von Murmelwerk.",
+    leer: "Murmelwerk", leerZeile: "Baue Murmelbahnen, die Musik machen, und verschicke sie als Link.", datenschutz: "Datenschutz", brett: "Murmelbahn"
+  } : {
+    titel: "A marble run for you", zeile: "Tap, listen, build on it.", spielen: "▶ Play", nochmal: "▶ Play again", halt: "■ Stop",
+    stumm: "No sound? Check the silent switch on your iPhone.", oeffnen: "Open in Murmelwerk and build on it", laden: "Murmelwerk on the App Store",
+    hilfe: "If nothing opens, the app is missing or older than version 1.1. After installing it, tap this link again.",
+    pro: "This run uses parts from Murmelwerk Pro. You can play it in the app for free. To build on it with every part you need Murmelwerk Pro.",
+    kaputt: "This link is incomplete", kaputtZeile: "Ask for it to be sent again.",
+    neuer: "This run is newer than this page", neuerZeile: "Reload the page or open the run in the latest version of Murmelwerk.",
+    leer: "Murmelwerk", leerZeile: "Build marble runs that make music and send them as a link.", datenschutz: "Privacy", brett: "Marble run"
+  };
+  document.documentElement.lang = de ? "de" : "en";
+  const el = id => document.getElementById(id);
+  const setze = (id, text) => { el(id).textContent = text; };
+  const F = { papier: "#F3EBDD", holz: "#D9A86C", nuss: "#7A4B2A", messing: "#C99A2E", tinte: "#2B2118", akzent: "#B8653A", raster: "#D8CCB6" };
+  const GLAS = ["#C8432F", "#2E6AA8", "#D99A1E"];
+  const TON = ["#C8432F", "#D9792B", "#D9A81E", "#6E9A3C", "#2F7F7A", "#2E6AA8", "#6A4F9A", "#A8456E"];
+  const ctx = el("brett").getContext("2d");
+  let teile = null, lauf = null, bildNr = 0, gespielt = 0, laut = null;
+
+  function strich(ax, ay, bx, by, farbe, dicke) {
+    ctx.strokeStyle = farbe; ctx.lineWidth = dicke;
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+  }
+  function planke(k, farbe, dicke) { strich(k[0], k[1], k[2], k[3], F.tinte, dicke + 2.2); strich(k[0], k[1], k[2], k[3], farbe, dicke); }
+  function kreis(x, y, r, farbe) { ctx.fillStyle = farbe; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+
+  function male() {
+    ctx.setTransform(2, 0, 0, -2, 0, 1200);
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.fillStyle = F.papier; ctx.fillRect(0, 0, 360, 600);
+    for (let y = 30; y < 600; y += 46) {
+      ctx.strokeStyle = F.raster; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, y);
+      ctx.bezierCurveTo(120, y + 10, 240, y - 8, 360, y + 6); ctx.stroke();
+    }
+    for (const [x, y] of SCHALEN) for (const [farbe, dicke] of [[F.tinte, 7.5], [F.messing, 5]]) {
+      ctx.strokeStyle = farbe; ctx.lineWidth = dicke; ctx.beginPath();
+      ctx.moveTo(x - 22, y + 30); ctx.lineTo(x - 22, y); ctx.lineTo(x + 22, y); ctx.lineTo(x + 22, y + 30); ctx.stroke();
+    }
+    strich(20, 574, 50, 568, F.tinte, 21); strich(20, 574, 50, 568, F.nuss, 18);
+    (teile || []).forEach((p, i) => {
+      const beweglich = lauf && lauf.kanten.find(k => k.besitzer === i && k.rolle > 0);
+      const lage = beweglich ? [beweglich.ax, beweglich.ay, beweglich.bx, beweglich.by] : null;
+      for (const k of kanten(p)) {
+        if (p.teil === "trampolin") {
+          const [nx, ny] = drehe(0, -9, p.dreh);
+          strich(k[0] + nx, k[1] + ny, k[2] + nx, k[3] + ny, F.nuss, 3);
+          for (const t of [0.15, 0.5, 0.85]) {
+            const x = k[0] + (k[2] - k[0]) * t, y = k[1] + (k[3] - k[1]) * t;
+            strich(x, y, x + nx, y + ny, F.tinte, 1);
+          }
+          planke(k, "#3E8A52", 3.4);
+        } else if (p.teil === "band") {
+          planke(k, "#4A4440", 7); kreis(k[0], k[1], 3.2, F.messing); kreis(k[2], k[3], 3.2, F.messing);
+        } else planke(k, p.teil === "klangbrett" ? TON[p.ton] : F.holz, 6);
+      }
+      if (p.teil === "wippe") {
+        const [lx, ly] = drehe(-8, -14, p.dreh), [rx, ry] = drehe(8, -14, p.dreh);
+        ctx.fillStyle = F.messing; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + lx, p.y + ly); ctx.lineTo(p.x + rx, p.y + ry); ctx.fill();
+        planke(lage || wippe(p, 0), F.holz, 6);
+      }
+      if (p.teil === "weiche") planke(lage || klappe(p, 0), F.messing, 5);
+    });
+    const jetzt = lauf ? lauf.zeit : 0;
+    const frisch = lauf ? lauf.klaenge.map(k => [jetzt - k[0] * DT, k[1], k[2]]).filter(k => k[0] < 1.2) : [];
+    GLOCKEN.forEach(([x, y, ton], gi) => {
+      const an = frisch.filter(k => k[2] === 1000 + gi).map(k => k[0]);
+      const alter = an.length ? Math.min(...an) : 9;
+      if (alter < 0.8) {
+        ctx.globalAlpha = 0.8 - alter; ctx.strokeStyle = F.messing; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x, y, 12 + alter * 22, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+      ctx.save(); ctx.translate(x, y + 12);
+      if (alter < 0.6) ctx.rotate(Math.sin(alter * 30) * (0.6 - alter) * 0.5);
+      strich(0, 6, 0, 0, F.tinte, 1.2);
+      ctx.beginPath(); ctx.moveTo(-11, -21); ctx.quadraticCurveTo(-8, -16, -7, -6); ctx.quadraticCurveTo(0, 2, 7, -6);
+      ctx.quadraticCurveTo(8, -16, 11, -21); ctx.closePath();
+      ctx.fillStyle = F.messing; ctx.fill(); ctx.strokeStyle = F.tinte; ctx.lineWidth = 1.2; ctx.stroke();
+      kreis(0, -23.6, 2.4, F.tinte); ctx.restore();
+      kreis(x, y - 19, 2.2, TON[ton]);
+    });
+    const kugeln = lauf ? lauf.kugeln.filter(m => m.lage !== 2) : [{ x: START.x, y: START.y, farbe: 0 }];
+    for (const m of kugeln) {
+      kreis(m.x, m.y, 8, F.tinte); kreis(m.x, m.y, 7, GLAS[m.farbe]); kreis(m.x - 2.6, m.y + 3, 1.9, "rgba(255,255,255,.85)");
+    }
+    for (const [alter, ton, quelle] of frisch) {
+      const [x, y] = quelle >= 1000 ? GLOCKEN[quelle - 1000] : [teile[quelle].x, teile[quelle].y];
+      const nx = x + Math.sin(alter * 5) * 4, ny = y + 20 + alter * 34;
+      ctx.globalAlpha = (1.2 - alter) / 1.2;
+      ctx.fillStyle = TON[ton]; ctx.beginPath(); ctx.ellipse(nx, ny, 4, 2.8, 0.35, 0, Math.PI * 2); ctx.fill();
+      strich(nx + 3.4, ny, nx + 3.4, ny + 15, TON[ton], 1.4);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // Töne wie in der App: Teiltöne mit eigenem Ausklang, im Browser erzeugt.
+  function schlage(stufe, glocke) {
+    if (!laut) return;
+    const grund = 523.25 * Math.pow(2, ([0, 2, 4, 5, 7, 9, 11][stufe % 7] + 12 * Math.floor(stufe / 7)) / 12);
+    const satz = glocke ? [[1, 1, 1.6], [2, 0.55, 1.1], [2.76, 0.4, 0.7], [5.4, 0.22, 0.35], [8.9, 0.1, 0.18]]
+                        : [[1, 1, 0.45], [3.93, 0.32, 0.12], [9.2, 0.12, 0.05]];
+    const t = laut.currentTime;
+    for (const [mal, amp, aus] of satz) {
+      const ton = laut.createOscillator(), regler = laut.createGain();
+      ton.frequency.value = grund * mal;
+      regler.gain.setValueAtTime(0, t);
+      regler.gain.linearRampToValueAtTime(amp * 0.16, t + 0.002);
+      regler.gain.setTargetAtTime(0, t + 0.002, aus);
+      ton.connect(regler).connect(laut.destination);
+      ton.start(t); ton.stop(t + Math.min(4, aus * 5));
+    }
+  }
+
+  function halt() {
+    bildNr += 1; lauf = null;
+    setze("spielen", T.nochmal);
+    male();
+  }
+  function los() {
+    if (!teile) return;
+    if (!laut) { try { laut = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { laut = null; } }
+    if (laut && laut.resume) laut.resume();
+    lauf = new Lauf(teile); gespielt = 0;
+    setze("spielen", T.halt);
+    const meine = ++bildNr;
+    let vorher = null, nachlauf = 0;
+    const bild = uhr => {
+      if (meine !== bildNr) return;
+      const schritte = vorher === null ? 4 : Math.max(1, Math.min(12, Math.round((uhr - vorher) / 1000 / DT)));
+      vorher = uhr;
+      for (let i = 0; i < schritte && !lauf.fertig; i++) lauf.vor();
+      for (; gespielt < lauf.klaenge.length; gespielt++) schlage(lauf.klaenge[gespielt][1], lauf.klaenge[gespielt][2] >= 1000);
+      male();
+      if (lauf.fertig && ++nachlauf > 30) { setze("spielen", T.nochmal); bildNr += 1; return; }
+      requestAnimationFrame(bild);
+    };
+    requestAnimationFrame(bild);
+  }
+
+  function zeige() {
+    const brief = location.hash.replace(/^#/, "");
+    const gelesen = brief ? lesen(brief) : null;
+    teile = Array.isArray(gelesen) ? gelesen : null;
+    const stand = teile ? ["titel", "zeile"] : !brief ? ["leer", "leerZeile"] : gelesen === "neuer" ? ["neuer", "neuerZeile"] : ["kaputt", "kaputtZeile"];
+    setze("titel", T[stand[0]]); setze("zeile", T[stand[1]]);
+    for (const id of ["brett", "spielen", "stumm"]) el(id).hidden = !teile;
+    el("oeffnen").hidden = !(teile || gelesen === "neuer");
+    el("hilfe").hidden = el("oeffnen").hidden;
+    el("pro").hidden = !(teile && teile.some(p => PRO.includes(p.teil)));
+    // Nur ein geprüfter Brief (Zeichen aus dem festen Alphabet) wandert in den App-Link.
+    el("oeffnen").setAttribute("href", "murmelwerk://bahn/" + (teile || gelesen === "neuer" ? brief.toLowerCase() : ""));
+    halt();
+    setze("spielen", T.spielen);
+  }
+
+  for (const id of ["stumm", "oeffnen", "laden", "pro", "hilfe", "datenschutz"]) setze(id, T[id]);
+  el("brett").setAttribute("aria-label", T.brett);
+  el("spielen").addEventListener("click", () => (lauf && !lauf.fertig ? halt() : los()));
+  el("brett").addEventListener("click", () => (lauf && !lauf.fertig ? halt() : los()));
+  window.addEventListener("hashchange", zeige);
+  zeige();
+})();
+</script>
+</body>
+</html>
