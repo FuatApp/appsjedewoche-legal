@@ -16,12 +16,13 @@
   <h2>1. Verantwortlicher</h2>
   <p>Yusuf Fuat Sarac, Berliner Str. 31, 63477 Maintal, E-Mail: <a href="mailto:info@saracai.de">info@saracai.de</a>. Siehe auch das <a href="../impressum.html">Impressum</a>.</p>
 
-  <h2>2. Grundsatz: Deine Daten bleiben auf deinem Gerät</h2>
+  <h2>2. Grundsatz: Deine Inhalte bleiben auf deinem Gerät</h2>
   <p>Belegtresor ist „privacy by design". Deine Kaufbelege, Produkte, Garantiefristen und Beleg-Fotos werden
-  <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert (Apple SwiftData). Wir betreiben
+  <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert (Apple SwiftData). Wir betreiben dafür
   keine eigenen Server und übertragen diese Inhalte weder an uns noch an Dritte. Es ist <strong>kein Konto</strong>
-  erforderlich. Ausnahme ist die <strong>Werbung in der Gratisversion</strong> (Abschnitt 9): Dafür erhebt ein
-  Werbe-SDK Geräte- und Nutzungsdaten, aber nie deine Belege, Beträge oder Fotos.</p>
+  erforderlich. Davon zu unterscheiden ist die <strong>Werbung in der Gratisversion</strong> (Abschnitt 9): Solange
+  sie aktiv ist, erhebt das eingebundene Werbe-SDK selbst Geräte-, Nutzungs- und Diagnosedaten und sendet sie an
+  den Werbeanbieter. Deine Belege, Beträge und Fotos sind nie darunter.</p>
 
   <h2>3. Kamera (Beleg-Fotos)</h2>
   <p>Wenn du einen Beleg fotografierst, wird die Kamera genutzt, um das Foto <strong>direkt auf dem
@@ -59,24 +60,33 @@
   <p><strong>Wo:</strong> Die Gratisversion zeigt ab Version 1.2 ein Banner (320 × 50) unten in den Übersichten
   „Tresor“ und „Ablaufend“. Nie auf einem Beleg, einem Scan oder Foto, einer Detailansicht, im Eingabeformular,
   im Kauf-Fenster, während eines Kaufs oder im Onboarding.</p>
+  <p><strong>Ablauf:</strong> Bevor das Werbe-SDK zum ersten Mal startet, steht an der Stelle des Banners ein
+  kurzer Hinweis, dass die Gratisversion über dieses Banner finanziert wird, mit einem einzigen Knopf „Weiter“.
+  Eine eigene Auswahl trifft man dort nicht. Nach „Weiter“ fragt iOS über die
+  <strong>App-Tracking-Transparenz (ATT)</strong>, ob Belegtresor die Werbe-ID für Werbung nutzen darf (sofern
+  iOS das noch nicht gefragt hat). Erst danach startet das SDK. Nur wenn du im iOS-Dialog „Erlauben“ wählst, gibt
+  es personalisierte Werbung mit Werbe-ID. Lehnst du ab oder unterdrückt dein Gerät den Dialog, zeigt das Banner
+  ausschließlich neutrale, nicht personalisierte Werbung; die App meldet dem SDK dann ausdrücklich, dass keine
+  Einwilligung vorliegt und Daten nicht verkauft oder geteilt werden dürfen.</p>
   <p><strong>Was nicht übertragen wird:</strong> Deine Belege, Beträge, Fotos, Händler, Notizen und Fristen
-  gehen <strong>nie</strong> an den Werbeanbieter. Das Werbe-SDK erhält von der App nur den App-Schlüssel,
-  die Banner-Kennung und deine Werbe-Auswahl.</p>
-  <p><strong>Was das SDK selbst erhebt:</strong> eine Geräte-Kennung (die Werbe-ID/IDFA nur mit deiner
-  Tracking-Erlaubnis, sonst die Hersteller-Kennung IDFV), die IP-Adresse (daraus eine grobe Region),
-  Geräte- und Systemdaten, Daten zur Interaktion mit Anzeigen und Leistungsdaten. Laut Unity werden diese Daten
+  gehen <strong>nie</strong> an den Werbeanbieter. Belegtresor übergibt dem Werbe-SDK nur den App-Schlüssel,
+  die Banner-Kennung und die Datenschutz-Signale, die sich aus deiner Antwort im iOS-Dialog ergeben.</p>
+  <p><strong>Was das SDK selbst erhebt:</strong> eine Geräte-Kennung (die Werbe-ID/IDFA nur, wenn du Tracking
+  in iOS erlaubt hast, sonst die Hersteller-Kennung IDFV), die IP-Adresse (zur Ableitung einer groben Region für
+  die Werbeauslieferung), Geräte- und Systemdaten, Daten zur Interaktion mit Anzeigen, Leistungsdaten sowie
+  Absturz- und Diagnosedaten, mit denen der Anbieter das SDK funktionsfähig hält. Laut Unity werden diese Daten
   nicht mit deiner Identität verknüpft. Sie gehen an Unity/ironSource und können dabei in Länder außerhalb des
-  EWR (z. B. USA, Israel) übermittelt werden.</p>
-  <p><strong>Zweck:</strong> Finanzierung der Gratisversion durch Werbung, auf Wunsch nach deinen Interessen.</p>
-  <p><strong>Rechtsgrundlage und Auswahl:</strong> deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO und
-  § 25 Abs. 1 TDDDG. Bevor das Werbe-SDK startet, steht an der Stelle des Banners einmal die Frage, ob sich die
-  Werbung nach deinen Interessen richten darf („Ja, nach Interessen“ oder „Nein, lieber neutral“). Ohne Antwort
-  startet kein Werbe-SDK. Nur nach „Ja“ fragt iOS per <strong>App-Tracking-Transparenz (ATT)</strong>, ob die
-  App dich App-übergreifend nachverfolgen darf. Bei „Nein“ gibt es nur neutrale, nicht personalisierte Werbung
-  ohne Werbe-ID.</p>
-  <p><strong>Ändern und Widerruf:</strong> jederzeit in der App unter <em>Einstellungen &gt; Werbung</em>
-  (Schalter „Werbung nach Interessen“), die ATT-Erlaubnis zusätzlich in den iOS-Einstellungen. Der Widerruf
-  wirkt für die Zukunft.</p>
+  EWR (z. B. USA, Israel) übermittelt werden. Belegtresor selbst ermittelt keinen Standort.</p>
+  <p><strong>Zweck:</strong> Finanzierung der Gratisversion durch Werbung.</p>
+  <p><strong>Rechtsgrundlagen:</strong> Personalisierte Werbung mit Werbe-ID beruht auf deiner Einwilligung im
+  iOS-Dialog (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Neutrale Werbung ohne Werbe-ID sowie die dafür
+  technisch nötigen Zugriffe beruhen auf unserem berechtigten Interesse, die Gratisversion über Werbung zu
+  finanzieren (Art. 6 Abs. 1 lit. f DSGVO, § 25 Abs. 2 Nr. 2 TDDDG). Dieser Verarbeitung kannst du nach
+  Art. 21 DSGVO widersprechen, formlos per E-Mail an uns; ganz ohne Werbe-SDK nutzt du die App mit Belegtresor Pro.</p>
+  <p><strong>Ändern und Widerruf:</strong> Die Tracking-Freigabe verwaltet iOS, nicht die App: Einstellungen
+  &gt; Datenschutz &amp; Sicherheit &gt; Tracking. In Belegtresor zeigt <em>Einstellungen &gt; Werbung</em> den
+  aktuellen Stand und führt mit „In iOS ändern“ direkt dorthin. Eine Änderung übernimmt die App, sobald du
+  zurückkehrst; ein Widerruf wirkt für die Zukunft.</p>
   <p><strong>Belegtresor Pro:</strong> Mit einem aktiven Abo (auch nach „Wiederherstellen“) wird das Werbe-SDK
   nie gestartet, es gibt keinen Werbeplatz, und es gehen keine Daten an Unity/ironSource.</p>
   <p>Datenschutzerklärung von Unity für App-Nutzer: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
@@ -100,12 +110,13 @@
   <h2>1. Controller</h2>
   <p>Yusuf Fuat Sarac, Berliner Str. 31, 63477 Maintal, Germany, email: <a href="mailto:info@saracai.de">info@saracai.de</a>.</p>
 
-  <h2>2. Principle: your data stays on your device</h2>
+  <h2>2. Principle: your content stays on your device</h2>
   <p>Belegtresor is privacy by design. Your receipts, products, warranty deadlines and receipt photos are stored
-  <strong>only locally on your device</strong> (Apple SwiftData). We run no servers of our own and do not
-  transmit this content to us or to third parties. <strong>No account</strong> is required. The exception is
-  <strong>advertising in the free version</strong> (section 9): an ad SDK collects device and usage data for it,
-  but never your receipts, amounts or photos.</p>
+  <strong>only locally on your device</strong> (Apple SwiftData). We run no servers of our own for them and do
+  not transmit this content to us or to third parties. <strong>No account</strong> is required. Separate from
+  this is <strong>advertising in the free version</strong> (section 9): while it is active, the embedded ad SDK
+  itself collects device, usage and diagnostic data and sends it to the ad provider. Your receipts, amounts and
+  photos are never part of it.</p>
 
   <h2>3. Camera (receipt photos)</h2>
   <p>When you photograph a receipt, the camera is used to take the photo <strong>entirely on device</strong> and
@@ -141,23 +152,32 @@
   <p><strong>Where:</strong> from version 1.2 the free version shows one banner (320 × 50) at the bottom of
   the “Vault” and “Expiring” overviews. Never on a receipt, a scan or photo, a detail view, the entry form, the
   purchase screen, during a purchase or in onboarding.</p>
+  <p><strong>How it works:</strong> before the ad SDK starts for the first time, the banner spot shows a short
+  note that the free version is funded by this banner, with a single “Continue” button. No choice is made
+  there. After “Continue”, iOS asks via <strong>App Tracking Transparency (ATT)</strong> whether Belegtresor may
+  use the advertising ID for ads (unless iOS has already asked). Only then does the SDK start. You get
+  personalised ads with the advertising ID only if you tap “Allow” in the iOS dialog. If you decline, or your
+  device suppresses the dialog, the banner shows neutral, non-personalised ads only; the app then tells the SDK
+  explicitly that there is no consent and that data must not be sold or shared.</p>
   <p><strong>What is never shared:</strong> your receipts, amounts, photos, retailers, notes and deadlines are
-  <strong>never</strong> passed to the ad provider. The app only gives the ad SDK the app key, the banner ID
-  and your ad choice.</p>
+  <strong>never</strong> passed to the ad provider. Belegtresor gives the ad SDK only the app key, the banner
+  ID and the privacy signals that follow from your answer in the iOS dialog.</p>
   <p><strong>What the SDK collects itself:</strong> a device identifier (the advertising ID/IDFA only if you
-  allow tracking, otherwise the vendor identifier IDFV), the IP address (to derive a rough region), device and
-  system data, data about your interaction with ads and performance data. According to Unity this data is not
-  linked to your identity. It goes to Unity/ironSource and may be transferred to countries outside the EEA
-  (e.g. the USA, Israel).</p>
-  <p><strong>Purpose:</strong> funding the free version through advertising, interest-based only if you agree.</p>
-  <p><strong>Legal basis and choice:</strong> your consent, Art. 6(1)(a) GDPR and § 25(1) TDDDG (German
-  ePrivacy rules). Before the ad SDK starts, the banner spot asks once whether ads may follow your interests
-  (“Yes, by interests” or “No, keep them neutral”). Without an answer no ad SDK starts. Only after “Yes” does
-  iOS ask via <strong>App Tracking Transparency (ATT)</strong> whether the app may track you across apps.
-  With “No” you get neutral, non-personalised ads only, without the advertising ID.</p>
-  <p><strong>Change and withdrawal:</strong> any time in the app under <em>Settings &gt; Ads</em>
-  (“Interest-based ads” switch); you can also revoke the ATT permission in iOS Settings. Withdrawal takes
-  effect for the future.</p>
+  allowed tracking in iOS, otherwise the vendor identifier IDFV), the IP address (to derive a rough region for
+  ad delivery), device and system data, data about your interaction with ads, performance data, and crash and
+  diagnostic data the provider uses to keep the SDK working. According to Unity this data is not linked to your
+  identity. It goes to Unity/ironSource and may be transferred to countries outside the EEA (e.g. the USA,
+  Israel). Belegtresor itself does not determine your location.</p>
+  <p><strong>Purpose:</strong> funding the free version through advertising.</p>
+  <p><strong>Legal bases:</strong> personalised ads with the advertising ID rely on your consent in the iOS
+  dialog (Art. 6(1)(a) GDPR, § 25(1) TDDDG, German ePrivacy rules). Neutral ads without the advertising ID and
+  the access technically required for them rely on our legitimate interest in funding the free version through
+  advertising (Art. 6(1)(f) GDPR, § 25(2) no. 2 TDDDG). You can object to this processing under Art. 21 GDPR
+  with a short email to us; Belegtresor Pro lets you use the app without any ad SDK.</p>
+  <p><strong>Change and withdrawal:</strong> the tracking permission is managed by iOS, not by the app:
+  Settings &gt; Privacy &amp; Security &gt; Tracking. In Belegtresor, <em>Settings &gt; Ads</em> shows the
+  current status and takes you there via “Change in iOS”. The app picks up a change as soon as you return;
+  withdrawal takes effect for the future.</p>
   <p><strong>Belegtresor Pro:</strong> with an active subscription (also after “Restore”) the ad SDK is never
   started, there is no ad space and no data goes to Unity/ironSource.</p>
   <p>Unity privacy policy for app users: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
@@ -173,7 +193,7 @@
   <h2>12. Changes</h2>
   <p>We may update this policy; the current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-11-13 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-15 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
