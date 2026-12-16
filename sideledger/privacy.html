@@ -18,10 +18,11 @@
 
   <h2>2. Grundsatz: Deine Einnahmen bleiben auf deinem Gerät</h2>
   <p>Deine Einnahmen, Kunden, Notizen, Schätzungen und Einstellungen werden
-  <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert (Apple SwiftData). Wir betreiben
-  keine eigenen Server und übertragen diese Inhalte nicht an uns. Es ist <strong>kein Konto</strong>
-  erforderlich. Die Gratisversion zeigt ab Version 1.1 Werbung (siehe Abschnitt 5); auch dabei
-  verlassen deine Einnahmen und Steuerzahlen das Gerät nicht.</p>
+  <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert (Apple SwiftData). Für diese App-Daten
+  betreiben wir keine eigenen Server, und wir übertragen sie weder an uns noch an Dritte. Es ist
+  <strong>kein Konto</strong> erforderlich. Gesondert zu betrachten ist die Werbung in der Gratisversion ab
+  Version 1.1 (Abschnitt 5): Solange sie läuft, sammelt das eingebaute Werbe-SDK eigenständig technische
+  Daten und schickt sie an den Werbeanbieter. Deine Einnahmen und Steuerzahlen gehören nie dazu.</p>
 
   <h2>3. Abonnements (SideLedger Pro)</h2>
   <p>Käufe und Abos werden vollständig über <strong>Apple (In-App-Kauf, StoreKit)</strong> abgewickelt;
@@ -34,27 +35,48 @@
   geräteinternen geteilten Speicher (App Group). Diese Daten verlassen das Gerät nicht.</p>
 
   <h2>5. Werbung in der Gratisversion</h2>
-  <p>Seit Version 1.1 zeigt die <strong>kostenlose Version</strong> ein kleines Werbebanner (320×50) am Ende
-  der Einnahmen-Liste und in den Einstellungen. Es erscheint nie auf Detail-, Report-, Export- oder Kaufansichten.
-  Die Anzeigen liefert <strong>Unity LevelPlay</strong> (Unity Technologies / ironSource) mit dem Netzwerk
-  ironSource Ads. Mit <strong>SideLedger Pro</strong> ist die App werbefrei; für Abonnentinnen und Abonnenten
-  wird das Werbe-SDK nicht gestartet, auch nicht nach „Käufe wiederherstellen“.</p>
-  <p><strong>Was nicht übertragen wird:</strong> Einnahmen, Beträge, Kunden, Notizen, Steuer- und
-  Rücklagen-Schätzungen. Die App gibt diese Daten nicht an das Werbe-SDK weiter.</p>
-  <p><strong>Was der Werbepartner verarbeitet:</strong> technische Gerätedaten (z. B. Gerätetyp,
-  Betriebssystem, Sprache, ungefähre Region aus der IP-Adresse), Anzeige-Interaktionen (Einblendung, Klick)
-  und Leistungsdaten (z. B. Ladezeiten). Die Werbe-ID deines Geräts (IDFA) nur, wenn du am Werbeplatz
-  „Passend für mich“ gewählt <strong>und</strong> in der iOS-Abfrage (App-Tracking-Transparenz) zugestimmt hast.</p>
-  <p><strong>Deine Wahl:</strong> Bevor das Werbe-SDK startet, fragt die App am Werbeplatz, ob Anzeigen
-  personalisiert sein dürfen. Wählst du „Nur allgemeine“, erhält Unity LevelPlay keine Einwilligung und das
-  Signal „nicht verkaufen/teilen“; die iOS-Tracking-Abfrage erscheint dann nicht. Ändern kannst du das jederzeit
-  unter Einstellungen › Anzeige › „Personalisierte Anzeigen“ sowie in den iOS-Einstellungen unter
-  Datenschutz &amp; Sicherheit › Tracking.</p>
-  <p><strong>Rechtsgrundlagen:</strong> personalisierte Werbung und Zugriff auf die Werbe-ID: Einwilligung
-  (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), jederzeit widerrufbar; nicht personalisierte Werbung:
-  berechtigtes Interesse an der Finanzierung der kostenlosen Version (Art. 6 Abs. 1 lit. f DSGVO).
-  Unity kann Daten in Drittländer (u. a. USA) übermitteln. Details: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Datenschutzerklärung
-  von Unity</a>.</p>
+  <p><strong>Platzierung:</strong> Seit Version 1.1 zeigt die <strong>kostenlose Version</strong> genau ein
+  Werbebanner (320×50). Es steht als eigener Listenabschnitt am Ende der Einnahmen-Liste und in den
+  Einstellungen. In der Kaufansicht (Paywall), während eines Kaufs, im Onboarding, in Einnahme-Details, im
+  Rücklagen-Report und beim Export erscheint es nie. Die Anzeigen liefert <strong>Unity LevelPlay</strong>
+  (Unity Technologies / ironSource, SDK-Version 9.5.0) über das Netzwerk ironSource Ads. Bleibt die Fläche
+  leer, wurde in diesem Moment kein Werbemittel ausgeliefert.</p>
+  <p><strong>So läuft es ab:</strong> Solange das Werbe-SDK noch nicht gestartet ist, steht am Werbeplatz nur ein
+  kurzer Hinweis, dass die Gratisversion über dieses Banner bezahlt wird, und ein einziger Knopf „Weiter“. Eine
+  Auswahl gibt es an dieser Stelle nicht. Tippst du auf „Weiter“, zeigt iOS den Dialog der
+  <strong>App-Tracking-Transparenz (ATT)</strong>, sofern iOS dich für SideLedger noch nicht gefragt hat; erst
+  danach startet das SDK. Personalisierte Werbung mit der Werbe-ID (IDFA) gibt es ausschließlich, wenn du dort
+  „Erlauben“ antwortest. Hat iOS die Frage schon früher entschieden oder sind Tracking-Anfragen in den
+  iOS-Einstellungen gesperrt, erscheint kein Dialog; maßgeblich ist dann der vorhandene iOS-Stand. Ohne
+  Freigabe fordert SideLedger ausschließlich neutrale, nicht personalisierte Werbung an und teilt dem SDK mit,
+  dass keine Einwilligung besteht und Daten weder verkauft noch geteilt werden dürfen.</p>
+  <p><strong>Was nicht übertragen wird:</strong> Einnahmen, Beträge, Kunden, Notizen sowie Steuer- und
+  Rücklagen-Werte gibt SideLedger <strong>nie</strong> an das Werbe-SDK weiter. Die App übergibt dem SDK nur
+  den App-Schlüssel, die Kennung des Banners und die Datenschutz-Signale, die aus deiner ATT-Antwort folgen.</p>
+  <p><strong>Was das SDK selbst erhebt:</strong> die Werbe-ID (nur mit ATT-Freigabe, sonst die
+  Hersteller-Kennung IDFV), Daten zu deiner Interaktion mit Anzeigen (Einblendung, Klick), Werbedaten,
+  Leistungsdaten (z. B. Ladezeiten), technische Geräte- und Systemangaben, eine grobe Region, die aus der
+  IP-Adresse für die Auslieferung der Werbung abgeleitet wird, sowie Absturz- und Diagnosedaten, die der
+  Anbieter braucht, damit das SDK zuverlässig funktioniert. Nach Angaben von Unity werden diese Daten nicht mit
+  deiner Identität verknüpft. Sie gehen an Unity/ironSource, auch in Länder außerhalb des EWR (u. a. USA,
+  Israel). SideLedger selbst bestimmt keinen Standort.</p>
+  <p><strong>Netzwerk:</strong> In der App ist <code>NSAllowsArbitraryLoads</code> aktiviert, weil LevelPlay
+  Werbemittel teilweise über HTTP lädt. SideLedger selbst lädt keine Inhalte aus dem Netz.</p>
+  <p><strong>Zweck:</strong> Finanzierung der kostenlosen Version durch Werbung.</p>
+  <p><strong>Rechtsgrundlagen:</strong> Für personalisierte Werbung mit Werbe-ID ist deine Einwilligung im
+  iOS-Dialog die Grundlage (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Neutrale Werbung ohne Werbe-ID und
+  die dafür technisch unbedingt nötigen Zugriffe auf dein Gerät stützen wir auf unser berechtigtes Interesse,
+  die Gratisversion über Werbung zu finanzieren (Art. 6 Abs. 1 lit. f DSGVO, § 25 Abs. 2 Nr. 2 TDDDG). Du
+  kannst dieser Verarbeitung nach Art. 21 DSGVO jederzeit widersprechen, eine kurze E-Mail an uns genügt. Ganz
+  ohne Werbe-SDK nutzt du SideLedger mit SideLedger Pro.</p>
+  <p><strong>Ändern und Widerruf:</strong> Die Freigabe der Werbe-ID liegt bei iOS, nicht bei der App. Ändern
+  kannst du sie nur in den iOS-Einstellungen unter Datenschutz &amp; Sicherheit › Tracking. In SideLedger
+  zeigen die Einstellungen den aktuellen iOS-Stand an und bringen dich per Knopf direkt zu den
+  iOS-Einstellungen der App. Eine Änderung gilt, sobald du in die App zurückkehrst; ein Widerruf wirkt für die
+  Zukunft.</p>
+  <p><strong>SideLedger Pro:</strong> Mit einem aktiven Abo, auch nach „Käufe wiederherstellen“, startet das
+  Werbe-SDK nie, es gibt keinen Werbeplatz, und an Unity/ironSource gehen keine Daten.</p>
+  <p>Datenschutzerklärung von Unity für App-Nutzer: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
   <p>Eine eigene Analyse oder ein eigenes Tracking betreiben wir nicht.</p>
 
   <h2>6. Deine Rechte</h2>
@@ -78,9 +100,11 @@
 
   <h2>2. Principle: your income data stays on your device</h2>
   <p>Your income entries, clients, notes, estimates and settings are stored
-  <strong>only locally on your device</strong> (Apple SwiftData). We run no servers of our own and do not
-  transmit this content to us. <strong>No account</strong> is required. Since version 1.1 the free version
-  shows ads (see section 5); your income and tax figures still never leave your device.</p>
+  <strong>only locally on your device</strong> (Apple SwiftData). We run no servers of our own for this app
+  data and do not transmit it to us or to third parties. <strong>No account</strong> is required. Advertising
+  in the free version from version 1.1 is a separate matter (section 5): while it runs, the built-in ad SDK
+  gathers technical data on its own and sends it to the ad provider. Your income and tax figures are never
+  part of that.</p>
 
   <h2>3. Subscriptions (SideLedger Pro)</h2>
   <p>Purchases and subscriptions are processed entirely by <strong>Apple (In-App Purchase, StoreKit)</strong>;
@@ -93,25 +117,44 @@
   shared container (App Group). This data never leaves your device.</p>
 
   <h2>5. Ads in the free version</h2>
-  <p>Since version 1.1 the <strong>free version</strong> shows one small ad banner (320×50) at the end of the
-  income list and in Settings. It never appears on detail, report, export or purchase screens. Ads are served
-  by <strong>Unity LevelPlay</strong> (Unity Technologies / ironSource) using the ironSource Ads network.
-  <strong>SideLedger Pro</strong> is ad-free; for subscribers the ad SDK is never started, including after
-  Restore Purchases.</p>
-  <p><strong>Never shared:</strong> income, amounts, clients, notes, tax and set-aside estimates. The app does
-  not pass this data to the ad SDK.</p>
-  <p><strong>Processed by the ad partner:</strong> technical device data (e.g. device type, OS, language,
-  approximate region from the IP address), ad interactions (impression, click) and performance data (e.g. load
-  times). Your device's advertising identifier (IDFA) only if you chose "Suit them to me" at the ad spot
-  <strong>and</strong> allowed tracking in the iOS App Tracking Transparency prompt.</p>
-  <p><strong>Your choice:</strong> before the ad SDK starts, the app asks at the ad spot whether ads may be
-  personalized. If you choose "Generic ads only", Unity LevelPlay receives no consent and a "do not sell/share"
-  signal, and the iOS tracking prompt is not shown. You can change this anytime under Settings › Ad ›
-  "Personalized ads" and in iOS Settings › Privacy &amp; Security › Tracking.</p>
-  <p><strong>Legal bases:</strong> personalized ads and access to the advertising ID: consent (Art. 6(1)(a)
-  GDPR, Section 25(1) TDDDG), revocable anytime; non-personalized ads: legitimate interest in funding the free
-  version (Art. 6(1)(f) GDPR). Unity may transfer data to third countries (including the USA). Details:
-  <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity's privacy policy</a>.</p>
+  <p><strong>Placement:</strong> since version 1.1 the <strong>free version</strong> shows exactly one ad
+  banner (320×50). It sits in its own list section at the end of the income list and in Settings. It never
+  appears on the paywall, during a purchase, in onboarding, on entry details, on the set-aside report or in
+  export. Ads are delivered by <strong>Unity LevelPlay</strong> (Unity Technologies / ironSource, SDK 9.5.0)
+  through the ironSource Ads network. An empty space means no ad was served at that moment.</p>
+  <p><strong>How it works:</strong> until the ad SDK has started, the ad spot only shows a short note that the
+  free version is paid for by this banner, plus a single “Continue” button. There is no choice to make at that
+  point. After “Continue”, iOS shows the <strong>App Tracking Transparency (ATT)</strong> dialog if it has not
+  yet asked you about SideLedger; only then does the SDK start. Personalized ads using the advertising ID
+  (IDFA) are requested only if you answer “Allow” there. If iOS already has an answer on file, or tracking
+  requests are turned off in iOS Settings, no dialog appears and the existing iOS setting applies. Without
+  permission SideLedger requests neutral, non-personalized ads only and tells the SDK that there is no consent
+  and that data must not be sold or shared.</p>
+  <p><strong>Never shared:</strong> SideLedger <strong>never</strong> passes income, amounts, clients, notes or
+  tax and set-aside figures to the ad SDK. The app hands the SDK only the app key, the banner ID and the
+  privacy signals that follow from your ATT answer.</p>
+  <p><strong>What the SDK collects itself:</strong> the advertising ID (only with ATT permission, otherwise the
+  vendor identifier IDFV), data on your interaction with ads (impression, click), advertising data, performance
+  data (e.g. load times), technical device and system details, a rough region derived from the IP address for
+  ad delivery, and crash and diagnostic data the provider needs to keep the SDK working. According to Unity
+  this data is not linked to your identity. It goes to Unity/ironSource, including to countries outside the
+  EEA (e.g. the USA, Israel). SideLedger itself does not determine your location.</p>
+  <p><strong>Network:</strong> the app enables <code>NSAllowsArbitraryLoads</code> because LevelPlay loads some
+  ad creatives over HTTP. SideLedger itself loads no content from the network.</p>
+  <p><strong>Purpose:</strong> funding the free version through advertising.</p>
+  <p><strong>Legal bases:</strong> personalized ads with the advertising ID are based on your consent in the
+  iOS dialog (Art. 6(1)(a) GDPR, Section 25(1) TDDDG, German ePrivacy rules). Neutral ads without the
+  advertising ID, and the device access strictly needed for them, are based on our legitimate interest in
+  funding the free version through ads (Art. 6(1)(f) GDPR, Section 25(2) no. 2 TDDDG). You may object to this
+  processing at any time under Art. 21 GDPR; a short email to us is enough. With SideLedger Pro you use the app
+  without any ad SDK.</p>
+  <p><strong>Change and withdrawal:</strong> permission for the advertising ID is controlled by iOS, not by the
+  app. You can change it only in iOS Settings › Privacy &amp; Security › Tracking. In SideLedger, Settings shows
+  the current iOS status and has a button that opens the app's page in iOS Settings. A change applies as soon
+  as you return to the app; withdrawal takes effect for the future.</p>
+  <p><strong>SideLedger Pro:</strong> with an active subscription, including after Restore Purchases, the ad
+  SDK never starts, there is no ad spot and no data goes to Unity/ironSource.</p>
+  <p>Unity privacy policy for app users: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
   <p>We run no analytics or tracking of our own.</p>
 
   <h2>6. Your rights</h2>
@@ -125,7 +168,7 @@
   <h2>8. Changes</h2>
   <p>We may update this policy; the current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-11-13 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-16 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>

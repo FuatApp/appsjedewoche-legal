@@ -47,18 +47,26 @@
   Als Werbenetz ist nur „ironSource Ads“ aktiv.</p>
   <p><strong>Wo:</strong> nur unten auf der Übersicht des Wissens-Tabs (allgemeiner Kostenarten-Katalog). Nie auf
   einer Abrechnung, ihren Positionen, dem Prüfbericht, den Fristen, beim Scannen, im Kauf-Fenster oder im Onboarding.</p>
-  <p><strong>Einwilligung:</strong> Bevor das Werbe-SDK startet, fragt die App an dieser Stelle einmal, ob die
-  Werbung zu deinen Interessen passen darf. Ohne Antwort startet kein SDK. Nur bei „Ja“ fragt iOS zusätzlich nach
-  der Tracking-Erlaubnis (App-Tracking-Transparenz). Deine Wahl änderst oder widerrufst du jederzeit unter
-  Einstellungen &gt; Werbung („Personalisierte Werbung“) sowie in den iOS-Einstellungen unter Datenschutz &gt; Tracking.</p>
+  <p><strong>Ablauf und Einwilligung:</strong> Bevor das Werbe-SDK startet, steht an dieser Stelle ein kurzer
+  Hinweis zur Werbung mit einem einzigen Knopf „Weiter“. Die App selbst stellt dir keine eigene Frage. Nach „Weiter“
+  fragt iOS mit dem Systemdialog der App-Tracking-Transparenz, ob Nebenkosten-Check deine Werbe-ID (IDFA) nutzen
+  darf, sofern iOS dich dazu noch nicht gefragt hat; erst danach startet das SDK. Personalisierte Werbung gibt es
+  nur, wenn du dort erlaubst. Hast du in iOS „Apps erlauben, Tracking anzufordern“ ausgeschaltet oder schon
+  entschieden, erscheint kein Dialog und die Werbung bleibt neutral. Den aktuellen Stand siehst du unter
+  Einstellungen &gt; Werbung; ändern oder widerrufen kannst du ihn jederzeit in den iOS-Einstellungen unter
+  Datenschutz &amp; Sicherheit &gt; Tracking (der Knopf „In den iOS-Einstellungen ändern“ führt direkt dorthin).
+  Die App übernimmt die Änderung, sobald du zu ihr zurückkehrst.</p>
   <p><strong>Daten:</strong> Geräte-Kennung (Werbe-ID/IDFA nur mit deiner Tracking-Erlaubnis, sonst die
   Hersteller-Kennung IDFV), IP-Adresse (daraus eine grobe Region), Geräte- und Systemangaben, Interaktionen mit
-  Anzeigen und technische Leistungsdaten. Nach Angaben von Unity werden diese Daten nicht mit deiner Identität
+  Anzeigen, technische Leistungsdaten sowie Absturz- und Diagnosedaten des Werbe-SDK. Nach Angaben von Unity werden diese Daten nicht mit deiner Identität
   verknüpft. Sie gehen an Unity/ironSource und können dabei in Länder außerhalb des EWR (z. B. USA, Israel)
   übermittelt werden. <strong>Inhalte deiner Abrechnungen, Beträge, Adressen und Scans gehören nie dazu.</strong></p>
-  <p><strong>Zweck und Rechtsgrundlage:</strong> Ausspielung und Abrechnung von Werbung, bei „Ja“ personalisiert.
-  Grundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Bei „Lieber neutral“ erhält
-  das SDK das Signal „keine Einwilligung“ bzw. „nicht verkaufen“ und zeigt nur allgemeine Werbung.</p>
+  <p><strong>Zweck und Rechtsgrundlage:</strong> Ausspielung, Abrechnung und technische Stabilität der Werbung.
+  Personalisierte Werbung beruht auf deiner Einwilligung im iOS-Dialog (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1
+  TDDDG); den Widerruf erklärst du in den iOS-Einstellungen, er wirkt für die Zukunft. Ohne diese Freigabe erhält das
+  SDK die Signale „keine Einwilligung“ und „nicht verkaufen“ und liefert nur neutrale Werbung; Grundlage dafür ist
+  unser berechtigtes Interesse an der Finanzierung der Gratisversion (Art. 6 Abs. 1 lit. f DSGVO, § 25 Abs. 2 Nr. 2
+  TDDDG). Dieser Verarbeitung kannst du nach Art. 21 DSGVO widersprechen; mit Pro entfällt die Werbung ganz.</p>
   <p><strong>Mehr dazu:</strong> <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Datenschutzerklärung von Unity</a>.</p>
 
   <h2>8. Deine Rechte</h2>
@@ -112,18 +120,24 @@
   <p><strong>Where:</strong> only at the bottom of the Learn tab overview (the general cost-category catalog).
   Never on a bill, its cost lines, the check report, the deadlines, while scanning, in the purchase screen or in
   onboarding.</p>
-  <p><strong>Consent:</strong> before the ad SDK starts, the App asks once at that spot whether ads may match your
-  interests. Without an answer no SDK starts. Only after "Yes" does iOS also ask for tracking permission (App
-  Tracking Transparency). You can change or withdraw your choice any time under Settings &gt; Ads ("Personalized
-  ads") and in iOS Settings under Privacy &gt; Tracking.</p>
+  <p><strong>Flow and consent:</strong> before the ad SDK starts, that spot shows a short note about the ads with
+  a single button, "Continue". The App itself asks you no question of its own. After "Continue", iOS shows the App
+  Tracking Transparency system dialog asking whether Nebenkosten-Check may use your advertising ID (IDFA), unless
+  iOS has already asked you; only then does the SDK start. Ads are personalized only if you allow it there. If
+  "Allow Apps to Request to Track" is off in iOS or you have already decided, no dialog appears and ads stay
+  neutral. Settings &gt; Ads shows the current status; you can change or withdraw it any time in iOS Settings under
+  Privacy &amp; Security &gt; Tracking (the "Change in iOS Settings" button takes you there). The App picks up the
+  change when you return to it.</p>
   <p><strong>Data:</strong> device identifier (advertising ID/IDFA only with your tracking permission, otherwise the
-  vendor ID IDFV), IP address (used for a coarse region), device and system information, ad interactions and
-  technical performance data. According to Unity this data is not linked to your identity. It goes to
+  vendor ID IDFV), IP address (used for a coarse region), device and system information, ad interactions,
+  technical performance data, and crash and diagnostic data of the ad SDK. According to Unity this data is not linked to your identity. It goes to
   Unity/ironSource and may be transferred to countries outside the EEA (e.g. USA, Israel). <strong>Bill content,
   amounts, addresses and scans are never part of it.</strong></p>
-  <p><strong>Purpose and legal basis:</strong> serving and measuring ads, personalized after "Yes". Legal basis is
-  your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG). After "Keep them neutral" the SDK receives "no consent" /
-  "do not sell" and shows general ads only.</p>
+  <p><strong>Purpose and legal basis:</strong> serving, measuring and keeping the ads technically stable.
+  Personalized ads are based on your consent in the iOS dialog (Art. 6(1)(a) GDPR, § 25(1) TDDDG); you withdraw it
+  in iOS Settings with effect for the future. Without that permission the SDK receives "no consent" and "do not
+  sell" and serves neutral ads only; the basis for this is our legitimate interest in funding the free version
+  (Art. 6(1)(f) GDPR, § 25(2) no. 2 TDDDG). You may object under Art. 21 GDPR; with Pro there are no ads at all.</p>
   <p><strong>More:</strong> <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity privacy policy</a>.</p>
 
   <h2>8. Your rights</h2>
@@ -137,7 +151,7 @@
   <h2>10. Changes</h2>
   <p>We update this policy when the App changes. The current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-11-13 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-16 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
