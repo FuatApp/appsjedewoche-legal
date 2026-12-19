@@ -60,12 +60,14 @@
   <p><strong>Wo:</strong> Die Gratisversion zeigt ab Version 1.2 ein Banner (320 × 50) unten in den Übersichten
   „Tresor“ und „Ablaufend“. Nie auf einem Beleg, einem Scan oder Foto, einer Detailansicht, im Eingabeformular,
   im Kauf-Fenster, während eines Kaufs oder im Onboarding.</p>
-  <p><strong>Ablauf:</strong> Bevor das Werbe-SDK zum ersten Mal startet, steht an der Stelle des Banners ein
-  kurzer Hinweis, dass die Gratisversion über dieses Banner finanziert wird, mit einem einzigen Knopf „Weiter“.
-  Eine eigene Auswahl trifft man dort nicht. Nach „Weiter“ fragt iOS über die
-  <strong>App-Tracking-Transparenz (ATT)</strong>, ob Belegtresor die Werbe-ID für Werbung nutzen darf (sofern
-  iOS das noch nicht gefragt hat). Erst danach startet das SDK. Nur wenn du im iOS-Dialog „Erlauben“ wählst, gibt
-  es personalisierte Werbung mit Werbe-ID. Lehnst du ab oder unterdrückt dein Gerät den Dialog, zeigt das Banner
+  <p><strong>Ablauf:</strong> Ab Version 1.3 fragt iOS in der Gratisversion beim ersten Start gleich nach dem
+  Onboarding über die <strong>App-Tracking-Transparenz (ATT)</strong>, ob Belegtresor die Werbe-ID für Werbung
+  nutzen darf (sofern iOS das noch nicht gefragt hat). Eine eigene Auswahl der App gibt es davor nicht. Erst nach
+  deiner Antwort startet das Werbe-SDK. Zeigt iOS die Frage in diesem Moment nicht an, wird nichts gespeichert und
+  keine Werbung geladen; an der Stelle des Banners steht dann ein kurzer Hinweis mit einem einzigen Knopf „Weiter“,
+  der dieselbe iOS-Frage auslöst, und beim nächsten Öffnen fragt die App erneut. Nur wenn du im iOS-Dialog
+  „Erlauben“ wählst, gibt es personalisierte Werbung mit Werbe-ID. Lehnst du ab oder unterdrückt dein Gerät den
+  Dialog, zeigt das Banner
   ausschließlich neutrale, nicht personalisierte Werbung; die App meldet dem SDK dann ausdrücklich, dass keine
   Einwilligung vorliegt und Daten nicht verkauft oder geteilt werden dürfen.</p>
   <p><strong>Was nicht übertragen wird:</strong> Deine Belege, Beträge, Fotos, Händler, Notizen und Fristen
@@ -152,11 +154,13 @@
   <p><strong>Where:</strong> from version 1.2 the free version shows one banner (320 × 50) at the bottom of
   the “Vault” and “Expiring” overviews. Never on a receipt, a scan or photo, a detail view, the entry form, the
   purchase screen, during a purchase or in onboarding.</p>
-  <p><strong>How it works:</strong> before the ad SDK starts for the first time, the banner spot shows a short
-  note that the free version is funded by this banner, with a single “Continue” button. No choice is made
-  there. After “Continue”, iOS asks via <strong>App Tracking Transparency (ATT)</strong> whether Belegtresor may
-  use the advertising ID for ads (unless iOS has already asked). Only then does the SDK start. You get
-  personalised ads with the advertising ID only if you tap “Allow” in the iOS dialog. If you decline, or your
+  <p><strong>How it works:</strong> from version 1.3, iOS asks via <strong>App Tracking Transparency
+  (ATT)</strong> on first launch, right after onboarding, whether Belegtresor may use the advertising ID for ads
+  (unless iOS has already asked). The app offers no choice of its own before that. The ad SDK starts only after
+  your answer. If iOS does not show the question at that moment, nothing is stored and no ad is loaded; the banner
+  spot then shows a short note with a single “Continue” button that triggers the same iOS question, and the app
+  asks again the next time you open it. You get personalised ads with the advertising ID only if you tap “Allow”
+  in the iOS dialog. If you decline, or your
   device suppresses the dialog, the banner shows neutral, non-personalised ads only; the app then tells the SDK
   explicitly that there is no consent and that data must not be sold or shared.</p>
   <p><strong>What is never shared:</strong> your receipts, amounts, photos, retailers, notes and deadlines are
@@ -193,7 +197,7 @@
   <h2>12. Changes</h2>
   <p>We may update this policy; the current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-12-15 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-19 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
