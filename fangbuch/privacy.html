@@ -42,8 +42,13 @@
   Onboarding, im Kauf-Fenster, beim Kauf, beim Erfassen eines Fangs, beim Export oder in den Einstellungen.
   Wer Fangbuch Pro abonniert hat (auch nach „Käufe wiederherstellen“), sieht keine Werbung; das Werbe-SDK
   wird dann gar nicht gestartet.</p>
-  <p><strong>Wann:</strong> Am Werbeplatz erscheint zuerst ein kurzer Hinweis mit dem Knopf „Weiter“. Danach
-  fragt iOS, ob Fangbuch dir folgen darf (App-Tracking-Transparenz). Erst dann startet das SDK. Erlaubst du das,
+  <p><strong>Wann:</strong> Gleich nach der Einführung, beim ersten Start der Gratisversion, fragt iOS, ob
+  Fangbuch dir folgen darf (App-Tracking-Transparenz). Das Werbe-SDK startet erst, wenn du im iOS-Dialog
+  geantwortet hast; vorher wird nichts an den Werbepartner gesendet. Zeigt iOS den Dialog nicht an (etwa weil die
+  App gerade nicht im Vordergrund war), bleibt das SDK aus, und iOS fragt beim nächsten Öffnen erneut; bis dahin
+  steht am Werbeplatz nur ein kurzer Hinweis mit dem Knopf „Weiter“, der dieselbe iOS-Frage stellt. Ob du ein
+  Abo hast, prüft Fangbuch dafür lokal auf deinem Gerät (StoreKit); mit Fangbuch Pro gibt es weder die Frage
+  noch Werbung. Erlaubst du das Tracking,
   darf der Werbepartner die Werbe-ID (IDFA) für passendere Werbung nutzen; lehnst du ab, zeigt das Banner nur
   nicht personalisierte Werbung. Ändern kannst du das jederzeit in iOS unter Einstellungen &gt; Datenschutz &amp;
   Sicherheit &gt; Tracking; Fangbuch zeigt den aktuellen Stand unter Einstellungen &gt; „Werbung in der Gratisversion“.</p>
@@ -61,6 +66,9 @@
   Werbung und ohne Werbe-SDK auskommt.</p>
   <p><strong>Mehr dazu:</strong> <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Datenschutzhinweise von Unity</a>.</p>
   <p>Eine eigene Analyse oder ein eigenes Tracking durch uns gibt es nicht.</p>
+  <p><strong>Bewertungsfrage:</strong> Nach einigen neu eingetragenen Fängen bittet Fangbuch selten (höchstens
+  einmal je Version) über den Apple-Dialog um eine Bewertung. Fangbuch speichert dafür nur auf deinem Gerät, wie
+  viele Fänge du neu eingetragen hast und wann zuletzt gefragt wurde; die Bewertung selbst geht nur an Apple.</p>
 
   <h2>6. Deine Rechte</h2>
   <p>Du hast nach DSGVO Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit.
@@ -104,8 +112,13 @@
   <p><strong>Where:</strong> one banner (320×50) at the bottom of the catch list and the statistics. No banner in
   onboarding, on the unlock screen, during a purchase, while logging a catch, during export or in Settings.
   Fangbuch Pro subscribers (also after “Restore purchases”) see no ads; the ad SDK is not started at all.</p>
-  <p><strong>When:</strong> the banner space first shows a short note with a “Continue” button. After that, iOS
-  asks whether Fangbuch may track you (App Tracking Transparency). Only then does the SDK start. If you allow it,
+  <p><strong>When:</strong> right after the introduction, on the first launch of the free version, iOS asks
+  whether Fangbuch may track you (App Tracking Transparency). The ad SDK starts only once you have answered the
+  iOS prompt; nothing is sent to the ad partner before that. If iOS does not display the prompt (for example
+  because the app was not in the foreground), the SDK stays off and iOS asks again the next time you open the app;
+  until then the banner space only shows a short note with a “Continue” button that triggers the same iOS
+  prompt. Fangbuch checks whether you have a subscription locally on your device (StoreKit); with Fangbuch Pro
+  there is neither the prompt nor any ads. If you allow tracking,
   the ad partner may use the advertising ID (IDFA) for more relevant ads; if you decline, the banner shows
   non-personalised ads only. You can change this anytime in iOS under Settings &gt; Privacy &amp; Security &gt;
   Tracking; Fangbuch shows the current state under Settings &gt; “Ads in the free version”.</p>
@@ -122,6 +135,9 @@
   object under Art. 21 GDPR by emailing us, or simply use Fangbuch Pro, which has no ads and no ad SDK at all.</p>
   <p><strong>More:</strong> <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity privacy policy</a>.</p>
   <p>We run no analytics or tracking of our own.</p>
+  <p><strong>Rating request:</strong> after you have logged a few new catches, Fangbuch occasionally (at most once
+  per version) asks for a rating via Apple's dialog. For this, Fangbuch stores only on your device how many catches
+  you have newly logged and when it last asked; the rating itself goes to Apple only.</p>
 
   <h2>6. Your rights</h2>
   <p>Under the GDPR you have rights to access, rectification, erasure, restriction and portability. As your
@@ -134,7 +150,7 @@
   <h2>8. Changes</h2>
   <p>We may update this policy; the current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-12-15 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-19 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
