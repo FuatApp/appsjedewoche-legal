@@ -76,12 +76,15 @@
   Diagnosedaten; dabei werden die Tracking-Domains *.startappservice.com angesprochen.</p>
   <p>Beide Anbieter können Daten auch in Länder außerhalb des EWR (z. B. USA, Israel) übermitteln.</p>
   <p><strong>Rechtsgrundlage:</strong> deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO (und § 25 Abs. 1
-  TDDDG). Im EWR, Vereinigten Königreich und der Schweiz (sowie wenn der Standort unbekannt ist) startet
-  das Werbe-SDK erst, nachdem du in der App ausdrücklich zugestimmt hast; „Ja“ und „Nein“ sind
-  gleichwertig. Danach fragt iOS ggf. zusätzlich per <strong>App-Tracking-Transparenz (ATT)</strong>, ob
-  die App dich App-übergreifend nachverfolgen darf. Lehnst du ab, gibt es nur nicht personalisierte
-  Werbung bzw. keine. In anderen Ländern gibt es keine eigene Abfrage: iOS fragt zuerst per ATT, danach
-  startet das Werbe-SDK. Personalisierte Werbung schaltest du dort in den Werbe-Einstellungen ab.</p>
+  TDDDG). <strong>Ablauf (ab Version 1.1):</strong> Beim ersten Start der kostenlosen Version fragt iOS
+  zuerst per <strong>App-Tracking-Transparenz (ATT)</strong>, ob die App dich App-übergreifend
+  nachverfolgen darf. Vor deiner Antwort startet kein Werbe-SDK und es werden keine Daten an einen
+  Werbeanbieter übertragen; kommt der iOS-Dialog nicht zustande, fragt iOS beim nächsten Öffnen erneut.
+  Lehnst du ab, gibt es nur nicht personalisierte Werbung und keine weitere Abfrage. Erlaubst du Tracking,
+  zeigt die App im EWR, Vereinigten Königreich und der Schweiz (sowie wenn der Standort unbekannt ist)
+  danach eine eigene Abfrage mit gleichwertigen Knöpfen „Ja“ und „Nein“; erst nach deiner Antwort lädt
+  Werbung, bei „Nein“ nicht personalisiert. In anderen Ländern startet das Werbe-SDK direkt nach der
+  ATT-Antwort; personalisierte Werbung schaltest du dort in den Werbe-Einstellungen ab.</p>
   <p><strong>Widerruf:</strong> jederzeit unter <em>Einstellungen &gt; Werbe-Einstellungen</em> in der App;
   die ATT-Erlaubnis kannst du in den iOS-Einstellungen widerrufen. Der Widerruf wirkt für die Zukunft.</p>
   <p><strong>Pro-Nutzer:</strong> Mit aktivem Pro (Abo oder Lifetime) wird das Werbe-SDK nicht gestartet
@@ -162,11 +165,14 @@
   and diagnostics; the tracking domains *.startappservice.com are contacted.</p>
   <p>Both providers may transfer data to countries outside the EEA (e.g. the USA, Israel).</p>
   <p><strong>Legal basis:</strong> your consent, Art. 6(1)(a) GDPR (and the applicable ePrivacy rules).
-  In the EEA, the UK and Switzerland (and when your region is unknown) the ad SDK only starts after you
-  have explicitly agreed in the app; “Yes” and “No” are equally prominent. iOS may then additionally ask
-  via <strong>App Tracking Transparency (ATT)</strong> whether the app may track you across apps. If you
-  decline, you get non-personalised ads or none. In other countries there is no in-app dialog: iOS asks via
-  ATT first, then the ad SDK starts. You can turn off personalised ads there in the ad settings.</p>
+  <strong>Sequence (from version 1.1):</strong> on the first launch of the free version, iOS first asks via
+  <strong>App Tracking Transparency (ATT)</strong> whether the app may track you across apps. Before you
+  answer, no ad SDK starts and no data is sent to an ad provider; if the iOS dialog cannot be shown, iOS
+  asks again the next time you open the app. If you decline, you only get non-personalised ads and no
+  further dialog. If you allow tracking, the app then shows its own dialog in the EEA, the UK and
+  Switzerland (and when your region is unknown) with equally prominent “Yes” and “No” buttons; ads load
+  only after your answer, non-personalised after “No”. In other countries the ad SDK starts right after
+  the ATT answer; you can turn off personalised ads there in the ad settings.</p>
   <p><strong>Withdrawal:</strong> at any time under <em>Settings &gt; Ad settings</em> (“Werbe-Einstellungen”)
   in the app; you can revoke the ATT permission in iOS Settings. Withdrawal applies for the future.</p>
   <p><strong>Pro users:</strong> with active Pro (subscription or lifetime) the ad SDK is not started and
@@ -182,7 +188,7 @@
   <h2>11. Changes</h2>
   <p>We may update this policy. The current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-11-07 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-19 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
