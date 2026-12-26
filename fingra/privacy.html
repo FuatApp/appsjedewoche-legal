@@ -20,8 +20,9 @@
   <h2>2. Kurzfassung</h2>
   <p>Das Kamerabild wird <strong>nur auf deinem iPhone</strong> ausgewertet; es wird nicht gespeichert und
   nicht übertragen. Es gibt <strong>kein Konto</strong>, keine Analyse-Dienste und keine eigenen Server.
-  Die <strong>kostenlose Version zeigt Werbung</strong>: ein kleines Banner unten auf der Startseite,
-  geliefert von Unity LevelPlay (Abschnitt 5). Mit <strong>Fingra Pro</strong> ist die App werbefrei,
+  Die <strong>kostenlose Version kann Werbung zeigen</strong>: ein kleines Banner unten auf der Startseite,
+  geliefert von Unity LevelPlay. Im Europäischen Wirtschaftsraum, in Großbritannien und der Schweiz geschieht das
+  ab Version 1.1 nur mit deiner Einwilligung (Abschnitt 5). Mit <strong>Fingra Pro</strong> ist die App werbefrei,
   das Werbe-SDK startet dann nicht.</p>
 
   <h2>3. Kamera</h2>
@@ -33,9 +34,12 @@
 
   <h2>4. Lokal gespeicherte Daten</h2>
   <p>Auf dem Gerät liegen dein Lernstand (Sicherheit je Buchstabe, Wiederholungstermine, Übungsverlauf)
-  sowie Einstellungen wie Alphabet, Spiegel-Schalter, deine Kalibrierung (Fingerlängen im Verhältnis
-  zur Hand, keine Bilder) und deine Antwort auf die Werbe-Frage. Diese Daten verlassen das Gerät nicht.
+  sowie Einstellungen wie Alphabet, Spiegel-Schalter und deine Kalibrierung (Fingerlängen im Verhältnis
+  zur Hand, keine Bilder). Deine Antwort auf die Tracking-Abfrage speichert iOS, deine Antwort auf Fingras eigene Werbefrage mit Zeitpunkt die App auf dem Gerät. Diese Daten verlassen das Gerät nicht.
   Löschst du die App, sind sie weg.</p>
+  <p>Teilst du ein geschafftes Wort als Karte, zeichnet die App das Bild auf dem Gerät: nur das Wort und die Referenzhände, kein
+  Kamerabild. Es geht nur dorthin, wohin du es über das iOS-Teilen-Menü schickst. Für „Bild sichern“ fragt iOS nach der Erlaubnis,
+  Fotos hinzuzufügen; ansehen kann Fingra deine Fotos damit nicht.</p>
 
   <h2>5. Werbung in der Gratisversion (Unity LevelPlay)</h2>
   <p><strong>Wer:</strong> Das Banner liefert Unity LevelPlay (Unity Technologies, ironSource Mobile Ltd., beide
@@ -44,23 +48,37 @@
   <p><strong>Wo:</strong> ein Banner (320 × 50) unten auf der Startseite (Lernpfad). Kein Banner in der
   Kamera-Übung, beim Buchstabieren, im Lese-Training, bei der Kalibrierung, im Onboarding, im Pro-Fenster oder
   während eines Kaufs.</p>
-  <p><strong>Wozu:</strong> Die Werbung finanziert die kostenlose Version; auf Wunsch wird sie an deine Interessen
-  angepasst.</p>
-  <p><strong>Welche Daten:</strong> eine Geräte-Kennung (die Werbe-ID/IDFA nur, wenn du iOS das Tracking erlaubst,
+  <p><strong>Wozu:</strong> Die Werbung finanziert die kostenlose Version. Mit deiner Erlaubnis kann sie an deine
+  Interessen angepasst werden.</p>
+  <p><strong>Welche Daten, wenn das Werbe-SDK läuft:</strong> eine Geräte-Kennung (die Werbe-ID/IDFA nur, wenn du iOS das Tracking erlaubst,
   sonst die herstellerbezogene Kennung IDFV), die IP-Adresse (zur groben Einordnung der Region), technische
-  Geräte- und Systemangaben, Angaben dazu, wie Anzeigen angezeigt und angetippt werden, sowie Leistungsdaten des
-  SDKs. Nach Angaben von Unity werden diese Daten nicht mit deiner Identität verknüpft. Empfänger sind
+  Geräte- und Systemangaben, Angaben dazu, wie Anzeigen angezeigt und angetippt werden, sowie Leistungs- und Diagnosedaten des
+  SDKs. Einen Teil davon (Kennung, Leistungs- und Diagnosedaten) nutzt Unity auch, um das SDK zu betreiben und auszuwerten. Nach Angaben von Unity werden diese Daten nicht mit deiner Identität verknüpft. Empfänger sind
   Unity/ironSource; dabei ist eine Übermittlung in Länder außerhalb des EWR (u. a. USA, Israel) möglich.
   Kamerabild, Handpunkte und Lernstand werden <strong>nicht</strong> übertragen.</p>
-  <p><strong>Rechtsgrundlage:</strong> Für <strong>personalisierte</strong> Werbung deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG), die du über die iOS-Abfrage erteilst. Für <strong>nicht personalisierte</strong> Werbung unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO), die kostenlose Version zu finanzieren; dabei wird keine Werbe-ID verwendet. Du kannst dieser Verarbeitung jederzeit widersprechen (Art. 21 DSGVO) – per E-Mail an info@saracai.de oder durch den werbefreien Pro-Kauf. Bevor das
-  Werbe-SDK zum ersten Mal startet, steht an der Stelle des Banners eine Info-Karte mit einem einzigen Knopf
-  „Weiter“. Solange du nicht auf „Weiter“ getippt hast, startet kein Werbe-SDK. „Weiter“ öffnet direkt die
-  iOS-Abfrage zur <strong>App-Tracking-Transparenz (ATT)</strong>; eine eigene Vorab-Auswahl gibt es nicht.
-  Personalisiert wird nur, wenn du dort das Tracking erlaubst. Ohne iOS-Erlaubnis erhältst du ausschließlich
-  nicht personalisierte Anzeigen ohne Werbe-ID.</p>
-  <p><strong>Ändern und widerrufen:</strong> jederzeit mit Wirkung für die Zukunft in den iOS-Einstellungen
-  (Fingra &gt; „Tracking erlauben“). In der App zeigt <em>Einstellungen &gt; Werbung</em> den aktuellen Status und
-  führt direkt dorthin.</p>
+  <p><strong>iOS-Abfrage:</strong> In der kostenlosen Version erscheint beim ersten Start, direkt nach der Einführung,
+  die iOS-Abfrage zur <strong>App-Tracking-Transparenz (ATT)</strong>. Solange iOS keine Antwort von dir hat, startet
+  kein Werbe-SDK. Hast du in iOS „Apps erlauben, Tracking anzufordern“ ausgeschaltet, erscheint keine Abfrage und das
+  Tracking gilt als abgelehnt.</p>
+  <p><strong>Europäischer Wirtschaftsraum, Großbritannien und Schweiz:</strong> Hier läuft Werbung nur mit deiner
+  <strong>Einwilligung</strong> (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG und die entsprechenden Regeln in
+  Großbritannien und der Schweiz). Erlaubst du das Tracking in iOS, fragt Fingra danach noch einmal selbst. Erst nach
+  beiden Ja startet das Werbe-SDK. Nach einem Nein an einer der beiden Stellen startet es nicht: Es liest keine
+  Kennung, an Unity/ironSource gehen keine Daten, es erscheint kein Banner, und Fingra fragt nicht erneut. Der kostenlose
+  Umfang bleibt derselbe. Ob diese Regel gilt, erkennt die App auf deinem Gerät am Land deines App Stores und an der
+  Region deines iPhones; eines von beiden genügt, und ist beides unbekannt, gilt sie auch.</p>
+  <p><strong>Alle anderen Länder:</strong> Personalisiert wird nur, wenn du das Tracking in iOS erlaubst
+  (Einwilligung). Sonst erhältst du nicht personalisierte Anzeigen ohne Werbe-ID; Rechtsgrundlage ist unser
+  berechtigtes Interesse, die kostenlose Version zu finanzieren (Art. 6 Abs. 1 lit. f DSGVO). Dem kannst du
+  widersprechen (Art. 21 DSGVO), per E-Mail an info@saracai.de. Weil es kein Konto gibt, können wir ein einzelnes Gerät
+  nicht von uns aus umstellen; ohne Werbung läuft die App in jedem Fall mit Fingra Pro.</p>
+  <p><strong>Frühere Versionen (bis 1.0):</strong> Dort gibt es diese eigene Frage noch nicht. Sie können auch nach einem Nein
+  in iOS allgemeine, nicht personalisierte Anzeigen zeigen und übertragen dafür Gerätedaten ohne Werbe-ID. Mit dem Update auf
+  1.1 gilt die Regel für den Europäischen Wirtschaftsraum, Großbritannien und die Schweiz.</p>
+  <p><strong>Ändern und widerrufen:</strong> jederzeit mit Wirkung für die Zukunft. Fingras eigene Einwilligung schaltest
+  du unter <em>Einstellungen &gt; Werbung</em> in der App aus oder ein; beim Ausschalten verschwindet das Banner sofort,
+  und beim nächsten Start bleibt das Werbe-SDK aus. Die Tracking-Erlaubnis änderst du in den iOS-Einstellungen
+  (Fingra &gt; „Tracking erlauben“), die App führt dich dorthin.</p>
   <p><strong>Fingra Pro:</strong> Mit einem aktiven Abo oder dem Einmalkauf (auch nach „Käufe wiederherstellen“)
   startet das Werbe-SDK nicht; an Unity/ironSource gehen dann keine Daten.</p>
   <p>Datenschutzhinweise von Unity für App-Nutzer: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
@@ -87,7 +105,7 @@
 
   <!-- ============================== ENGLISH ============================== -->
   <h1>Privacy Policy — Fingra</h1>
-  <p>Applies to the iOS app “Fingra: Learn Sign Language”.</p>
+  <p>Applies to the iOS app “Fingra: ASL Fingerspelling”.</p>
 
   <h2>1. Controller</h2>
   <p>Yusuf Fuat Sarac, Berliner Str. 31, 63477 Maintal, Germany, email: <a href="mailto:info@saracai.de">info@saracai.de</a>.</p>
@@ -95,8 +113,9 @@
   <h2>2. In short</h2>
   <p>The camera image is processed <strong>only on your iPhone</strong>; it is not stored and not
   transmitted. There is <strong>no account</strong>, no analytics and no server of our own. The
-  <strong>free version shows ads</strong>: one small banner at the bottom of the home screen, served by
-  Unity LevelPlay (section 5). With <strong>Fingra Pro</strong> the app has no ads and the ad SDK does
+  <strong>free version can show ads</strong>: one small banner at the bottom of the home screen, served by
+  Unity LevelPlay. In the European Economic Area, the United Kingdom and Switzerland, from version 1.1, this only happens with your
+  consent (section 5). With <strong>Fingra Pro</strong> the app has no ads and the ad SDK does
   not start.</p>
 
   <h2>3. Camera</h2>
@@ -108,28 +127,45 @@
 
   <h2>4. Data stored locally</h2>
   <p>Your learning progress (confidence per letter, repetition dates, practice history) and settings such
-  as alphabet, mirror switch, your calibration (finger lengths relative to the hand, no images) and your
-  answer to the ad question are kept on the device. This data never leaves the device. Deleting the app
+  as alphabet, mirror switch and your calibration (finger lengths relative to the hand, no images) are kept
+  on the device. Your answer to the tracking prompt is stored by iOS; your answer to Fingra’s own ad question is stored by the app on the device, with the time. This data never leaves the device. Deleting the app
   removes it.</p>
+  <p>If you share a completed word as a card, the app draws the picture on the device: only the word and the reference hands, no
+  camera image. It goes only where you send it from the iOS share sheet. For “Save Image” iOS asks for permission to add
+  photos; this does not let Fingra see your photos.</p>
 
   <h2>5. Ads in the free version (Unity LevelPlay)</h2>
   <p><strong>Who:</strong> The banner is served by Unity LevelPlay (Unity Technologies, ironSource Mobile Ltd., both
   part of the Unity group). The only active ad network is “ironSource Ads”. We run no analytics of our own.</p>
   <p><strong>Where:</strong> one banner (320 × 50) at the bottom of the home screen (learning path). No banner in
   camera practice, spelling, reading practice, calibration, onboarding, the Pro screen or during a purchase.</p>
-  <p><strong>Why:</strong> Ads fund the free version; if you wish, they are matched to your interests.</p>
-  <p><strong>Which data:</strong> a device identifier (the advertising ID/IDFA only if you allow tracking in iOS,
+  <p><strong>Why:</strong> Ads fund the free version. With your permission they can be matched to your interests.</p>
+  <p><strong>Which data, when the ad SDK runs:</strong> a device identifier (the advertising ID/IDFA only if you allow tracking in iOS,
   otherwise the vendor identifier IDFV), the IP address (for a rough region), technical device and system details,
-  information on how ads are shown and tapped, and SDK performance data. According to Unity this data is not linked
+  information on how ads are shown and tapped, and performance and diagnostic data of the SDK. Unity also uses part of it (identifier, performance and diagnostic data) to run and analyse the SDK. According to Unity this data is not linked
   to your identity. Recipients are Unity/ironSource; transfers to countries outside the EEA (including the USA and
   Israel) are possible. Camera image, hand points and learning progress are <strong>not</strong> transmitted.</p>
-  <p><strong>Legal basis:</strong> for <strong>personalised</strong> ads, your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG), given via the iOS prompt. For <strong>non-personalised</strong> ads, our legitimate interest (Art. 6(1)(f) GDPR) in funding the free version; no advertising ID is used. You can object to this processing at any time (Art. 21 GDPR) by emailing info@saracai.de or by buying the ad-free Pro version. Before the ad SDK starts for the
-  first time, an information card with a single “Continue” button sits where the banner will be. Until you tap
-  “Continue”, no ad SDK starts. “Continue” opens the iOS <strong>App Tracking Transparency (ATT)</strong> prompt
-  directly; there is no separate in-app choice beforehand. Ads are personalised only if you allow tracking there.
-  Without iOS permission you get non-personalised ads without the advertising ID only.</p>
-  <p><strong>Change or withdraw:</strong> at any time, with effect for the future, in iOS Settings
-  (Fingra &gt; “Allow Tracking”). In the app, <em>Settings &gt; Ads</em> shows the current status and links there.</p>
+  <p><strong>iOS prompt:</strong> In the free version, the iOS <strong>App Tracking Transparency (ATT)</strong> prompt
+  appears on first launch, directly after the introduction. Until iOS has your answer, no ad SDK starts. If “Allow Apps
+  to Request to Track” is off in iOS, no prompt appears and tracking counts as denied.</p>
+  <p><strong>European Economic Area, United Kingdom and Switzerland:</strong> Here ads only run with your
+  <strong>consent</strong> (Art. 6(1)(a) GDPR, § 25(1) TDDDG and the corresponding rules in the UK and Switzerland). If
+  you allow tracking in iOS, Fingra then asks you once more itself. The ad SDK starts only after both answers are yes.
+  After a no to either one it does not start: it reads no identifier, no data goes to Unity/ironSource, no banner
+  appears, and Fingra does not ask again. The free features stay the same. The app determines on your device whether this
+  rule applies, from the country of your App Store and the region of your iPhone; either one is enough, and if both are
+  unknown the rule applies too.</p>
+  <p><strong>All other countries:</strong> Ads are personalised only if you allow tracking in iOS (consent). Otherwise you
+  get non-personalised ads without the advertising ID; the legal basis is our legitimate interest in funding the free
+  version (Art. 6(1)(f) GDPR). You can object to this (Art. 21 GDPR) by emailing info@saracai.de. As there is no account,
+  we cannot switch a single device from our side; with Fingra Pro the app runs without ads in any case.</p>
+  <p><strong>Earlier versions (up to 1.0):</strong> They do not ask this question of their own yet. Even after a no in iOS they
+  can show general, non-personalised ads and send device data without the advertising ID for them. With the update to 1.1 the
+  rule for the European Economic Area, the United Kingdom and Switzerland applies.</p>
+  <p><strong>Change or withdraw:</strong> at any time, with effect for the future. You turn Fingra’s own consent off or on
+  in the app under <em>Settings &gt; Ads</em>; when you turn it off the banner disappears right away, and from the next
+  launch the ad SDK stays off. You change the tracking permission in iOS Settings (Fingra &gt; “Allow Tracking”); the app
+  takes you there.</p>
   <p><strong>Fingra Pro:</strong> with an active subscription or the one-time purchase (also after “Restore
   purchases”) the ad SDK does not start and no data goes to Unity/ironSource.</p>
   <p>Unity’s privacy policy for app users: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
@@ -151,7 +187,7 @@
   <h2>9. Changes</h2>
   <p>We may update this policy. The current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-12-08 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-26 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
