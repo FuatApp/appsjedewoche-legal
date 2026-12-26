@@ -1,0 +1,41 @@
+:root{--honig:#eba61f;--creme:#f7edd6;--wald:#2b4029;--braun:#2a1b10;--ton:#7a4d08}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--braun);font:17px/1.6 Rockwell,"Roboto Slab","Bitter","Sitka Text",Cambria,serif}
+a{color:#6b3f00}
+.breit{max-width:1160px;margin:0 auto;padding:0 20px}
+.dach{background:var(--honig)}
+.dach .breit{padding-top:14px;padding-bottom:70px}
+.reiter{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;font-weight:700}
+.reiter img{width:48px;height:48px;clip-path:polygon(50% 0,96% 25%,96% 75%,50% 100%,4% 75%,4% 25%);vertical-align:middle;margin-right:8px}
+.dach a{color:var(--braun)}
+h1{font-size:clamp(2.2rem,6.6vw,4.3rem);line-height:1.02;margin:0 0 16px;letter-spacing:-.025em;max-width:13em;overflow-wrap:break-word}
+.dach p{max-width:40em;margin:0 0 10px;font-size:1.12rem}
+.dach .wer{font-size:.93rem}
+.formular{background:#fffdf6;border:2px solid var(--braun);border-radius:16px;margin:-46px auto 0;padding:18px;box-shadow:6px 6px 0 var(--braun)}
+.formular h2{margin-top:0}
+.felder{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.felder li{border:1.5px solid #b99c62;border-radius:8px;padding:8px 12px 10px 48px;position:relative}
+.felder li>b:first-child{position:absolute;left:10px;top:10px;width:28px;height:28px;background:var(--honig);clip-path:polygon(50% 0,96% 25%,96% 75%,50% 100%,4% 75%,4% 25%);display:grid;place-items:center;font-size:.85rem}
+.felder strong{display:block}
+.felder em{font:italic 1rem/1.4 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#1b3f8a;display:block}
+.felder small{color:#5f4a2c;font-size:.86rem}
+h2{font-size:1.65rem;line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+h3{margin:18px 0 6px;font-size:1.1rem}
+p{margin:0 0 13px}
+.waben{display:grid;gap:22px;padding:44px 0}
+.stueck{border-left:6px solid var(--honig);padding-left:16px}
+.farben{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0;text-align:center;font-size:.85rem;padding:0;list-style:none}
+.farben i{display:block;width:44px;height:44px;border-radius:50%;border:2px solid var(--braun);margin:0 auto 6px}
+.wald{background:var(--wald);color:#f7edd6;padding:44px 0}
+.wald a{color:#f6cf74}
+.wald .paar{display:grid;gap:18px;margin:18px 0}
+.wald .paar>div{border:1px solid #7f9a72;border-radius:14px;padding:16px 18px}
+.wald ul{padding-left:1.1em;margin:0}.wald li{margin-bottom:6px}
+.wald h3{color:#f6cf74;margin-top:0}
+.glas{display:inline-block;background:var(--honig);color:var(--braun)!important;border-radius:14px 14px 20px 20px;border-top:7px solid #f7edd6;padding:12px 22px;text-decoration:none;font-weight:700;margin-top:6px}
+.tafel{width:100%;border-collapse:collapse;margin:12px 0}
+.tafel th,.tafel td{text-align:left;vertical-align:top;border-bottom:1px dashed #b99c62;padding:8px 10px 8px 0}
+.boden{padding-top:34px;padding-bottom:56px;font-size:.92rem}
+.boden li{overflow-wrap:anywhere;margin-bottom:5px}
+@media(min-width:820px){.formular{padding:28px 32px}.felder{grid-template-columns:repeat(3,1fr)}.waben{grid-template-columns:1fr 1fr;gap:40px 56px}.waben .ganz{grid-column:1/-1}.wald .paar{grid-template-columns:1fr 1fr}.dach .breit{padding-bottom:84px}}

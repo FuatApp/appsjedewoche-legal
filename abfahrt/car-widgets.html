@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to add CarPlay widgets: clock, photo, parking | Dashlight</title>
+<meta name="description" content="Add widgets to CarPlay on iOS 26, fix the ones that do not show up, and see what Apple lets you customize. With steps and Apple sources.">
+<link rel="canonical" href="https://fuatapp.github.io/appsjedewoche-legal/abfahrt/car-widgets.html">
+<link rel="alternate" hreflang="de" href="https://fuatapp.github.io/appsjedewoche-legal/abfahrt/auto-widgets.html">
+<link rel="alternate" hreflang="en" href="https://fuatapp.github.io/appsjedewoche-legal/abfahrt/car-widgets.html">
+<link rel="alternate" hreflang="x-default" href="https://fuatapp.github.io/appsjedewoche-legal/abfahrt/car-widgets.html">
+<meta name="apple-itunes-app" content="app-id=6832019933">
+<meta name="theme-color" content="#15171b">
+<link rel="icon" href="dashlight.svg" type="image/svg+xml">
+<link rel="stylesheet" href="cockpit.css">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/car-widgets.html#seite","headline":"How to add widgets to CarPlay, and what you can customize","description":"Add widgets to CarPlay on iOS 26, fix the ones that do not show up, and see what Apple lets you customize. With steps and Apple sources.","inLanguage":"en","dateModified":"2026-12-26","author":{"@type":"Person","name":"Yusuf Fuat Sarac"},"publisher":{"@type":"Person","name":"Yusuf Fuat Sarac"},"mainEntityOfPage":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/car-widgets.html","about":{"@id":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/car-widgets.html#app"}},{"@type":"SoftwareApplication","@id":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/car-widgets.html#app","name":"Dashlight","operatingSystem":"iOS 26","applicationCategory":"UtilitiesApplication","image":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/dashlight.svg","url":"https://apps.apple.com/us/app/id6832019933","author":{"@type":"Person","name":"Yusuf Fuat Sarac"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","eligibleRegion":"US"},{"@type":"Offer","price":"5.90","priceCurrency":"USD","eligibleRegion":"US"},{"@type":"Offer","price":"32.90","priceCurrency":"USD","eligibleRegion":"US"},{"@type":"Offer","price":"37.90","priceCurrency":"USD","eligibleRegion":"US"}]},{"@type":"FAQPage","@id":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/car-widgets.html#fragen","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How do I add widgets to CarPlay on iOS 26?","acceptedAnswer":{"@type":"Answer","text":"While you are parked, open Settings on the iPhone and tap General, CarPlay, then your car. Tap Widgets and Add Widgets. How many widget stacks you see side by side depends on the screen in your car."}},{"@type":"Question","name":"Why are my CarPlay widgets not working?","acceptedAnswer":{"@type":"Answer","text":"First see whether the widget is in the list for this very car, because each vehicle has a separate one. Next, check for iOS 26, and unlock the iPhone once after a restart; until then apps cannot read their own data."}},{"@type":"Question","name":"Can you customize the CarPlay background with your own photo?","acceptedAnswer":{"@type":"Answer","text":"No. CarPlay settings in the car only offer the wallpapers Apple provides, and no app can get around that. What you can do is put your own photo on the display as a widget."}},{"@type":"Question","name":"Where did I park my car, and does my iPhone already know?","acceptedAnswer":{"@type":"Answer","text":"It can, for free. Apple Maps drops a parked car marker when the iPhone disconnects from Bluetooth or CarPlay and you leave the car. Location Services, Significant Locations and Show Parked Location have to be on."}},{"@type":"Question","name":"How do I play a sound when CarPlay connects?","acceptedAnswer":{"@type":"Answer","text":"Open Shortcuts, tap Automation, add a new one and choose CarPlay with “Connects”. Pick a sound or an app action to run. It plays from the iPhone; the car’s own startup sound stays as it is."}},{"@type":"Question","name":"Is there a free CarPlay widget app, and what does Pro cost?","acceptedAnswer":{"@type":"Answer","text":"Dashlight is free to download and usable without paying. In the US App Store, Dashlight Pro costs $5.90 a month, $32.90 a year or $37.90 once. There is no trial. Prices as of 26 December 2026, version 1.1."}}]}]}</script>
+</head>
+<body>
+<div class="spur">
+<header class="oben"><span><img src="dashlight.svg" alt="" width="40" height="40">Dashlight</span><a href="auto-widgets.html" hreflang="de" lang="de">Deutsch</a></header>
+<main>
+<div class="start">
+<div>
+<h1>How to add widgets to CarPlay, and what you can customize</h1>
+<p class="vor">You choose them on the iPhone, not on the car screen. Below: the exact path, a list of fixes, and a plain table of what Apple allows.</p>
+<p class="klein">Written by Yusuf Fuat Sarac, who makes the app Dashlight. As of <time datetime="2026-12-26">26 December 2026</time></p>
+</div>
+<svg class="tacho" viewBox="0 0 340 262" role="img" aria-label="Drawn round gauge showing the time"><line x1="40.1" y1="245.0" x2="59.1" y2="234.0" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="33.0" y1="231.0" x2="43.0" y2="226.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="27.3" y1="216.4" x2="37.8" y2="213.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="23.3" y1="201.2" x2="34.0" y2="198.9" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="20.8" y1="185.7" x2="31.8" y2="184.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="20.0" y1="170.0" x2="42.0" y2="170.0" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="20.8" y1="154.3" x2="31.8" y2="155.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="23.3" y1="138.8" x2="34.0" y2="141.1" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="27.3" y1="123.6" x2="37.8" y2="127.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="33.0" y1="109.0" x2="43.0" y2="113.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="40.1" y1="95.0" x2="59.1" y2="106.0" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="48.6" y1="81.8" x2="57.5" y2="88.3" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="58.5" y1="69.6" x2="66.7" y2="77.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="69.6" y1="58.5" x2="77.0" y2="66.7" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="81.8" y1="48.6" x2="88.3" y2="57.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="95.0" y1="40.1" x2="106.0" y2="59.1" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="109.0" y1="33.0" x2="113.5" y2="43.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="123.6" y1="27.3" x2="127.0" y2="37.8" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="138.8" y1="23.3" x2="141.1" y2="34.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="154.3" y1="20.8" x2="155.5" y2="31.8" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="170.0" y1="20.0" x2="170.0" y2="42.0" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="185.7" y1="20.8" x2="184.5" y2="31.8" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="201.2" y1="23.3" x2="198.9" y2="34.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="216.4" y1="27.3" x2="213.0" y2="37.8" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="231.0" y1="33.0" x2="226.5" y2="43.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="245.0" y1="40.1" x2="234.0" y2="59.1" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="258.2" y1="48.6" x2="251.7" y2="57.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="270.4" y1="58.5" x2="263.0" y2="66.7" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="281.5" y1="69.6" x2="273.3" y2="77.0" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="291.4" y1="81.8" x2="282.5" y2="88.3" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="299.9" y1="95.0" x2="280.9" y2="106.0" stroke="#4a505b" stroke-width="4" stroke-linecap="round"/><line x1="307.0" y1="109.0" x2="297.0" y2="113.5" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="312.7" y1="123.6" x2="302.2" y2="127.0" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="316.7" y1="138.8" x2="306.0" y2="141.1" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="319.2" y1="154.3" x2="308.2" y2="155.5" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="320.0" y1="170.0" x2="298.0" y2="170.0" stroke="#4a505b" stroke-width="4" stroke-linecap="round"/><line x1="319.2" y1="185.7" x2="308.2" y2="184.5" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="316.7" y1="201.2" x2="306.0" y2="198.9" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="312.7" y1="216.4" x2="302.2" y2="213.0" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="307.0" y1="231.0" x2="297.0" y2="226.5" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="299.9" y1="245.0" x2="280.9" y2="234.0" stroke="#4a505b" stroke-width="4" stroke-linecap="round"/><text x="170" y="178" text-anchor="middle" fill="#ece8e1" font-size="62" font-weight="700" font-family="system-ui,sans-serif">8:47</text><text x="170" y="212" text-anchor="middle" fill="#b4b0a8" font-size="17" font-family="system-ui,sans-serif">Saturday, December 26</text></svg>
+</div>
+<ul class="kurz">
+<li>Car widgets need iOS 26 or later. Every car you connect keeps its own list.</li>
+<li>Path: Settings › General › CarPlay › your car › Widgets › Add Widgets.</li>
+<li>Your own picture cannot become the CarPlay wallpaper. It can be a photo widget.</li>
+</ul>
+
+<section class="frage">
+<h2 data-q="1">How do I add widgets to CarPlay on iOS 26?</h2>
+<div>
+<p data-a="1">While you are parked, open Settings on the iPhone and tap General, CarPlay, then your car. Tap Widgets and Add Widgets. How many widget stacks you see side by side depends on the screen in your car.</p>
+<ol class="gang">
+<li>Connect an iPhone with iOS 26 or later to the car once. The car is not listed before that.</li>
+<li>Install the app that provides the widget and open it once.</li>
+<li>Go to Settings › General › CarPlay › your car › Widgets › Add Widgets.</li>
+<li>Drag to reorder. Turn off Smart Rotate if you do not want iOS to flip the stack for you.</li>
+<li>In the car, page through the CarPlay screens until the widgets appear.</li>
+</ol>
+<p class="klein">Source: Apple, iPhone User Guide, “Customize widgets in CarPlay”. Steps 2 and 5 come from our own work on the app.</p>
+</div>
+</section>
+
+<section class="frage">
+<h2 data-q="2">Why are my CarPlay widgets not working?</h2>
+<div>
+<p data-a="2">First see whether the widget is in the list for this very car, because each vehicle has a separate one. Next, check for iOS 26, and unlock the iPhone once after a restart; until then apps cannot read their own data.</p>
+<div class="rolle"><table class="dreh">
+<thead><tr><th>What you see</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>No “Widgets” entry in Settings</td><td>Is iOS 26 installed? Has this car been connected before?</td></tr>
+<tr><td>The app is missing from the list</td><td>Open the app once, then go back to Settings.</td></tr>
+<tr><td>The widget is blank or out of date</td><td>Unlock the iPhone. iOS decides when a widget refreshes.</td></tr>
+<tr><td>A different widget shows up</td><td>Turn off Smart Rotate and Widget Suggestions.</td></tr>
+<tr><td>Nothing in your second car</td><td>Add the widgets again for that car.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="frage">
+<h2 data-q="3">Can you customize the CarPlay background with your own photo?</h2>
+<div>
+<p data-a="3">No. CarPlay settings in the car only offer the wallpapers Apple provides, and no app can get around that. What you can do is put your own photo on the display as a widget.</p>
+<div class="rolle"><table class="dreh">
+<thead><tr><th>You want</th><th>Possible?</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>A different wallpaper</td><td class="halb">From Apple’s set</td><td>In the car: Settings › Wallpaper</td></tr>
+<tr><td>Your own photo</td><td class="ja">As a widget</td><td>iPhone: Add Widgets</td></tr>
+<tr><td>Light or dark look</td><td class="ja">Yes</td><td>In the car: Settings</td></tr>
+<tr><td>A sound when CarPlay connects</td><td class="halb">With Shortcuts</td><td>iPhone: Shortcuts › Automation › CarPlay</td></tr>
+<tr><td>A new car startup sound</td><td class="nein">No</td><td>That sound belongs to the vehicle.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="frage">
+<h2 data-q="4">Where did I park my car, and does my iPhone already know?</h2>
+<div>
+<p data-a="4">It can, for free. Apple Maps drops a parked car marker when the iPhone disconnects from Bluetooth or CarPlay and you leave the car. Location Services, Significant Locations and Show Parked Location have to be on.</p>
+<p>If searching “Parked Car” in Maps is enough, you need no extra app. Dashlight is for people who want the spot and the parking time on a widget, or a reminder before the meter runs out.</p>
+</div>
+</section>
+
+<section class="frage">
+<h2 data-q="5">How do I play a sound when CarPlay connects?</h2>
+<div>
+<p data-a="5">Open Shortcuts, tap Automation, add a new one and choose CarPlay with “Connects”. Pick a sound or an app action to run. It plays from the iPhone; the car’s own startup sound stays as it is.</p>
+<p>Set the automation to run without asking. A second one for “Disconnects” can save your parking spot when you arrive.</p>
+</div>
+</section>
+
+<section class="frage">
+<h2>What Dashlight does, and who it suits</h2>
+<div>
+<p>Dashlight is an iPhone app with widgets for the car display and the Home Screen, some of them for the Lock Screen too. It suits drivers who like their cockpit and want one large, calm reading per widget. It is not a navigation app.</p>
+<div class="zwei">
+<div class="kachel"><h3>Free, with ads</h3><ul>
+<li>Setup check for the widgets</li>
+<li>Clock and date with two faces</li>
+<li>Parking spot, time parked and the walk back</li>
+<li>Parking meter reminder</li>
+<li>Photo widget with one picture</li>
+<li>Shortcuts actions for the start and end of a drive, with one sound pair</li></ul></div>
+<div class="kachel"><h3>Dashlight Pro, no ads</h3><ul>
+<li>Today’s drives and a 7-day chart</li>
+<li>Weather where you are (Apple Weather)</li>
+<li>Countdown, for example to a road trip</li>
+<li>Up to 12 photos in rotation, your photo as widget background</li>
+<li>All seven clock faces and every sound</li>
+<li>Live Activity while you drive</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="frage">
+<h2 data-q="6">Is there a free CarPlay widget app, and what does Pro cost?</h2>
+<div>
+<p data-a="6">Dashlight is free to download and usable without paying. In the US App Store, Dashlight Pro costs $5.90 a month, $32.90 a year or $37.90 once. There is no trial. Prices as of 26 December 2026, version 1.1.</p>
+<p>Subscriptions renew until you cancel them in your Apple Account. Other countries have other prices. The Pro page opens by itself once, for instance after your first saved parking spot; close it and carry on for free.</p>
+<p><a class="knopf" href="https://apps.apple.com/us/app/id6832019933">Dashlight on the App Store</a></p>
+</div>
+</section>
+
+<section class="frage">
+<h2>What Dashlight cannot do</h2>
+<div>
+<ul>
+<li>Change the CarPlay wallpaper or your car’s startup sound.</li>
+<li>Start or lock the car, or read data such as fuel level.</li>
+<li>Tell whether a widget is really on the car display. iOS does not share that with apps.</li>
+<li>Save every parking spot in the background. If iOS gives no location while the iPhone is locked, the widget asks for a tap.</li>
+<li>Show anything in the car without CarPlay or before iOS 26.</li>
+</ul>
+<h3>When something else is the better pick</h3>
+<p>If you only want a clock, your calendar or the weather, try Apple’s built-in widgets first; they cost nothing. If you only want to find the car again, use Apple Maps.</p>
+</div>
+</section>
+</main>
+
+<footer class="fuss">
+<p><strong>Disclosure:</strong> this page is published by the maker of the app. Yusuf Fuat Sarac built Dashlight and earns money with it, so you will find no ranking of rival apps here. Spotted a mistake? <a href="mailto:info@saracai.de">info@saracai.de</a></p>
+<p>Sources, checked on 26 December 2026:</p>
+<ul>
+<li><a href="https://support.apple.com/guide/iphone/customize-widgets-iphb4d6a0bbb/26/ios/26">Apple: Customize widgets in CarPlay</a></li>
+<li><a href="https://support.apple.com/guide/iphone/change-settings-in-carplay-iph6ade13329/ios">Apple: Change settings in CarPlay (wallpaper, appearance)</a></li>
+<li><a href="https://support.apple.com/en-us/101587">Apple: Find your parked car in Maps</a></li>
+<li><a href="https://support.apple.com/en-gb/guide/shortcuts/apd8ebfc4e8e/ios">Apple: Travel triggers in Shortcuts (CarPlay)</a></li>
+</ul>
+<p>CarPlay, iPhone and App Store are trademarks of Apple Inc. Dashlight is independent and not affiliated with Apple.</p>
+<p><a href="index.html#en">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="../impressum.html">Imprint</a></p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarPlay-Widgets einrichten: Uhr, Foto, Parkplatz | Dashlight</title>
+<meta name="description" content="Wo du CarPlay-Widgets hinzufügst, was sich am Autodisplay ändern lässt und was nicht. Mit Anleitung, Fehlerliste und Apple-Quellen.">
+<link rel="canonical" href="https://fuatapp.github.io/appsjedewoche-legal/abfahrt/auto-widgets.html">
+<link rel="alternate" hreflang="de" href="https://fuatapp.github.io/appsjedewoche-legal/abfahrt/auto-widgets.html">
+<link rel="alternate" hreflang="en" href="https://fuatapp.github.io/appsjedewoche-legal/abfahrt/car-widgets.html">
+<link rel="alternate" hreflang="x-default" href="https://fuatapp.github.io/appsjedewoche-legal/abfahrt/car-widgets.html">
+<meta name="apple-itunes-app" content="app-id=6832019933">
+<meta name="theme-color" content="#15171b">
+<link rel="icon" href="dashlight.svg" type="image/svg+xml">
+<link rel="stylesheet" href="cockpit.css">
+<script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/auto-widgets.html#seite","headline":"CarPlay-Widgets einstellen: Uhr, Foto und Parkplatz im Auto","description":"Wo du CarPlay-Widgets hinzufügst, was sich am Autodisplay ändern lässt und was nicht. Mit Anleitung, Fehlerliste und Apple-Quellen.","inLanguage":"de","dateModified":"2026-12-26","author":{"@type":"Person","name":"Yusuf Fuat Sarac"},"publisher":{"@type":"Person","name":"Yusuf Fuat Sarac"},"mainEntityOfPage":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/auto-widgets.html","about":{"@id":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/auto-widgets.html#app"}},{"@type":"SoftwareApplication","@id":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/auto-widgets.html#app","name":"Dashlight","operatingSystem":"iOS 26","applicationCategory":"UtilitiesApplication","image":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/dashlight.svg","url":"https://apps.apple.com/de/app/id6832019933","author":{"@type":"Person","name":"Yusuf Fuat Sarac"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","eligibleRegion":"DE"},{"@type":"Offer","price":"5.99","priceCurrency":"EUR","eligibleRegion":"DE"},{"@type":"Offer","price":"34.99","priceCurrency":"EUR","eligibleRegion":"DE"},{"@type":"Offer","price":"39.99","priceCurrency":"EUR","eligibleRegion":"DE"}]},{"@type":"FAQPage","@id":"https://fuatapp.github.io/appsjedewoche-legal/abfahrt/auto-widgets.html#fragen","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Wie füge ich in CarPlay Widgets hinzu?","acceptedAnswer":{"@type":"Answer","text":"Öffne im Stand die Einstellungen auf dem iPhone, tippe auf Allgemein, CarPlay und dein Auto. Dort steht „Widgets“ mit dem Punkt „Widgets hinzufügen“. Wie viele Widget-Stapel nebeneinander passen, hängt vom Bildschirm deines Autos ab."}},{"@type":"Question","name":"Warum werden meine Widgets im Auto nicht angezeigt?","acceptedAnswer":{"@type":"Answer","text":"Schau zuerst, ob das Widget in der Liste genau dieses Autos steht, denn jedes Fahrzeug hat seine eigene. Prüfe danach die iOS-Version und entsperre das iPhone nach einem Neustart einmal, sonst können Apps ihre Daten noch nicht lesen."}},{"@type":"Question","name":"Kann man den CarPlay-Hintergrund mit einem eigenen Bild ändern?","acceptedAnswer":{"@type":"Answer","text":"Nein. In den CarPlay-Einstellungen des Autos lässt sich nur eines der Hintergrundbilder wählen, die Apple mitliefert. Auch eine App kann daran nichts ändern. Ein eigenes Foto bekommst du aber als Widget auf das Display."}},{"@type":"Question","name":"Wo habe ich geparkt, und merkt sich das iPhone das von allein?","acceptedAnswer":{"@type":"Answer","text":"Ja, Apple Karten kann das kostenlos. Trennst du das iPhone von Bluetooth oder CarPlay und steigst aus, setzt Karten eine Markierung „Geparktes Auto“. Dafür müssen Ortungsdienste, „Wichtige Orte“ und „Standort des geparkten Autos“ eingeschaltet sein."}},{"@type":"Question","name":"Wie bekomme ich einen Ton, wenn sich CarPlay verbindet?","acceptedAnswer":{"@type":"Answer","text":"Mit der App Kurzbefehle: Tippe auf Automation, dann auf Plus, wähle CarPlay und „Verbindet“. Als Aktion nimmst du einen Ton oder eine App-Aktion. Der Ton kommt vom iPhone; der Startton des Autos bleibt, wie er ist."}},{"@type":"Question","name":"Was kostet Dashlight?","acceptedAnswer":{"@type":"Answer","text":"Der Download ist gratis. Dashlight Pro kostet in Deutschland 5,99 € im Monat, 34,99 € im Jahr oder einmalig 39,99 €. Eine Probezeit gibt es nicht. Stand: 26. Dezember 2026, Version 1.1."}}]}]}</script>
+</head>
+<body>
+<div class="spur">
+<header class="oben"><span><img src="dashlight.svg" alt="" width="40" height="40">Dashlight</span><a href="car-widgets.html" hreflang="en" lang="en">English</a></header>
+<main>
+<div class="start">
+<div>
+<h1>CarPlay-Widgets einstellen: Uhr, Foto und Parkplatz im Auto</h1>
+<p class="vor">Der Weg führt über das iPhone, nicht über das Autodisplay. Hier steht er Schritt für Schritt, dazu eine ehrliche Liste, was Apple zulässt und was nicht.</p>
+<p class="klein">Von Yusuf Fuat Sarac, dem Entwickler der App Dashlight. Stand: <time datetime="2026-12-26">26. Dezember 2026</time></p>
+</div>
+<svg class="tacho" viewBox="0 0 340 262" role="img" aria-label="Gezeichnetes Rundinstrument mit Uhrzeit"><line x1="40.1" y1="245.0" x2="59.1" y2="234.0" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="33.0" y1="231.0" x2="43.0" y2="226.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="27.3" y1="216.4" x2="37.8" y2="213.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="23.3" y1="201.2" x2="34.0" y2="198.9" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="20.8" y1="185.7" x2="31.8" y2="184.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="20.0" y1="170.0" x2="42.0" y2="170.0" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="20.8" y1="154.3" x2="31.8" y2="155.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="23.3" y1="138.8" x2="34.0" y2="141.1" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="27.3" y1="123.6" x2="37.8" y2="127.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="33.0" y1="109.0" x2="43.0" y2="113.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="40.1" y1="95.0" x2="59.1" y2="106.0" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="48.6" y1="81.8" x2="57.5" y2="88.3" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="58.5" y1="69.6" x2="66.7" y2="77.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="69.6" y1="58.5" x2="77.0" y2="66.7" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="81.8" y1="48.6" x2="88.3" y2="57.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="95.0" y1="40.1" x2="106.0" y2="59.1" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="109.0" y1="33.0" x2="113.5" y2="43.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="123.6" y1="27.3" x2="127.0" y2="37.8" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="138.8" y1="23.3" x2="141.1" y2="34.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="154.3" y1="20.8" x2="155.5" y2="31.8" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="170.0" y1="20.0" x2="170.0" y2="42.0" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="185.7" y1="20.8" x2="184.5" y2="31.8" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="201.2" y1="23.3" x2="198.9" y2="34.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="216.4" y1="27.3" x2="213.0" y2="37.8" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="231.0" y1="33.0" x2="226.5" y2="43.0" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="245.0" y1="40.1" x2="234.0" y2="59.1" stroke="#f2a33a" stroke-width="4" stroke-linecap="round"/><line x1="258.2" y1="48.6" x2="251.7" y2="57.5" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><line x1="270.4" y1="58.5" x2="263.0" y2="66.7" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="281.5" y1="69.6" x2="273.3" y2="77.0" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="291.4" y1="81.8" x2="282.5" y2="88.3" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="299.9" y1="95.0" x2="280.9" y2="106.0" stroke="#4a505b" stroke-width="4" stroke-linecap="round"/><line x1="307.0" y1="109.0" x2="297.0" y2="113.5" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="312.7" y1="123.6" x2="302.2" y2="127.0" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="316.7" y1="138.8" x2="306.0" y2="141.1" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="319.2" y1="154.3" x2="308.2" y2="155.5" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="320.0" y1="170.0" x2="298.0" y2="170.0" stroke="#4a505b" stroke-width="4" stroke-linecap="round"/><line x1="319.2" y1="185.7" x2="308.2" y2="184.5" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="316.7" y1="201.2" x2="306.0" y2="198.9" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="312.7" y1="216.4" x2="302.2" y2="213.0" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="307.0" y1="231.0" x2="297.0" y2="226.5" stroke="#4a505b" stroke-width="2" stroke-linecap="round"/><line x1="299.9" y1="245.0" x2="280.9" y2="234.0" stroke="#4a505b" stroke-width="4" stroke-linecap="round"/><text x="170" y="178" text-anchor="middle" fill="#ece8e1" font-size="62" font-weight="700" font-family="system-ui,sans-serif">8:47</text><text x="170" y="212" text-anchor="middle" fill="#b4b0a8" font-size="17" font-family="system-ui,sans-serif">Samstag, 26. Dezember</text></svg>
+</div>
+<ul class="kurz">
+<li>Widgets im Auto gibt es ab iOS 26. Ausgewählt werden sie auf dem iPhone, für jedes Auto einzeln.</li>
+<li>Der Weg: Einstellungen › Allgemein › CarPlay › dein Auto › Widgets › Widgets hinzufügen.</li>
+<li>Ein eigenes Foto als Hintergrundbild erlaubt Apple nicht. Als Widget geht es.</li>
+</ul>
+
+<section class="frage">
+<h2 data-q="1">Wie füge ich in CarPlay Widgets hinzu?</h2>
+<div>
+<p data-a="1">Öffne im Stand die Einstellungen auf dem iPhone, tippe auf Allgemein, CarPlay und dein Auto. Dort steht „Widgets“ mit dem Punkt „Widgets hinzufügen“. Wie viele Widget-Stapel nebeneinander passen, hängt vom Bildschirm deines Autos ab.</p>
+<ol class="gang">
+<li>iPhone mit iOS 26 oder neuer einmal mit dem Auto per CarPlay verbinden. Vorher taucht das Auto in den Einstellungen nicht auf.</li>
+<li>Die App, deren Widget du willst, laden und einmal öffnen.</li>
+<li>Einstellungen › Allgemein › CarPlay › dein Auto › Widgets › Widgets hinzufügen.</li>
+<li>Reihenfolge durch Ziehen ändern. Wer nicht möchte, dass iOS den Stapel selbst umblättert, schaltet „Smart-Reihenfolge“ aus.</li>
+<li>Im Auto durch die CarPlay-Seiten blättern, bis die Widgets erscheinen.</li>
+</ol>
+<p class="klein">Quelle: Apple, iPhone-Benutzerhandbuch, „Widgets in CarPlay anpassen“. Schritt 2 und 5 aus eigener Erfahrung mit der App.</p>
+</div>
+</section>
+
+<section class="frage">
+<h2 data-q="2">Warum werden meine Widgets im Auto nicht angezeigt?</h2>
+<div>
+<p data-a="2">Schau zuerst, ob das Widget in der Liste genau dieses Autos steht, denn jedes Fahrzeug hat seine eigene. Prüfe danach die iOS-Version und entsperre das iPhone nach einem Neustart einmal, sonst können Apps ihre Daten noch nicht lesen.</p>
+<div class="rolle"><table class="dreh">
+<thead><tr><th>Was du siehst</th><th>Was du prüfst</th></tr></thead>
+<tbody>
+<tr><td>„Widgets“ fehlt in den Einstellungen</td><td>iOS 26 installiert? Auto schon einmal mit CarPlay verbunden?</td></tr>
+<tr><td>Die App steht nicht zur Auswahl</td><td>App einmal öffnen, dann die Einstellungen neu aufrufen.</td></tr>
+<tr><td>Widget ist leer oder veraltet</td><td>iPhone einmal entsperren. iOS entscheidet selbst, wann es ein Widget erneuert.</td></tr>
+<tr><td>Anderes Widget als erwartet</td><td>„Smart-Reihenfolge“ und „Widget-Vorschläge“ ausschalten.</td></tr>
+<tr><td>Zweites Auto zeigt nichts</td><td>Widgets für dieses Auto eigens hinzufügen.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="frage">
+<h2 data-q="3">Kann man den CarPlay-Hintergrund mit einem eigenen Bild ändern?</h2>
+<div>
+<p data-a="3">Nein. In den CarPlay-Einstellungen des Autos lässt sich nur eines der Hintergrundbilder wählen, die Apple mitliefert. Auch eine App kann daran nichts ändern. Ein eigenes Foto bekommst du aber als Widget auf das Display.</p>
+<div class="rolle"><table class="dreh">
+<thead><tr><th>Wunsch</th><th>Geht das?</th><th>Wo</th></tr></thead>
+<tbody>
+<tr><td>Hintergrundbild wechseln</td><td class="halb">Aus Apples Auswahl</td><td>Im Auto: Einstellungen › Hintergrund</td></tr>
+<tr><td>Eigenes Foto zeigen</td><td class="ja">Als Widget</td><td>iPhone: Widgets hinzufügen</td></tr>
+<tr><td>Helle oder dunkle Darstellung</td><td class="ja">Ja</td><td>Im Auto: Einstellungen</td></tr>
+<tr><td>Ton beim Verbinden</td><td class="halb">Über Kurzbefehle</td><td>iPhone: Kurzbefehle › Automation › CarPlay</td></tr>
+<tr><td>Startton des Autos ersetzen</td><td class="nein">Nein</td><td>Der kommt vom Fahrzeug, nicht vom iPhone.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="frage">
+<h2 data-q="4">Wo habe ich geparkt, und merkt sich das iPhone das von allein?</h2>
+<div>
+<p data-a="4">Ja, Apple Karten kann das kostenlos. Trennst du das iPhone von Bluetooth oder CarPlay und steigst aus, setzt Karten eine Markierung „Geparktes Auto“. Dafür müssen Ortungsdienste, „Wichtige Orte“ und „Standort des geparkten Autos“ eingeschaltet sein.</p>
+<p>Genügt dir die Suche in Karten, brauchst du dafür keine weitere App. Dashlight lohnt sich, wenn Ort und Parkdauer als Widget sichtbar sein sollen oder du an die Parkscheibe erinnert werden willst.</p>
+</div>
+</section>
+
+<section class="frage">
+<h2 data-q="5">Wie bekomme ich einen Ton, wenn sich CarPlay verbindet?</h2>
+<div>
+<p data-a="5">Mit der App Kurzbefehle: Tippe auf Automation, dann auf Plus, wähle CarPlay und „Verbindet“. Als Aktion nimmst du einen Ton oder eine App-Aktion. Der Ton kommt vom iPhone; der Startton des Autos bleibt, wie er ist.</p>
+<p>Damit nichts nachfragt, stell die Automation auf sofortiges Ausführen. Eine zweite Automation für „Trennt“ kann am Ziel den Parkplatz sichern.</p>
+</div>
+</section>
+
+<section class="frage">
+<h2>Was macht Dashlight, und für wen?</h2>
+<div>
+<p>Dashlight ist eine iPhone-App mit Widgets für das Autodisplay, den Home-Bildschirm und teils den Sperrbildschirm. Gedacht ist sie für Leute, die ihr Cockpit mögen und eine ruhige, große Anzeige wollen statt noch einer Navigations-App. Jedes Widget zeigt eine Sache.</p>
+<div class="zwei">
+<div class="kachel"><h3>Gratis, mit Werbung</h3><ul>
+<li>Einrichtungs-Check für die Widgets</li>
+<li>Uhr und Datum, zwei Zifferblätter</li>
+<li>Parkplatz mit Parkdauer und Route zurück</li>
+<li>Erinnerung an Parkscheibe oder Parkuhr</li>
+<li>Foto-Widget mit einem Bild</li>
+<li>Kurzbefehl-Aktionen „Fahrt beginnt“ und „Fahrt endet“ mit einem Klangpaar</li></ul></div>
+<div class="kachel"><h3>Mit Dashlight Pro, werbefrei</h3><ul>
+<li>Fahrten des Tages und Diagramm der letzten 7 Tage</li>
+<li>Wetter am Standort (Apple Wetter)</li>
+<li>Countdown, etwa zur Hauptuntersuchung</li>
+<li>Bis zu 12 Fotos im Wechsel, eigenes Foto als Widget-Hintergrund</li>
+<li>Alle sieben Zifferblätter und alle Klänge</li>
+<li>Live-Aktivität während der Fahrt</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="frage">
+<h2 data-q="6">Was kostet Dashlight?</h2>
+<div>
+<p data-a="6">Der Download ist gratis. Dashlight Pro kostet in Deutschland 5,99 € im Monat, 34,99 € im Jahr oder einmalig 39,99 €. Eine Probezeit gibt es nicht. Stand: 26. Dezember 2026, Version 1.1.</p>
+<p>Die Abos verlängern sich automatisch, bis du sie in deinem Apple Account kündigst. Die Mehrwertsteuer ist enthalten, in anderen Ländern gelten andere Preise. Die Pro-Seite öffnet sich beim ersten Mal von selbst, etwa nach dem ersten gesicherten Parkplatz; du kannst sie schließen und gratis weitermachen.</p>
+<p><a class="knopf" href="https://apps.apple.com/de/app/id6832019933">Dashlight im App Store</a></p>
+</div>
+</section>
+
+<section class="frage">
+<h2>Was Dashlight nicht kann</h2>
+<div>
+<ul>
+<li>Das CarPlay-Hintergrundbild oder den Startton des Autos ändern.</li>
+<li>Das Auto starten, abschließen oder Fahrzeugdaten wie Tankstand lesen.</li>
+<li>Erkennen, ob ein Widget wirklich auf dem Autodisplay liegt. Das verrät iOS keiner App.</li>
+<li>Den Parkplatz immer im Hintergrund sichern. Gibt iOS bei gesperrtem iPhone keinen Standort heraus, bittet das Widget um einen Tipp.</li>
+<li>Vor iOS 26 oder ohne CarPlay im Auto etwas auf das Autodisplay bringen.</li>
+</ul>
+<h3>Wann etwas anderes besser passt</h3>
+<p>Nur Uhr, Kalender oder Wetter? Dafür reichen oft Apples eigene Widgets, sie kosten nichts. Nur das Auto wiederfinden? Dann nimm Apple Karten.</p>
+</div>
+</section>
+</main>
+
+<footer class="fuss">
+<p><strong>Offenlegung:</strong> Diese Seite stammt vom Anbieter der App. Yusuf Fuat Sarac hat Dashlight entwickelt und verdient daran. Vergleiche mit anderen Apps stehen hier deshalb nicht. Fehler gefunden? <a href="mailto:info@saracai.de">info@saracai.de</a></p>
+<p>Quellen, abgerufen am 26. Dezember 2026:</p>
+<ul>
+<li><a href="https://support.apple.com/de-de/guide/iphone/iphb4d6a0bbb/26/ios/26">Apple: Widgets in CarPlay anpassen</a></li>
+<li><a href="https://support.apple.com/de-de/guide/iphone/iph6ade13329/ios">Apple: Einstellungen in CarPlay ändern (Hintergrundbild, Darstellung)</a></li>
+<li><a href="https://support.apple.com/de-de/101587">Apple: Geparktes Auto in Karten finden</a></li>
+<li><a href="https://support.apple.com/de-de/guide/shortcuts/apd8ebfc4e8e/ios">Apple: Reiseauslöser in Kurzbefehle (CarPlay)</a></li>
+</ul>
+<p>CarPlay, iPhone und App Store sind Marken von Apple Inc. Dashlight ist unabhängig und nicht mit Apple verbunden.</p>
+<p><a href="index.html">Hilfe</a> · <a href="privacy.html">Datenschutz</a> · <a href="terms.html">Nutzungsbedingungen</a> · <a href="../impressum.html">Impressum</a></p>
+</footer>
+</div>
+</body>
+</html>

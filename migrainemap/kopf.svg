@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- MigraineMap: stilisierter Kopf-Umriss mit Karten-Pin — dunkler, ruhiger Look
+       (Photophobie), flat, opak. Lavendel/Petrol auf tiefem Nachtblau. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E2133"/>
+      <stop offset="1" stop-color="#12141F"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A79AF0"/>
+      <stop offset="1" stop-color="#8677E0"/>
+    </linearGradient>
+  </defs>
+  <!-- Vollflächiger, opaker Hintergrund (App-Store-Icons: keine Transparenz, keine Rundung). -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- Kopf-Silhouette im Profil, ruhige Linie in gedämpftem Petrol -->
+  <g fill="none" stroke="#3E8C94" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 812
+             L400 724
+             C 306 688, 246 600, 246 494
+             C 246 348, 362 232, 508 232
+             C 654 232, 764 342, 770 486
+             L 826 580
+             C 832 590, 826 602, 814 602
+             L 764 602
+             L 764 668
+             C 764 704, 736 730, 700 730
+             L 628 730
+             L 628 812"/>
+  </g>
+  <!-- Karten-Pin in Lavendel, mittig im Kopf -->
+  <path d="M512 348
+           C 434 348, 372 410, 372 488
+           C 372 592, 512 700, 512 700
+           C 512 700, 652 592, 652 488
+           C 652 410, 590 348, 512 348 Z"
+        fill="url(#pin)"/>
+  <circle cx="512" cy="484" r="58" fill="#1E2133"/>
+</svg>

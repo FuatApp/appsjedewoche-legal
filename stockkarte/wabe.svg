@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C98A1F"/>
+      <stop offset="1" stop-color="#9C6510"/>
+    </linearGradient>
+  </defs>
+  <!-- Vollflächiger, opaker Honig-Bernstein-Hintergrund (keine Transparenz, keine Rundung). -->
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- Zwei angeschnittene Nachbar-Waben (dezent, flat) -->
+  <path d="M 940 108 L 1024 156 L 1024 348 L 940 396 L 856 348 L 856 156 Z"
+        fill="#B5791A"/>
+  <path d="M 84 628 L 168 676 L 168 868 L 84 916 L 0 868 L 0 676 Z"
+        fill="#B5791A"/>
+  <!-- Grosse Bienenwabe (Hexagon, cremeweiss) -->
+  <path d="M 512 172
+           L 796 336
+           L 796 664
+           L 512 828
+           L 228 664
+           L 228 336 Z"
+        fill="#FFF6E3"/>
+  <!-- Innen-Hexagon als Zellenrand (Waldgruen, flat) -->
+  <path d="M 512 236
+           L 741 368
+           L 741 632
+           L 512 764
+           L 283 632
+           L 283 368 Z"
+        fill="none" stroke="#3D5430" stroke-width="26" stroke-linejoin="round"/>
+  <!-- Stilisierter Rähmchen-Strich quer durch die Wabe -->
+  <rect x="316" y="478" width="392" height="44" rx="22" fill="#3D5430"/>
+  <!-- Honigtropfen unter dem Strich -->
+  <path d="M 512 566
+           C 548 616 566 646 566 678
+           C 566 708 542 730 512 730
+           C 482 730 458 708 458 678
+           C 458 646 476 616 512 566 Z"
+        fill="#C98A1F"/>
+</svg>

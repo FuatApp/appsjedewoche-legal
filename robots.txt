@@ -1,0 +1,24 @@
+# Alle Suchmaschinen und KI-Suchdienste duerfen lesen.
+# Bei GitHub Pages wirkt diese Datei nur im Wurzelverzeichnis der Domain, also als
+# https://fuatapp.github.io/robots.txt im Repo FuatApp/fuatapp.github.io.
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: MistralAI-User
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://fuatapp.github.io/appsjedewoche-legal/sitemap.xml
