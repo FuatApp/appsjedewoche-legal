@@ -34,11 +34,12 @@
   <h2>2. Kurzfassung</h2>
   <p>Deine Lotungen, Tageswörter, Merkliste und Einstellungen bleiben <strong>auf deinem Gerät</strong>. Es gibt <strong>kein Konto</strong>,
   <strong>keinen eigenen Server</strong> und keine Analyse-Dienste. Die <strong>kostenlose Version zeigt Werbung</strong> (ein Banner),
-  geliefert von Unity LevelPlay (Abschnitt 5). Mit <strong>Tiefwort Pro</strong> ist die App werbefrei; das Werbe-SDK startet dann nie.</p>
+  geliefert von Unity LevelPlay (Abschnitt 5). In der EU, Island, Liechtenstein, Norwegen, Großbritannien und der Schweiz erscheint das Banner ab
+  Version 1.1 nur mit deiner doppelten Einwilligung: im iOS-Dialog und in Tiefwort. Mit <strong>Tiefwort Pro</strong> ist die App werbefrei; das Werbe-SDK startet dann nie.</p>
 
   <h2>3. Lokal gespeicherte Daten</h2>
   <p>Auf dem Gerät liegen: die gewählte Wortwelt (Deutsch oder Englisch), deine Antworten und Ergebnisse der Lotungen, der Lotungsverlauf,
-  Tageswörter mit Wiederholungsplan, deine Merkliste, die Erinnerungszeit sowie Einstellungen. Zusätzlich liegt eine Kopie der für das Widget
+  Tageswörter mit Wiederholungsplan, deine Merkliste, die Erinnerungszeit, Einstellungen sowie deine Antwort auf Tiefworts Frage zum Werbebanner mit Zeitpunkt und das zuletzt gemeldete Land des App Store. Zusätzlich liegt eine Kopie der für das Widget
   nötigen Angaben in einem gemeinsamen App-Speicher (App Group) von App und Widget; wir erhalten sie nicht.
   Hast du das iCloud-Backup deines Geräts eingeschaltet, kann Apple App-Daten darin mitsichern.
   Mit dem Löschen der App sind alle Daten weg.</p>
@@ -56,21 +57,32 @@
   <h2>5. Werbung in der Gratisversion (Unity LevelPlay)</h2>
   <p><strong>Wer:</strong> Die Werbung liefert Unity LevelPlay (Unity Technologies, ironSource Mobile Ltd., beide Unity-Konzern). Aktiv ist
   ausschließlich das Werbenetzwerk „ironSource Ads“. Eine eigene Analyse oder Statistik betreiben wir nicht.</p>
-  <p><strong>Wo:</strong> ein Banner (320 × 50) auf den Seiten „Heute“ und „Wortkarte“. <strong>Keine Werbung</strong> in der Lotung, im Ergebnis, im
+  <p><strong>Wo:</strong> ein Banner (320 × 50) auf den Seiten „Heute“ und „Wortkarte“, sofern Werbung bei dir laufen darf (siehe unten). <strong>Keine Werbung</strong> in der Lotung, im Ergebnis, im
   Duell, in der Abendrunde, auf der Pro-Seite, im Widget und bei einem Kauf. Keine Vollbild- und keine Videowerbung.</p>
   <p><strong>Welche Daten:</strong> eine Geräte-Kennung (die Werbe-ID/IDFA nur, wenn du iOS das Tracking erlaubst, sonst die herstellerbezogene
   Kennung IDFV), die IP-Adresse (zur groben Einordnung der Region), technische Geräte- und Systemangaben, Angaben dazu, wie Anzeigen angezeigt und
-  angetippt werden, sowie Leistungsdaten des SDKs. Empfänger sind Unity/ironSource; dabei ist eine Übermittlung in Länder außerhalb des EWR
+  angetippt werden, sowie Leistungs- und Diagnosedaten des SDKs. Einen Teil davon (Kennung, Leistungs- und Diagnosedaten) nutzt Unity auch, um das SDK zu betreiben und auszuwerten. Empfänger sind Unity/ironSource; dabei ist eine Übermittlung in Länder außerhalb des EWR
   (u. a. USA, Israel) möglich. Deine Antworten, Lotungsergebnisse, Wörter, Duelle und Käufe werden <strong>nicht</strong> an den Werbepartner
   übertragen und nicht für Werbung genutzt.</p>
-  <p><strong>Rechtsgrundlage:</strong> Für <strong>personalisierte</strong> Werbung deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG),
-  die du über die iOS-Abfrage erteilst. Für <strong>nicht personalisierte</strong> Werbung unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO),
-  die kostenlose Version zu finanzieren; dabei wird keine Werbe-ID verwendet. Du kannst dieser Verarbeitung jederzeit widersprechen
-  (Art. 21 DSGVO), per E-Mail an info@saracai.de oder durch den werbefreien Pro-Kauf. Bevor das Werbe-SDK zum ersten Mal startet, zeigt Tiefwort
-  einen kurzen Hinweis mit einem Knopf „Weiter“; vorher startet kein Werbe-SDK. Danach erscheint die iOS-Abfrage zur
-  <strong>App-Tracking-Transparenz (ATT)</strong>; personalisiert wird nur, wenn du dort das Tracking erlaubst.</p>
-  <p><strong>Ändern und widerrufen:</strong> jederzeit mit Wirkung für die Zukunft in den iOS-Einstellungen unter
-  <em>Datenschutz &amp; Sicherheit &gt; Tracking</em>.</p>
+  <p><strong>Ablauf:</strong> Zuerst erscheint die iOS-Abfrage zur <strong>App-Tracking-Transparenz (ATT)</strong>, in der Regel direkt beim ersten
+  Start der App (in Version 1.0 nach einem kurzen Hinweis mit einem Knopf „Weiter“). Ohne deine Antwort startet kein Werbe-SDK. Danach unterscheidet
+  Tiefwort nach dem Land deines App Store und der Region deines Geräts. Beide Angaben vergleicht die App nur auf dem Gerät;
+  das zuletzt gemeldete Store-Land schreibt sie sich dort auf, für den Fall, dass der App Store einmal nicht antwortet.</p>
+  <ul>
+    <li><strong>In der EU, Island, Liechtenstein, Norwegen, Großbritannien und der Schweiz</strong> gilt ab Version 1.1: Hast du das Tracking erlaubt,
+    fragt Tiefwort einmal zusätzlich, ob es dir ein Banner von Unity LevelPlay zeigen darf. Das Werbe-SDK startet nur, wenn du beide Male
+    zustimmst. Lehnst du an einer Stelle ab, bleibt es aus: kein Banner, keine Daten an Unity, keine erneute Frage. Am kostenlosen Umfang ändert das nichts.
+    Genauso verhält sich die App, wenn sie dein Land nicht feststellen kann oder nur eine der Angaben auf eines dieser Länder zeigt.</li>
+    <li><strong>In allen anderen Ländern</strong> startet das Werbe-SDK nach deiner Antwort im iOS-Dialog. Personalisiert ist die Werbung nur, wenn du das Tracking erlaubst.</li>
+    <li><strong>Version 1.0</strong> kennt die zusätzliche Frage noch nicht und zeigt nach einem Nein im iOS-Dialog überall nicht personalisierte Werbung.</li>
+  </ul>
+  <p><strong>Rechtsgrundlage:</strong> In den oben aufgezählten europäischen Ländern ab Version 1.1 allein deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO,
+  § 25 Abs. 1 TDDDG), auch für die Übermittlung in Länder außerhalb des EWR. Auch anderswo ist deine Einwilligung die Grundlage für personalisierte Werbung.
+  Nicht personalisierte Werbung in anderen Ländern und in Version 1.0 stützen wir auf unser berechtigtes Interesse, die kostenlose Version zu
+  finanzieren (Art. 6 Abs. 1 lit. f DSGVO). Dieser Verarbeitung kannst du jederzeit widersprechen (Art. 21 DSGVO), per E-Mail an info@saracai.de.</p>
+  <p><strong>Ändern und widerrufen:</strong> jederzeit mit Wirkung für die Zukunft. In den aufgezählten europäischen Ländern steht ab Version 1.1 unter
+  <em>Mehr &gt; Werbung</em> der Schalter „Banner von Unity LevelPlay“: Nach dem Ausschalten ist das Banner sofort weg, und beim nächsten Start der App startet
+  das Werbe-SDK nicht mehr. Das Tracking änderst du in den iOS-Einstellungen unter <em>Datenschutz &amp; Sicherheit &gt; Tracking</em>.</p>
   <p>Datenschutzhinweise von Unity für App-Nutzer: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
 
   <h2>6. Käufe über Apple</h2>
@@ -105,11 +117,12 @@
   <h2>2. In short</h2>
   <p>Your soundings, words of the day, saved words and settings stay <strong>on your device</strong>. There is <strong>no account</strong>,
   <strong>no server of our own</strong> and no analytics. The <strong>free version shows ads</strong> (one banner), served by Unity LevelPlay
-  (section 5). With <strong>Tiefwort Pro</strong> the app has no ads and the ad SDK never starts.</p>
+  (section 5). In the EU, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland the banner appears from version 1.1 only with your
+  consent given twice: in the iOS prompt and in Tiefwort. With <strong>Tiefwort Pro</strong> the app has no ads and the ad SDK never starts.</p>
 
   <h2>3. Data stored locally</h2>
   <p>On the device are: the chosen word world (German or English), your answers and sounding results, the sounding history, words of the day
-  with their review plan, your saved words, the reminder time and settings. A copy of what the widget needs sits in a shared app storage
+  with their review plan, your saved words, the reminder time, settings, your answer to Tiefwort’s question about the ad banner with its time and the last reported country of the App Store. A copy of what the widget needs sits in a shared app storage
   (App Group) of app and widget; we never receive it. If iCloud
   Backup is on for your device, Apple may include app data in that backup. Deleting the app removes all data.</p>
   <p><strong>Reminder:</strong> if you turn on a daily reminder, iOS asks once for permission to send notifications. The reminder is scheduled
@@ -126,18 +139,30 @@
   <h2>5. Ads in the free version (Unity LevelPlay)</h2>
   <p><strong>Who:</strong> ads are served by Unity LevelPlay (Unity Technologies, ironSource Mobile Ltd., both part of the Unity group). The only
   active ad network is “ironSource Ads”. We run no analytics of our own.</p>
-  <p><strong>Where:</strong> one banner (320 × 50) on the “Today” and “Word card” pages. <strong>No ads</strong> in the sounding, the result, the
+  <p><strong>Where:</strong> one banner (320 × 50) on the “Today” and “Word card” pages, provided ads may run for you (see below). <strong>No ads</strong> in the sounding, the result, the
   duel, the evening round, on the Pro screen, in the widget or during a purchase. No full-screen ads and no video ads.</p>
   <p><strong>Which data:</strong> a device identifier (the advertising ID/IDFA only if you allow tracking in iOS, otherwise the vendor identifier
-  IDFV), the IP address (for a rough region), technical device and system details, information on how ads are shown and tapped, and SDK
-  performance data. Recipients are Unity/ironSource; transfers to countries outside the EEA (including the USA and Israel) are possible. Your
+  IDFV), the IP address (for a rough region), technical device and system details, information on how ads are shown and tapped, and performance
+  and diagnostic data of the SDK. Unity also uses part of it (identifier, performance and diagnostic data) to run and analyse the SDK. Recipients are Unity/ironSource; transfers to countries outside the EEA (including the USA and Israel) are possible. Your
   answers, sounding results, words, duels and purchases are <strong>not</strong> passed to the ad partner and not used for ads.</p>
-  <p><strong>Legal basis:</strong> for <strong>personalised</strong> ads, your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG), given via the iOS prompt.
-  For <strong>non-personalised</strong> ads, our legitimate interest (Art. 6(1)(f) GDPR) in funding the free version; no advertising ID is used.
-  You can object at any time (Art. 21 GDPR) by emailing info@saracai.de or by buying the ad-free Pro version. Before the ad SDK starts for the
-  first time, Tiefwort shows a short notice with a single “Continue” button; no ad SDK starts before that. Then the iOS
-  <strong>App Tracking Transparency (ATT)</strong> prompt appears; ads are personalised only if you allow tracking there.</p>
-  <p><strong>Change or withdraw:</strong> at any time, with effect for the future, in iOS Settings under <em>Privacy &amp; Security &gt; Tracking</em>.</p>
+  <p><strong>Steps:</strong> first the iOS <strong>App Tracking Transparency (ATT)</strong> prompt appears, normally right when you first open the app (in
+  version 1.0 after a short notice with a “Continue” button). No ad SDK starts without your answer. After that Tiefwort goes by the country of your App Store
+  and the region of your device. The app compares both on the device only and
+  keeps a note there of the last reported store country, in case the App Store does not answer.</p>
+  <ul>
+    <li><strong>In the EU, Iceland, Liechtenstein, Norway, the United Kingdom and Switzerland</strong>, from version 1.1: if you have allowed tracking, Tiefwort
+    asks once more whether it may show you a banner by Unity LevelPlay. The ad SDK starts only if you agree both times. If you decline at either point, it stays
+    off: no banner, no data to Unity, no repeated question. What you get for free does not change. The app behaves the same way if it cannot determine your country
+    or if only one of the two details points to one of these countries.</li>
+    <li><strong>In all other countries</strong> the ad SDK starts after your answer in the iOS prompt. Ads are personalised only if you allow tracking.</li>
+    <li><strong>Version 1.0</strong> does not have the additional question yet and shows non-personalised ads everywhere after a no in the iOS prompt.</li>
+  </ul>
+  <p><strong>Legal basis:</strong> in the European countries listed above, from version 1.1, only your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG), also for the
+  transfer to countries outside the EEA. Elsewhere, too, personalised ads are based on your consent. For non-personalised ads in other countries and in version 1.0
+  we rely on our legitimate interest in funding the free version (Art. 6(1)(f) GDPR). You can object to that at any time (Art. 21 GDPR) by emailing info@saracai.de.</p>
+  <p><strong>Change or withdraw:</strong> at any time, with effect for the future. In the European countries listed above, from version 1.1, the switch “Banner by Unity
+  LevelPlay” is under <em>More &gt; Ads</em>: turn it off and the banner is gone right away, and the ad SDK no longer starts at the next launch. You change
+  tracking in iOS Settings under <em>Privacy &amp; Security &gt; Tracking</em>.</p>
   <p>Unity’s privacy policy for app users: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
 
   <h2>6. Purchases through Apple</h2>
@@ -160,7 +185,7 @@
   <h2>10. Changes</h2>
   <p>We may update this policy. The current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-12-13 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-25 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
