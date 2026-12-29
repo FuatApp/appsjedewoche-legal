@@ -21,8 +21,11 @@
   <p>Stockkarte ist „privacy by design". Deine Imkerei-Daten (Völker, Durchsichten, Behandlungen, Notizen)
   werden <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert (Apple SwiftData). Wir
   betreiben keine eigenen Server und übertragen diese Inhalte nicht an uns. Es ist <strong>kein Konto</strong>
-  erforderlich. Seit Version 1.1 zeigt die <strong>kostenlose Version ein Werbebanner</strong> (siehe Abschnitt 4);
+  erforderlich. In der <strong>kostenlosen Version kann ein Werbebanner</strong> stehen (siehe Abschnitt 4);
   deine Imkerei-Daten gehören nicht zu den Daten, die dabei verarbeitet werden.</p>
+  <p>PDF, Backup und das Bild deines Honigjahrs entstehen auf deinem Gerät. Weitergegeben werden sie nur, wenn du
+  sie selbst teilst. Sicherst du das Bild in „Fotos“, darf die App nur dieses Bild hinzufügen; deine anderen Fotos
+  sieht sie nicht.</p>
 
   <h2>3. Abonnements (Stockkarte Pro)</h2>
   <p>Käufe und Abos werden vollständig über <strong>Apple (In-App-Kauf, StoreKit)</strong> abgewickelt;
@@ -36,29 +39,43 @@
   betreiben wir nicht.</p>
   <p><strong>Wo:</strong> ein Banner (320 × 50) unten in den Übersichten „Völker“ und „Ernte“. Kein Banner im
   Bestandsbuch, im PDF-Export, im Onboarding, im Pro-Fenster oder während eines Kaufs.</p>
-  <p><strong>Wozu:</strong> Die Werbung finanziert die kostenlose Version; auf Wunsch wird sie an deine Interessen
-  angepasst.</p>
-  <p><strong>Welche Daten:</strong> eine Geräte-Kennung (die Werbe-ID/IDFA nur, wenn du iOS das Tracking erlaubst,
-  sonst die herstellerbezogene Kennung IDFV), die IP-Adresse (zur groben Einordnung der Region), technische
-  Geräte- und Systemangaben, Angaben dazu, wie Anzeigen angezeigt und angetippt werden, sowie Leistungsdaten des
-  SDKs. Nach Angaben von Unity werden diese Daten nicht mit deiner Identität verknüpft. Empfänger sind
+  <p><strong>Wozu:</strong> Die Werbung finanziert die kostenlose Version. Dafür werden Anzeigen ausgewählt, angezeigt
+  und gemessen; mit deiner Erlaubnis passend zu deinen Interessen.</p>
+  <p><strong>Wann:</strong> Die folgenden Daten werden nur verarbeitet, wenn das Werbe-SDK startet. Wovon das abhängt,
+  steht unter „Einwilligung“ und „Außerhalb dieser Länder“.</p>
+  <p><strong>Welche Daten:</strong> Geräte-Kennungen (die Werbe-ID/IDFA nur, wenn du iOS das Tracking erlaubst;
+  die herstellerbezogene Kennung IDFV), die IP-Adresse (zur groben Einordnung der Region), technische
+  Geräte- und Systemangaben, Angaben dazu, wie Anzeigen angezeigt und angetippt werden, sowie Leistungs- und Diagnosedaten des
+  SDKs. Kennung, Leistungs- und Diagnosedaten nutzt Unity auch, um das SDK zu betreiben und auszuwerten. Nach Angaben von Unity werden diese Daten nicht mit deiner Identität verknüpft. Empfänger sind
   Unity/ironSource; dabei ist eine Übermittlung in Länder außerhalb des EWR (u. a. USA, Israel) möglich.
   Völker, Durchsichten, Behandlungen, Bestandsbuch und Ernten werden <strong>nicht</strong> übertragen.</p>
-  <p><strong>Rechtsgrundlage und Einwilligung:</strong> Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG. Bevor das
-  Werbe-SDK zum ersten Mal startet, fragt Stockkarte direkt an der Stelle des Banners, ob die Anzeigen zu deinen
-  Interessen passen sollen („Ja, passend zu mir“ oder „Nein, neutral“). Solange du nicht geantwortet hast, startet
-  kein Werbe-SDK. Nur nach „Ja“ erscheint anschließend die iOS-Abfrage zur
-  <strong>App-Tracking-Transparenz (ATT)</strong>. Mit „Nein“ erhältst du ausschließlich nicht personalisierte
-  Anzeigen ohne Werbe-ID.</p>
-  <p><strong>Ändern und widerrufen:</strong> jederzeit in der App unter <em>Einstellungen &gt; Werbung</em>
-  (Schalter „Personalisierte Werbung“) mit Wirkung für die Zukunft; die Tracking-Erlaubnis lässt sich zusätzlich in
-  den iOS-Einstellungen entziehen.</p>
+  <p><strong>Einwilligung (EU, Island, Liechtenstein, Norwegen, Großbritannien, Schweiz):</strong> Ab Version 1.2
+  startet das Werbe-SDK hier nur, wenn du zweimal zustimmst: nach der Einführung im iOS-Dialog zur
+  <strong>App-Tracking-Transparenz (ATT)</strong> und danach in einer eigenen Frage der App. Rechtsgrundlage ist deine
+  Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sagst du an einer der beiden Stellen Nein, startet das
+  SDK nicht: Es gibt keine Werbung, für Werbung wird keine Kennung gelesen, an Unity gehen keine Daten, und die App
+  fragt nicht erneut. Alle kostenlosen Funktionen bleiben gleich.</p>
+  <p><strong>Ändern und widerrufen:</strong> jederzeit in der App unter <em>Einstellungen &gt; Werbung</em>, Schalter
+  „Werbung erlauben“. Schaltest du ihn aus, verschwindet das Banner sofort, und ab dem nächsten Start der App bleibt das
+  SDK aus. Entziehst du die Tracking-Erlaubnis in den iOS-Einstellungen, wirkt das genauso. Die Verarbeitung bis zum
+  Widerruf bleibt rechtmäßig. Bei Unity bereits gespeicherte Daten kannst du dort löschen lassen (Link unten).</p>
+  <p><strong>Wie die App das Land erkennt:</strong> Sie liest auf deinem Gerät das Land deines App Stores und die in iOS
+  eingestellte Region. Nennt eines davon eines der genannten Länder oder ist beides unbekannt, gilt die Einwilligung. Diese
+  Angaben speichern und übertragen wir nicht. Deine Antwort liegt nur auf deinem Gerät und in deinem Geräte-Backup.</p>
+  <p><strong>Außerhalb dieser Länder:</strong> Das SDK startet, sobald du den iOS-Dialog beantwortet hast. Lehnst du
+  Tracking ab, siehst du nicht personalisierte Anzeigen ohne Werbe-ID, auf Grundlage unseres berechtigten Interesses, die
+  Gratisversion zu finanzieren (Art. 6 Abs. 1 lit. f DSGVO). Personalisierte Werbung schaltest du unter
+  <em>Einstellungen &gt; Werbung</em> ab.</p>
+  <p><strong>Ältere Version 1.1:</strong> Sie zeigt auch nach einem Nein nicht personalisierte Anzeigen. Mit dem Update
+  auf 1.2 gilt das oben Beschriebene.</p>
   <p><strong>Stockkarte Pro:</strong> Mit einem aktiven Abo (auch nach „Käufe wiederherstellen“) startet das
   Werbe-SDK nicht; an Unity/ironSource gehen dann keine Daten.</p>
   <p>Datenschutzhinweise von Unity für App-Nutzer: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
 
   <h2>5. Deine Rechte</h2>
-  <p>Du hast nach DSGVO Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit.
+  <p>Du hast nach DSGVO Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch
+  sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde. Einem Gerät können wir Anfragen nicht zuordnen, weil es kein
+  Konto gibt; Werbung beendest du deshalb am sichersten in der App.
   Da deine Inhalte lokal liegen, kannst du sie jederzeit selbst löschen (Daten in der App entfernen oder die
   App deinstallieren). Zu Werbedaten kannst du dich zusätzlich direkt an Unity wenden (Link in Abschnitt 4).
   Für alle weiteren Anliegen kontaktiere uns unter der oben genannten E-Mail.</p>
@@ -80,9 +97,12 @@
   <h2>2. Principle: your data stays on your device</h2>
   <p>Stockkarte is privacy by design. Your beekeeping records (colonies, inspections, treatments, notes) are stored
   <strong>only locally on your device</strong> (Apple SwiftData). We run no servers of our own and do not
-  transmit this content to us. <strong>No account</strong> is required. Since version 1.1 the <strong>free
-  version shows an ad banner</strong> (see section 4); your beekeeping records are not part of the data processed
+  transmit this content to us. <strong>No account</strong> is required. The <strong>free version can show an ad
+  banner</strong> (see section 4); your beekeeping records are not part of the data processed
   for it.</p>
+  <p>The PDF, the backup and the picture of your honey year are created on your device. They go to someone else only if
+  you share them. If you save the picture to Photos, the app may only add that picture; it cannot see your other
+  photos.</p>
 
   <h2>3. Subscriptions (Stockkarte Pro)</h2>
   <p>Purchases and subscriptions are processed entirely by <strong>Apple (In-App Purchase, StoreKit)</strong>;
@@ -95,26 +115,42 @@
   both part of the Unity group). Only the ad network “ironSource Ads” is active. We run no analytics of our own.</p>
   <p><strong>Where:</strong> one banner (320 × 50) at the bottom of the “Colonies” and “Harvest” overviews. No
   banner in the record book, the PDF export, onboarding, the Pro screen or during a purchase.</p>
-  <p><strong>Why:</strong> ads fund the free version; if you wish, they are matched to your interests.</p>
-  <p><strong>What data:</strong> a device identifier (the advertising ID/IDFA only if you allow tracking in iOS,
-  otherwise the vendor identifier IDFV), the IP address (to estimate a rough region), technical device and system
-  details, information on how ads are displayed and tapped, and SDK performance data. According to Unity this data
+  <p><strong>Why:</strong> ads fund the free version. For this, ads are chosen, shown and measured; with your permission
+  they are matched to your interests.</p>
+  <p><strong>When:</strong> the data below is processed only if the ad SDK starts. What that depends on is explained
+  under “Consent” and “Outside these countries”.</p>
+  <p><strong>What data:</strong> device identifiers (the advertising ID/IDFA only if you allow tracking in iOS; the
+  vendor identifier IDFV), the IP address (to estimate a rough region), technical device and system
+  details, information on how ads are displayed and tapped, and performance and diagnostic data of the SDK.
+  Unity also uses the identifier and the performance and diagnostic data to run and analyse the SDK. According to Unity this data
   is not linked to your identity. Recipients are Unity/ironSource; transfers to countries outside the EEA
   (including the USA and Israel) are possible. Colonies, inspections, treatments, record book and harvests are
   <strong>not</strong> transmitted.</p>
-  <p><strong>Legal basis and consent:</strong> Art. 6(1)(a) GDPR and Section 25(1) TDDDG. Before the ad SDK starts
-  for the first time, Stockkarte asks, right where the banner will appear, whether ads should match your interests
-  (“Yes, match me” or “No, keep neutral”). Until you answer, no ad SDK starts. Only after “Yes” does iOS show the
-  <strong>App Tracking Transparency (ATT)</strong> prompt. With “No” you only get non-personalized ads without the
-  advertising ID.</p>
-  <p><strong>Change or withdraw:</strong> any time in the app under <em>Settings &gt; Ads</em> (“Personalized ads”
-  switch), effective for the future; you can also revoke tracking permission in iOS Settings.</p>
+  <p><strong>Consent (EU, Iceland, Liechtenstein, Norway, United Kingdom, Switzerland):</strong> from version 1.2 the ad
+  SDK starts here only if you agree twice: in the iOS <strong>App Tracking Transparency (ATT)</strong> prompt after the
+  introduction, and then in a question of our own. The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1)
+  TDDDG). If you say no in either place, the SDK does not start: there are no ads, no identifier is read for ads, no data
+  goes to Unity, and the app does not ask again. All free features stay the same.</p>
+  <p><strong>Change or withdraw:</strong> any time in the app under <em>Settings &gt; Ads</em>, “Allow ads” switch. When
+  you turn it off, the banner disappears at once, and from the next launch of the app the SDK stays off. Revoking the
+  tracking permission in iOS Settings has the same effect. Processing before the withdrawal remains lawful. You can ask
+  Unity to delete data it already holds (link below).</p>
+  <p><strong>How the app recognizes the country:</strong> on your device it reads the country of your App Store and the
+  region set in iOS. If either is one of the countries above, or both are unknown, the consent rule applies. We neither
+  store nor transmit these details. Your answer is kept only on your device and in your device backup.</p>
+  <p><strong>Outside these countries:</strong> the SDK starts once you have answered the iOS prompt. If you decline
+  tracking, you see non-personalized ads without the advertising ID, based on our legitimate interest in funding the free
+  version (Art. 6(1)(f) GDPR). You can turn off personalized ads under <em>Settings &gt; Ads</em>.</p>
+  <p><strong>Older version 1.1:</strong> it shows non-personalized ads even after a no. Once you update to 1.2, the
+  description above applies.</p>
   <p><strong>Stockkarte Pro:</strong> with an active subscription (including after “Restore purchases”) the ad SDK
   is not started and no data goes to Unity/ironSource.</p>
   <p>Unity privacy policy for app users: <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
 
   <h2>5. Your rights</h2>
-  <p>Under the GDPR you have rights to access, rectification, erasure, restriction and portability. As your
+  <p>Under the GDPR you have rights to access, rectification, erasure, restriction, portability and objection, and the
+  right to complain to a data protection authority. Without accounts we cannot match a request to a device, so the surest
+  way to end ads is in the app itself. As your
   content is local, you can delete it anytime (remove data in the app or uninstall it). For ad data you can also
   contact Unity directly (link in section 4). For anything else, contact us at the email above.</p>
 
@@ -124,7 +160,7 @@
   <h2>7. Changes</h2>
   <p>We may update this policy; the current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-11-13 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-25 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
