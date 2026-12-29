@@ -12,7 +12,7 @@
 
   <!-- ============================== DEUTSCH ============================== -->
   <h1>Datenschutzerklärung — Dashlight</h1>
-  <p>Gilt für die iOS-App „Dashlight: Auto-Widgets" samt ihren Widgets.</p>
+  <p>Gilt für die iOS-App „Dashlight" samt ihren Widgets.</p>
 
   <h2>1. Verantwortlicher</h2>
   <p>Yusuf Fuat Sarac, Berliner Str. 31, 63477 Maintal, E-Mail: <a href="mailto:info@saracai.de">info@saracai.de</a>. Siehe auch das <a href="../impressum.html">Impressum</a>.</p>
@@ -20,8 +20,9 @@
   <h2>2. Kurzfassung</h2>
   <p>Dashlight speichert Parkplatz, Fahrten, Fotos, Countdown und Einstellungen <strong>nur auf deinem
   iPhone</strong>. Wir betreiben keine eigenen Server und es gibt <strong>kein Konto</strong>. Die
-  <strong>kostenlose Version zeigt Werbung</strong> über Unity LevelPlay (ersatzweise Start.io, Abschnitt 9); dafür werden
-  im EWR, im Vereinigten Königreich und in der Schweiz nur mit deiner Einwilligung Daten an den Werbeanbieter übertragen. <strong>Dashlight Pro ist werbefrei</strong>
+  <strong>kostenlose Version finanziert sich über Werbung</strong> von Unity LevelPlay (Abschnitt 9). Im EWR, im
+  Vereinigten Königreich und in der Schweiz werden dafür ab Version 1.2 nur mit deiner Einwilligung Daten an den Werbeanbieter
+  übertragen; ohne sie startet das Werbe-SDK nicht, und die Gratis-Funktionen bleiben gleich. <strong>Dashlight Pro ist werbefrei</strong>
   – dort wird das Werbe-SDK gar nicht gestartet. Außerdem: Wetterabfrage bei Apple (Abschnitt 4).</p>
 
   <h2>3. Standort</h2>
@@ -57,45 +58,53 @@
   <strong>Apple (StoreKit)</strong>; deine Zahlungsdaten erhält nur Apple. Der Kaufstatus wird auf
   deinem Gerät geprüft. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.</p>
 
-  <h2>9. Werbung in der kostenlosen Version (Unity LevelPlay / Start.io)</h2>
-  <p><strong>Anbieter:</strong> In der App ist jeweils genau <strong>ein</strong> Werbe-SDK aktiv:</p>
+  <h2>9. Werbung in der kostenlosen Version (Unity LevelPlay)</h2>
+  <p><strong>Anbieter:</strong> In der App ist genau <strong>ein</strong> Werbe-SDK aktiv:</p>
   <ul>
-    <li><strong>Unity LevelPlay</strong> (Hauptanbieter) von Unity Technologies bzw. ironSource Mobile Ltd.
+    <li><strong>Unity LevelPlay</strong> von Unity Technologies bzw. ironSource Mobile Ltd.
     (Unity-Konzern). LevelPlay ist eine Mediationsplattform: Anzeigen können von ironSource Ads und
     weiteren, über LevelPlay angebundenen Werbenetzwerken stammen (keine Google-Werbenetze).</li>
-    <li><strong>Start.io</strong> (Ersatzanbieter): Start.io Inc. (Werbe-SDK „Start.io“, früher StartApp).</li>
   </ul>
   <p>Es werden Banner und gelegentlich Vollbild-Anzeigen eingeblendet, nie während Einrichtung oder Kauf.</p>
-  <p><strong>Zweck:</strong> Finanzierung der kostenlosen Version durch Werbung, ggf. personalisiert.</p>
-  <p><strong>Daten bei Unity LevelPlay:</strong> Geräte-Kennung (z. B. Werbe-ID/IDFA nur nach
-  Tracking-Erlaubnis), Werbedaten, Daten zur Interaktion mit Anzeigen
-  (soweit angebundene Netzwerke sie teilen) und Leistungsdaten; sie gehen an Unity/ironSource und die
-  Werbenetzwerke, die über LevelPlay Anzeigen liefern.</p>
-  <p><strong>Daten bei Start.io:</strong> ungefährer und genauer Standort, Geräte-Kennung (Werbe-ID/IDFA
-  nur nach Tracking-Erlaubnis), Nutzungsdaten zur Interaktion mit Anzeigen, Werbedaten sowie
-  Diagnosedaten; dabei werden die Tracking-Domains *.startappservice.com angesprochen.</p>
-  <p>Beide Anbieter können Daten auch in Länder außerhalb des EWR (z. B. USA, Israel) übermitteln.</p>
-  <p><strong>Rechtsgrundlage:</strong> deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO (und § 25 Abs. 1
-  TDDDG). <strong>Ablauf (ab Version 1.1):</strong> Beim ersten Start der kostenlosen Version fragt iOS
+  <p><strong>Zweck:</strong> Finanzierung der kostenlosen Version durch Werbung: Anzeigen auswählen, ausliefern und messen, ggf. personalisiert.</p>
+  <p><strong>Daten bei Unity LevelPlay, sobald das SDK läuft:</strong> Geräte-Kennung (die Werbe-ID/IDFA nur nach
+  Tracking-Erlaubnis, sonst die Hersteller-Kennung IDFV), IP-Adresse (daraus wird eine ungefähre Region abgeleitet; den GPS-Standort gibt die App
+  nicht weiter), Geräte- und Systemdaten, Werbedaten, Daten zur Interaktion mit Anzeigen
+  (soweit angebundene Netzwerke sie teilen) sowie Leistungs- und Diagnosedaten des SDK; sie gehen an Unity/ironSource und die
+  Werbenetzwerke, die über LevelPlay Anzeigen liefern. Einen Teil davon (Kennung, Leistungs- und Diagnosedaten) nutzt Unity auch, um das SDK zu betreiben und auszuwerten.</p>
+  <p>Der Anbieter kann Daten auch in Länder außerhalb des EWR (z. B. USA, Israel) übermitteln.</p>
+  <p><strong>Ablauf (ab Version 1.2):</strong> Beim ersten Start der kostenlosen Version fragt iOS
   zuerst per <strong>App-Tracking-Transparenz (ATT)</strong>, ob die App dich App-übergreifend
   nachverfolgen darf. Vor deiner Antwort startet kein Werbe-SDK und es werden keine Daten an einen
-  Werbeanbieter übertragen; kommt der iOS-Dialog nicht zustande, fragt iOS beim nächsten Öffnen erneut.
-  Lehnst du ab, gibt es nur nicht personalisierte Werbung und keine weitere Abfrage. Erlaubst du Tracking,
-  zeigt die App im EWR, Vereinigten Königreich und der Schweiz (sowie wenn der Standort unbekannt ist)
-  danach eine eigene Abfrage mit gleichwertigen Knöpfen „Ja“ und „Nein“; erst nach deiner Antwort lädt
-  Werbung, bei „Nein“ nicht personalisiert. In anderen Ländern startet das Werbe-SDK direkt nach der
-  ATT-Antwort; personalisierte Werbung schaltest du dort in den Werbe-Einstellungen ab.</p>
-  <p><strong>Widerruf:</strong> jederzeit unter <em>Einstellungen &gt; Werbe-Einstellungen</em> in der App;
-  die ATT-Erlaubnis kannst du in den iOS-Einstellungen widerrufen. Der Widerruf wirkt für die Zukunft.</p>
+  Werbeanbieter übertragen; kommt der iOS-Dialog nicht zustande, fragt iOS beim nächsten Öffnen erneut.</p>
+  <ul>
+    <li><strong>EWR, Vereinigtes Königreich und Schweiz:</strong> Lehnst du ab, startet das Werbe-SDK nicht, es
+    erscheinen keine Anzeigen und es folgt keine weitere Abfrage. Erlaubst du Tracking, stellt die App danach eine
+    eigene Frage mit gleichwertigen Knöpfen „Ja“ und „Nein“. Das Werbe-SDK startet nur nach „Ja“, die Werbung ist dann
+    personalisiert. Nach „Nein“ bleibt es aus. Der Umfang der kostenlosen Version ist in jedem Fall gleich. Das gilt, wenn
+    das Land deines App Stores oder die Region deines Geräts dazugehört, und auch dann, wenn beides unbekannt ist. Das
+    Store-Land merkt sich die App dafür auf deinem iPhone; wir übertragen es nicht.</li>
+    <li><strong>Andere Länder:</strong> Das Werbe-SDK startet nach der ATT-Antwort. Lehnst du ab, ist die Werbung nicht
+    personalisiert; erlaubst du Tracking, ist sie personalisiert, was du in den Werbe-Einstellungen abschalten kannst.</li>
+    <li><strong>Version 1.1:</strong> Sie zeigt auch nach einem Nein Werbung, dann ohne Personalisierung, und überträgt dafür
+    Gerätedaten. Mit dem Update auf 1.2 gilt im EWR, im Vereinigten Königreich und in der Schweiz ein früheres Nein als Nein zu Werbung.</li>
+  </ul>
+  <p><strong>Rechtsgrundlage:</strong> Im EWR, im Vereinigten Königreich und in der Schweiz deine Einwilligung
+  (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie ist freiwillig. In anderen Ländern stützen wir, soweit die DSGVO gilt,
+  personalisierte Werbung auf deine Tracking-Erlaubnis (Art. 6 Abs. 1 lit. a DSGVO) und nicht personalisierte Werbung auf unser berechtigtes
+  Interesse, die kostenlose Version zu finanzieren (Art. 6 Abs. 1 lit. f DSGVO).</p>
+  <p><strong>Widerruf:</strong> jederzeit unter <em>Einstellungen &gt; Werbe-Einstellungen</em> in der App oder über
+  die ATT-Erlaubnis in den iOS-Einstellungen. Im EWR, im Vereinigten Königreich und in der Schweiz verschwinden Anzeigen dann sofort. Das in
+  dieser Sitzung schon gestartete SDK erhält die Information, dass du nicht mehr einwilligst; ab dem nächsten Start der App wird es nicht mehr
+  gestartet. Die Verarbeitung bis zum Widerruf bleibt rechtmäßig.</p>
   <p><strong>Pro-Nutzer:</strong> Mit aktivem Pro (Abo oder Lifetime) wird das Werbe-SDK nicht gestartet
-  und es werden keine Daten an Unity LevelPlay oder Start.io übertragen.</p>
+  und es werden keine Daten an Unity LevelPlay übertragen.</p>
   <p>Datenschutzerklärung von Unity (gilt für LevelPlay/ironSource, App-Nutzer): <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
-  <p>Datenschutzerklärung von Start.io: <a href="https://www.start.io/policy/privacy-policy/">https://www.start.io/policy/privacy-policy/</a></p>
 
   <h2>10. Deine Rechte</h2>
   <p>Du hast nach DSGVO Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und
-  Datenübertragbarkeit sowie ein Beschwerderecht bei einer Aufsichtsbehörde. Deine in der App gespeicherten Daten kannst du jederzeit selbst löschen (in der App oder durch Löschen der
-  App); zu Daten bei Unity/ironSource bzw. Start.io wende dich auch an den jeweiligen Anbieter. Fragen beantworten wir unter der oben genannten E-Mail.</p>
+  Datenübertragbarkeit sowie auf Widerspruch gegen Verarbeitungen, die auf berechtigtem Interesse beruhen, und ein Beschwerderecht bei einer Aufsichtsbehörde. Deine in der App gespeicherten Daten kannst du jederzeit selbst löschen (in der App oder durch Löschen der
+  App); zu Daten bei Unity/ironSource wende dich auch an den Anbieter. Fragen beantworten wir unter der oben genannten E-Mail.</p>
 
   <h2>11. Änderungen</h2>
   <p>Wir können diese Erklärung anpassen. Die aktuelle Fassung steht unter dieser Adresse.</p>
@@ -104,7 +113,7 @@
 
   <!-- ============================== ENGLISH ============================== -->
   <h1>Privacy Policy — Dashlight</h1>
-  <p>Applies to the iOS app “Dashlight: Car Widgets” and its widgets.</p>
+  <p>Applies to the iOS app “Dashlight” and its widgets.</p>
 
   <h2>1. Controller</h2>
   <p>Yusuf Fuat Sarac, Berliner Str. 31, 63477 Maintal, Germany, email: <a href="mailto:info@saracai.de">info@saracai.de</a>.</p>
@@ -112,7 +121,8 @@
   <h2>2. In short</h2>
   <p>Dashlight keeps parking spot, drives, photos, countdown and settings <strong>on your iPhone
   only</strong>. We run no servers of our own and there is <strong>no account</strong>. The <strong>free
-  version shows ads</strong> via Unity LevelPlay (alternatively Start.io, section 9); in the EEA, the UK and Switzerland, data goes to the ad provider only with your consent.
+  version is funded by ads</strong> from Unity LevelPlay (section 9). In the EEA, the UK and Switzerland, from version 1.2 data goes to the ad provider
+  for this only with your consent; without it the ad SDK does not start and the free features stay the same.
   <strong>Dashlight Pro is ad-free</strong> – the ad SDK is not even started. Also: the weather
   request to Apple (section 4).</p>
 
@@ -146,49 +156,57 @@
   purchase (lifetime), processed by <strong>Apple (StoreKit)</strong>; only Apple receives your payment
   details. Purchase status is checked on your device. Legal basis: Art. 6(1)(b) GDPR.</p>
 
-  <h2>9. Advertising in the free version (Unity LevelPlay / Start.io)</h2>
-  <p><strong>Provider:</strong> exactly <strong>one</strong> ad SDK is active in the app at a time:</p>
+  <h2>9. Advertising in the free version (Unity LevelPlay)</h2>
+  <p><strong>Provider:</strong> exactly <strong>one</strong> ad SDK is active in the app:</p>
   <ul>
-    <li><strong>Unity LevelPlay</strong> (main provider) by Unity Technologies / ironSource Mobile Ltd.
+    <li><strong>Unity LevelPlay</strong> by Unity Technologies / ironSource Mobile Ltd.
     (Unity group). LevelPlay is a mediation platform: ads may come from ironSource Ads and other ad
     networks connected through LevelPlay (no Google ad networks).</li>
-    <li><strong>Start.io</strong> (fallback provider): Start.io Inc. (ad SDK “Start.io”, formerly StartApp).</li>
   </ul>
   <p>Banners and occasional full-screen ads are shown, never during setup or purchase.</p>
-  <p><strong>Purpose:</strong> funding the free version through advertising, possibly personalised.</p>
-  <p><strong>Data with Unity LevelPlay:</strong> device identifier (advertising ID/IDFA only if you allow
-  tracking), advertising data, data about your interaction with ads
-  (where connected networks share it) and performance data; it goes to Unity/ironSource and the ad
-  networks serving ads through LevelPlay.</p>
-  <p><strong>Data with Start.io:</strong> approximate and precise location, device identifier
-  (advertising ID/IDFA only if you allow tracking), data about your interaction with ads, advertising data
-  and diagnostics; the tracking domains *.startappservice.com are contacted.</p>
-  <p>Both providers may transfer data to countries outside the EEA (e.g. the USA, Israel).</p>
-  <p><strong>Legal basis:</strong> your consent, Art. 6(1)(a) GDPR (and the applicable ePrivacy rules).
-  <strong>Sequence (from version 1.1):</strong> on the first launch of the free version, iOS first asks via
+  <p><strong>Purpose:</strong> funding the free version through advertising: choosing, delivering and measuring ads, possibly personalised.</p>
+  <p><strong>Data with Unity LevelPlay once the SDK runs:</strong> device identifier (the advertising ID/IDFA only if you allow
+  tracking, otherwise the vendor identifier IDFV), IP address (an approximate region is derived from it; the app does not pass on your GPS location),
+  device and system data, advertising data, data about your interaction with ads
+  (where connected networks share it) and performance and diagnostic data of the SDK; it goes to Unity/ironSource and the ad
+  networks serving ads through LevelPlay. Unity also uses part of it (identifier, performance and diagnostic data) to run and analyse the SDK.</p>
+  <p>The provider may transfer data to countries outside the EEA (e.g. the USA, Israel).</p>
+  <p><strong>Sequence (from version 1.2):</strong> on the first launch of the free version, iOS first asks via
   <strong>App Tracking Transparency (ATT)</strong> whether the app may track you across apps. Before you
   answer, no ad SDK starts and no data is sent to an ad provider; if the iOS dialog cannot be shown, iOS
-  asks again the next time you open the app. If you decline, you only get non-personalised ads and no
-  further dialog. If you allow tracking, the app then shows its own dialog in the EEA, the UK and
-  Switzerland (and when your region is unknown) with equally prominent “Yes” and “No” buttons; ads load
-  only after your answer, non-personalised after “No”. In other countries the ad SDK starts right after
-  the ATT answer; you can turn off personalised ads there in the ad settings.</p>
-  <p><strong>Withdrawal:</strong> at any time under <em>Settings &gt; Ad settings</em> (“Werbe-Einstellungen”)
-  in the app; you can revoke the ATT permission in iOS Settings. Withdrawal applies for the future.</p>
+  asks again the next time you open the app.</p>
+  <ul>
+    <li><strong>EEA, UK and Switzerland:</strong> if you decline, the ad SDK does not start, nothing is advertised
+    and no further question follows. If you allow tracking, the app then asks its own question with equally prominent
+    “Yes” and “No” buttons. The ad SDK starts only after “Yes”; ads are then personalised. After “No” it stays off. The free
+    version offers the same features in every case. This applies if your App Store country or your device region is one of
+    these countries, and also if both are unknown. For this
+    the app remembers the store country on your iPhone; we do not transmit it.</li>
+    <li><strong>Other countries:</strong> the ad SDK starts after the ATT answer. If you decline, ads are not
+    personalised; if you allow tracking, they are, and you can turn that off in the ad settings.</li>
+    <li><strong>Version 1.1:</strong> even after a “no” it shows ads, without personalisation, and sends device data for them.
+    With the update to 1.2, an earlier “no” counts as a “no” to ads in the EEA, the UK and Switzerland.</li>
+  </ul>
+  <p><strong>Legal basis:</strong> in the EEA, the UK and Switzerland, your consent (Art. 6(1)(a) GDPR, § 25(1)
+  TDDDG, the German ePrivacy rules). It is voluntary. In other countries, where the GDPR applies, we rely on your tracking
+  permission (Art. 6(1)(a) GDPR) for personalised ads and on our legitimate interest in funding the free version for non-personalised ads
+  (Art. 6(1)(f) GDPR).</p>
+  <p><strong>Withdrawal:</strong> at any time under <em>Settings &gt; Ad settings</em> in the app or via the ATT
+  permission in iOS Settings. In the EEA, the UK and Switzerland, ads then disappear at once. The SDK already started in that session is told that you no
+  longer consent; from the next launch of the app it is no longer started. Processing before the withdrawal remains lawful.</p>
   <p><strong>Pro users:</strong> with active Pro (subscription or lifetime) the ad SDK is not started and
-  no data is sent to Unity LevelPlay or Start.io.</p>
+  no data is sent to Unity LevelPlay.</p>
   <p>Unity privacy policy (covers LevelPlay/ironSource, app users): <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">https://unity.com/legal/game-player-and-app-user-privacy-policy</a></p>
-  <p>Start.io privacy policy: <a href="https://www.start.io/policy/privacy-policy/">https://www.start.io/policy/privacy-policy/</a></p>
 
   <h2>10. Your rights</h2>
   <p>Under the GDPR you have the rights of access, rectification, erasure, restriction and data
-  portability, and the right to complain to a supervisory authority. You can delete the data stored in the app yourself at any time (in the app or by deleting the app); for data held by Unity/ironSource or Start.io also contact the respective provider. Questions: email
+  portability, the right to object to processing based on legitimate interest, and the right to complain to a supervisory authority. You can delete the data stored in the app yourself at any time (in the app or by deleting the app); for data held by Unity/ironSource also contact the provider. Questions: email
   above.</p>
 
   <h2>11. Changes</h2>
   <p>We may update this policy. The current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-12-19 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-25 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
