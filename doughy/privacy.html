@@ -27,11 +27,13 @@
   <p>Wenn du einem Brot ein Foto hinzufügst, werden Kamera oder Fotomediathek genutzt. Die Fotos werden
   <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert und <strong>nicht an uns oder Dritte
   übertragen</strong>. Der Zugriff erfolgt nur nach deiner Zustimmung und kann jederzeit in den
-  iOS-Einstellungen widerrufen werden.</p>
+  iOS-Einstellungen widerrufen werden. Eine Karte zum Teilen landet nur in deiner Mediathek, wenn du im Teilen-Fenster
+  „Bild sichern“ wählst.</p>
 
   <h2>4. Mitteilungen (Fütterungs-Erinnerungen)</h2>
   <p>Fütterungs-Erinnerungen sind <strong>lokale Mitteilungen</strong>: Sie werden direkt auf deinem Gerät
-  geplant und ausgelöst — ohne Push-Server und ohne Datenübertragung. Die Berechtigung kannst du jederzeit
+  geplant und ausgelöst — ohne Push-Server und ohne Datenübertragung. Sie enthalten den Namen deines Starters und
+  gegebenenfalls das Bild deines Glases. Auch die Knöpfe „Gefüttert“ und „In 2 Stunden“ arbeiten nur auf deinem Gerät. Die Berechtigung kannst du jederzeit
   in den iOS-Einstellungen widerrufen.</p>
 
   <h2>5. Abonnements (Doughy Pro)</h2>
@@ -41,27 +43,43 @@
   personenbezogenen Kaufdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</p>
 
   <h2>6. Werbung in der Gratisversion</h2>
-  <p>Seit Version 1.1 zeigt die <strong>Gratisversion</strong> ein kleines Werbebanner (unter der Brot-Galerie
+  <p>Die <strong>Gratisversion</strong> kann seit Version 1.1 ein kleines Werbebanner zeigen (unter der Brot-Galerie
   und dem Teig-Rechner). Dafür nutzen wir <strong>Unity LevelPlay</strong> mit dem Netzwerk ironSource Ads
   (Unity Technologies und verbundene Unternehmen). Im Onboarding, auf der Kaufseite und in Eingabe-Formularen
   gibt es keine Werbung. Mit <strong>Doughy Pro</strong> ist die App werbefrei: Das Werbe-SDK wird dann gar nicht
   gestartet, auch nicht nach dem Wiederherstellen eines Kaufs.</p>
-  <p><strong>Erst iOS fragt, dann startet die Werbung (seit Version 1.2):</strong> In der Gratisversion erscheint
+  <p><strong>Zuerst fragt iOS:</strong> In der Gratisversion erscheint
   direkt nach dem Onboarding der Systemdialog von iOS zum App-Tracking (App-Tracking-Transparenz, ATT), falls du
-  diese Frage für Doughy in iOS noch nicht beantwortet hast. Doughy stellt davor keine eigene Frage. Das Werbe-SDK startet
-  erst, nachdem du dort geantwortet hast. Nur wenn du „Erlauben“ tippst, darf die Werbe-ID (IDFA) genutzt und
-  zu deinen Interessen passende Werbung gezeigt werden. Lehnst du ab, steht der iOS-Schalter „Apps erlauben, Tracking
-  anzufordern“ auf Aus oder zeigt iOS keinen Dialog, bekommst du nur allgemeine, nicht personalisierte
-  Werbung. Unter Einstellungen &gt; Werbung kannst du passende Werbung zusätzlich abschalten; die Erlaubnis
-  selbst änderst oder widerrufst du jederzeit in den iOS-Einstellungen (Datenschutz &amp; Sicherheit &gt; Tracking,
-  der Knopf in Einstellungen &gt; Werbung führt direkt dorthin). Doughy übernimmt die Änderung beim nächsten
-  Öffnen.</p>
-  <p><strong>Verarbeitete Daten</strong> (durch Unity, nicht durch uns): Geräte- und Werbe-Kennungen (IDFA nur mit
-  ATT-Erlaubnis, sonst IDFV), Geräte- und Netzwerkinformationen (Modell, Betriebssystem, Sprache, ungefähre
-  Region aus der IP-Adresse), Interaktionen mit der Werbung (Einblendungen, Klicks) und technische
-  Leistungsdaten. Deine Inhalte aus Doughy (Starter, Fütterungen, Notizen, Fotos) werden <strong>nie</strong>
-  an Unity übertragen. Rechtsgrundlagen: für personalisierte Werbung deine Einwilligung (Art. 6 Abs. 1 lit. a
-  DSGVO, § 25 Abs. 1 TDDDG), widerrufbar in den iOS-Einstellungen; für allgemeine Werbung unser berechtigtes Interesse an der
+  diese Frage für Doughy in iOS noch nicht beantwortet hast. Doughy stellt davor keine eigene Frage. Vor deiner Antwort
+  startet das Werbe-SDK nicht.</p>
+  <p><strong>Europäischer Wirtschaftsraum, Großbritannien und Schweiz (ab Version 1.3): Werbung nur mit deiner
+  Einwilligung.</strong> Tippst du im iOS-Dialog auf „Erlauben“, fragt Doughy danach einmal selbst, ob es Werbung zeigen darf.
+  Erst wenn du auch dort Ja sagst, startet das Werbe-SDK. Sagst du an einer der beiden Stellen Nein, ist Tracking auf deinem
+  Gerät ausgeschaltet oder zeigt iOS keinen Dialog, dann startet das SDK nicht, es fließen keine Daten an Unity, und du siehst
+  keine Werbung. Die Gratisversion kann dann genauso viel, und Doughy fragt nach einem Nein nicht noch einmal. Hattest du passende
+  Werbung in einer früheren Version abgeschaltet, gilt das als Nein; dann erscheint auch der iOS-Dialog nicht.</p>
+  <p><strong>Widerruf:</strong> Deine Einwilligung kannst du jederzeit unter Einstellungen &gt; Werbung
+  (Schalter „Werbung zeigen“) oder über die Tracking-Erlaubnis in den iOS-Einstellungen für die Zukunft widerrufen. Das Banner
+  verschwindet sofort, ein bereits laufendes SDK erhält die Information, dass keine Einwilligung mehr besteht, und beim nächsten
+  Start der App wird es nicht mehr gestartet. Was bis dahin verarbeitet wurde, bleibt rechtmäßig.</p>
+  <p><strong>Woran Doughy das Gebiet erkennt:</strong> am Land deines App Stores und an der Region, die in iOS eingestellt ist.
+  Zeigt eines davon auf dieses Gebiet oder ist beides unbekannt, gilt die Regel. Geprüft wird das nur auf deinem Gerät; das
+  Store-Land und deine Antwort merkt sich Doughy dort und übermittelt beides nicht an uns.</p>
+  <p><strong>In allen anderen Ländern</strong> startet das Werbe-SDK nach deiner Antwort im iOS-Dialog. Nur
+  wenn du „Erlauben“ tippst, darf die Werbe-ID (IDFA) genutzt und zu deinen Interessen passende Werbung gezeigt werden,
+  sonst bekommst du allgemeine, nicht personalisierte Werbung. Passende Werbung kannst du unter Einstellungen &gt; Werbung
+  zusätzlich abschalten. Die Erlaubnis selbst änderst du in den iOS-Einstellungen (Datenschutz &amp; Sicherheit &gt; Tracking).
+  Doughy übernimmt die Änderung beim nächsten Öffnen.</p>
+  <p><strong>Ältere Versionen (1.1 und 1.2)</strong> kennen die eigene Frage in dieser Form nicht: Sie zeigen auch in Europa nach einem Nein allgemeine
+  Werbung und starten dafür das SDK. Mit der aktuellen Version gilt die Regel oben.</p>
+  <p><strong>Verarbeitete Daten</strong>, sobald das SDK läuft (durch Unity, nicht durch uns): Geräte- und Werbe-Kennungen (IDFA nur mit
+  ATT-Erlaubnis, dazu oder stattdessen die Hersteller-Kennung IDFV), Geräte- und Netzwerkinformationen (Modell, Betriebssystem, Sprache, ungefähre
+  Region aus der IP-Adresse), Interaktionen mit der Werbung (Einblendungen, Klicks) sowie
+  Leistungs- und Diagnosedaten des SDK. Einen Teil davon (Kennung, Leistungs- und Diagnosedaten) nutzt Unity auch,
+  um das SDK zu betreiben und auszuwerten. Deine Inhalte aus Doughy (Starter, Fütterungen, Notizen, Fotos) werden <strong>nie</strong>
+  an Unity übertragen. Rechtsgrundlage im Europäischen Wirtschaftsraum, in Großbritannien und der Schweiz ist ab Version 1.3 allein
+  deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG); in den übrigen Ländern für personalisierte Werbung
+  ebenfalls deine Einwilligung und für allgemeine Werbung unser berechtigtes Interesse an der
   Finanzierung der Gratisversion (Art. 6 Abs. 1 lit. f DSGVO). Unity kann Daten in Länder außerhalb der EU
   (u. a. USA, Israel) übermitteln; dafür gelten Angemessenheitsbeschlüsse bzw. EU-Standardvertragsklauseln.
   Datenschutzhinweise von Unity:
@@ -96,11 +114,13 @@
   <h2>3. Photos (bread gallery)</h2>
   <p>When you add a photo to a loaf, the camera or your photo library is used. Photos are stored
   <strong>only locally on your device</strong> and are <strong>never transmitted to us or to any third
-  party</strong>. Access requires your permission and can be revoked anytime in iOS Settings.</p>
+  party</strong>. Access requires your permission and can be revoked anytime in iOS Settings. A share card is
+  only added to your photo library if you choose "Save Image" in the share sheet.</p>
 
   <h2>4. Notifications (feeding reminders)</h2>
   <p>Feeding reminders are <strong>local notifications</strong>: they are scheduled and triggered directly on
-  your device — no push servers, no data transfer. You can revoke the permission anytime in iOS Settings.</p>
+  your device — no push servers, no data transfer. They contain your starter's name and, where shown, the picture of
+  your jar. The "Fed" and "In 2 hours" buttons also work only on your device. You can revoke the permission anytime in iOS Settings.</p>
 
   <h2>5. Subscriptions (Doughy Pro)</h2>
   <p>Purchases and subscriptions are processed entirely by <strong>Apple (In-App Purchase, StoreKit)</strong>;
@@ -109,26 +129,41 @@
   purchase data. Legal basis: Art. 6(1)(b) GDPR (performance of a contract).</p>
 
   <h2>6. Advertising in the free version</h2>
-  <p>Since version 1.1 the <strong>free version</strong> shows a small ad banner (below the bread gallery and the
+  <p>Since version 1.1 the <strong>free version</strong> can show a small ad banner (below the bread gallery and the
   dough calculator). It is served by <strong>Unity LevelPlay</strong> with the ironSource Ads network (Unity
   Technologies and its affiliates). There are no ads during onboarding, on the purchase screen or in input
   forms. With <strong>Doughy Pro</strong> the app is ad-free: the ad SDK is never started, including after you
   restore a purchase.</p>
-  <p><strong>iOS asks first, then ads start (since version 1.2):</strong> in the free version, the iOS App
+  <p><strong>iOS asks first:</strong> in the free version, the iOS App
   Tracking Transparency (ATT) system dialog appears right after onboarding, if you have
-  not yet answered that question for Doughy in iOS. Doughy shows no question of its own before it. The ad SDK starts only after you have answered
-  there. Only if you tap "Allow" may the advertising ID (IDFA) be used and ads matching your interests be shown.
-  If you decline, have turned off "Allow Apps to Request to Track" in iOS, or iOS shows no dialog, you get only
-  general, non-personalized ads. Under Settings &gt; Ads you can additionally switch off ads that match your
-  interests; the permission itself can be changed or withdrawn anytime in iOS Settings (Privacy &amp; Security &gt;
-  Tracking; the button under Settings &gt; Ads takes you there). Doughy applies the new setting when you next open
-  it.</p>
-  <p><strong>Data processed</strong> (by Unity, not by us): device and advertising identifiers (IDFA only with ATT
-  permission, otherwise IDFV), device and network information (model, operating system, language, approximate
-  region from the IP address), interactions with ads (impressions, clicks) and technical performance data. Your
-  Doughy content (starters, feedings, notes, photos) is <strong>never</strong> sent to Unity. Legal bases: for
-  personalized ads your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you can withdraw in iOS Settings; for
-  general ads our legitimate interest in funding the free version (Art. 6(1)(f) GDPR). Unity may transfer data to
+  not yet answered that question for Doughy in iOS. Doughy shows no question of its own before it. The ad SDK does not start
+  before you have answered.</p>
+  <p><strong>European Economic Area, United Kingdom and Switzerland (from version 1.3): ads only with your consent.</strong>
+  If you tap "Allow" in the iOS dialog, Doughy then asks once itself whether it may show ads. The ad SDK starts only if you
+  say yes there as well. If you say no in either place, if tracking is turned off on your device, or if iOS shows no dialog,
+  the SDK does not start, no data goes to Unity and you see no ads. The free version does just as much without them, and Doughy does
+  not ask again after a no. If you had switched off ads matching your interests in an earlier version, that counts as a no, and the iOS dialog does not appear either.</p>
+  <p><strong>Withdrawing consent:</strong> you can withdraw your consent for the future at any time under Settings &gt; Ads
+  ("Show ads" switch) or through the tracking permission in iOS Settings. The banner goes away at once, an SDK that is already
+  running is told that there is no consent any more, and it is not started the next time you open the app. Processing up to that
+  point remains lawful.</p>
+  <p><strong>How Doughy recognises the area:</strong> by the country of your App Store and the region set in iOS. If either
+  points to this area, or both are unknown, the rule applies. This is checked on your device only; Doughy remembers the store
+  country and your answer there and sends neither to us.</p>
+  <p><strong>In all other countries</strong> the ad SDK starts after your answer in the iOS dialog. Only if you tap "Allow" may
+  the advertising ID (IDFA) be used and ads matching your interests be shown; otherwise you get general, non-personalized ads.
+  Under Settings &gt; Ads you can additionally switch off ads that match your interests. The permission itself is changed in iOS
+  Settings (Privacy &amp; Security &gt; Tracking). Doughy applies the new setting when you next open it.</p>
+  <p><strong>Older versions (1.1 and 1.2)</strong> do not have this question in this form: in Europe, too, they show general ads after a no
+  and start the SDK for them. The rule above applies with the current version.</p>
+  <p><strong>Data processed</strong> once the SDK is running (by Unity, not by us): device and advertising identifiers (IDFA only with ATT
+  permission, in addition or instead the vendor identifier IDFV), device and network information (model, operating system, language, approximate
+  region from the IP address), interactions with ads (impressions, clicks) and performance and diagnostic
+  data of the SDK. Unity also uses part of it (identifier, performance and diagnostic data) to run and analyse the SDK. Your
+  Doughy content (starters, feedings, notes, photos) is <strong>never</strong> sent to Unity. In the European Economic Area, the
+  United Kingdom and Switzerland, the only legal basis from version 1.3 is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG);
+  in other countries it is likewise your consent for personalized ads and, for
+  general ads, our legitimate interest in funding the free version (Art. 6(1)(f) GDPR). Unity may transfer data to
   countries outside the EU (including the USA and Israel) on the basis of adequacy decisions or EU Standard
   Contractual Clauses. Unity's privacy notice:
   <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">unity.com/legal/game-player-and-app-user-privacy-policy</a>.</p>
@@ -145,7 +180,7 @@
   <h2>9. Changes</h2>
   <p>We may update this policy; the current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-12-19 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-25 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
