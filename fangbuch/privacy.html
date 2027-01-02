@@ -21,7 +21,7 @@
   <p>Fangbuch ist „privacy by design". Deine Fänge (Fischart, Gewässer, Maße, Fotos, Notizen)
   werden <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert (Apple SwiftData). Wir
   betreiben keine eigenen Server und übertragen diese Inhalte nicht an uns. Es ist <strong>kein Konto</strong>
-  erforderlich. Die Gratisversion zeigt ab Version 1.2 ein Werbebanner (Abschnitt 5); an den Werbepartner
+  erforderlich. Die Gratisversion kann seit Version 1.2 ein Werbebanner zeigen (Abschnitt 5); an den Werbepartner
   gehen dabei <strong>keine</strong> Fänge, Gewässer, Fotos oder Angler- und Vereinsangaben.</p>
 
   <h2>3. Kamera und Fotoauswahl (Fang-Fotos)</h2>
@@ -43,29 +43,45 @@
   <p><strong>Wo:</strong> ein Banner (320×50) am unteren Rand der Fangliste und der Statistik. Kein Banner im
   Onboarding, im Kauf-Fenster, beim Kauf, beim Erfassen eines Fangs, beim Export oder in den Einstellungen.
   Wer Fangbuch Pro abonniert hat (auch nach „Käufe wiederherstellen“), sieht keine Werbung; das Werbe-SDK
-  wird dann gar nicht gestartet.</p>
-  <p><strong>Wann:</strong> Gleich nach der Einführung, beim ersten Start der Gratisversion, fragt iOS, ob
-  Fangbuch dir folgen darf (App-Tracking-Transparenz). Das Werbe-SDK startet erst, wenn du im iOS-Dialog
-  geantwortet hast; vorher wird nichts an den Werbepartner gesendet. Zeigt iOS den Dialog nicht an (etwa weil die
-  App gerade nicht im Vordergrund war), bleibt das SDK aus, und iOS fragt beim nächsten Öffnen erneut; bis dahin
-  steht am Werbeplatz nur ein kurzer Hinweis mit dem Knopf „Weiter“, der dieselbe iOS-Frage stellt. Ob du ein
-  Abo hast, prüft Fangbuch dafür lokal auf deinem Gerät (StoreKit); mit Fangbuch Pro gibt es weder die Frage
-  noch Werbung. Erlaubst du das Tracking,
-  darf der Werbepartner die Werbe-ID (IDFA) für passendere Werbung nutzen; lehnst du ab, zeigt das Banner nur
-  nicht personalisierte Werbung. Ändern kannst du das jederzeit in iOS unter Einstellungen &gt; Datenschutz &amp;
-  Sicherheit &gt; Tracking; Fangbuch zeigt den aktuellen Stand unter Einstellungen &gt; „Werbung in der Gratisversion“.</p>
-  <p><strong>Welche Daten:</strong> eine Geräte-Kennung (die Werbe-ID/IDFA nur mit deiner Tracking-Erlaubnis,
-  sonst die Hersteller-Kennung IDFV), die IP-Adresse (zur groben Regionsbestimmung), Geräte- und Systemangaben,
-  Angaben zur Interaktion mit Anzeigen sowie Leistungs-, Absturz- und Diagnosedaten des SDK. Nach Angaben von Unity werden diese Daten nicht
-  mit deiner Identität verknüpft. Sie gehen an Unity/ironSource und können dabei in Länder außerhalb des EWR
-  (z. B. USA, Israel) übermittelt werden. Fangbuch nutzt keinen Standort; deine Fänge, Gewässer, Ausflüge,
+  wird dann gar nicht gestartet. Ob du ein Abo hast, prüft Fangbuch lokal auf deinem Gerät (StoreKit).</p>
+  <p><strong>Zuerst fragt iOS:</strong> Gleich nach der Einführung fragt iOS in der Gratisversion, ob Fangbuch dir
+  folgen darf (App-Tracking-Transparenz). Vor deiner Antwort startet das Werbe-SDK nicht, und an den Werbepartner geht
+  nichts. Zeigt iOS den Dialog nicht an (etwa weil die App gerade nicht im Vordergrund war), bleibt das SDK aus, und iOS
+  fragt beim nächsten Öffnen erneut.</p>
+  <p><strong>Im Europäischen Wirtschaftsraum, in Großbritannien und in der Schweiz (ab Version 1.5):</strong> Hier gibt
+  es Werbung nur mit deiner Einwilligung. Hast du das Tracking in iOS erlaubt, fragt dich Fangbuch danach noch selbst, ob
+  es ein Werbebanner zeigen darf. Nur wenn du beide Male zustimmst, startet das SDK. Sagst du an einer der beiden Stellen
+  Nein, startet es nicht, liest keine Kennung aus und überträgt nichts. Fangbuch fragt dann nicht erneut, der Werbeplatz
+  entfällt, und die Gratisversion kann genauso viel. Ob du in diesem Gebiet bist, erkennt Fangbuch auf dem Gerät am Land
+  deines App Stores (auch am zuletzt bekannten) und an der eingestellten Region. Eine der beiden Angaben genügt; ist keine
+  bekannt, gilt dieselbe Regel. Das zuletzt bekannte Store-Land und deine Antwort samt Zeitpunkt speichert Fangbuch nur auf
+  deinem Gerät.</p>
+  <p><strong>In allen anderen Ländern:</strong> Das SDK startet nach deiner Antwort im iOS-Dialog. Erlaubst du das
+  Tracking, darf der Werbepartner die Werbe-ID (IDFA) für passendere Werbung nutzen; lehnst du ab, zeigt das Banner nur
+  nicht personalisierte Werbung. Hat iOS den Dialog nicht gezeigt, steht am Werbeplatz bis zur Antwort nur ein kurzer
+  Hinweis mit dem Knopf „Weiter“, der dieselbe iOS-Frage stellt.</p>
+  <p><strong>Widerruf:</strong> jederzeit für die Zukunft. Hat dich Fangbuch selbst gefragt, schaltest du unter
+  Einstellungen &gt; „Werbung in der Gratisversion“ den Punkt „Werbebanner erlauben“ aus: Das Banner verschwindet sofort,
+  und ab dem nächsten Start läuft das SDK nicht mehr an. Dort kannst du es auch wieder einschalten. Die
+  Tracking-Erlaubnis änderst du in iOS unter Einstellungen &gt; Datenschutz &amp; Sicherheit &gt; Tracking; Fangbuch zeigt
+  den Stand an und führt dich dorthin.</p>
+  <p><strong>Welche Daten, wenn das SDK läuft:</strong> eine Geräte-Kennung (die Werbe-ID/IDFA nur mit deiner
+  Tracking-Erlaubnis, sonst die Hersteller-Kennung IDFV), die IP-Adresse (zur groben Regionsbestimmung), Geräte- und
+  Systemangaben, Angaben zur Interaktion mit Anzeigen sowie Leistungs-, Absturz- und Diagnosedaten des SDK. Sie dienen dazu,
+  Werbung auszuwählen, auszuliefern und abzurechnen sowie das SDK zu betreiben und auszuwerten. Nach Angaben von Unity werden
+  diese Daten nicht mit deiner Identität verknüpft. Sie gehen an Unity/ironSource und können dabei in Länder außerhalb des
+  EWR (z. B. USA, Israel) übermittelt werden. Fangbuch nutzt keinen Standort; deine Fänge, Gewässer, Ausflüge,
   Regeln, Fotos sowie Name, Verein und Mitgliedsnummer werden nie an das SDK übergeben.</p>
-  <p><strong>Zweck und Rechtsgrundlage:</strong> Finanzierung der Gratisversion durch Werbung. Personalisierte
-  Werbung mit Werbe-ID nur mit deiner Einwilligung über den iOS-Dialog (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1
-  TDDDG); widerrufbar wie oben beschrieben. Nicht personalisierte Werbung ohne Werbe-ID beruht auf unserem
-  berechtigten Interesse, die Gratisversion zu finanzieren (Art. 6 Abs. 1 lit. f DSGVO, § 25 Abs. 2 Nr. 2 TDDDG);
-  dem kannst du nach Art. 21 DSGVO widersprechen, per E-Mail an uns oder einfach mit Fangbuch Pro, das ganz ohne
-  Werbung und ohne Werbe-SDK auskommt.</p>
+  <p><strong>Zweck und Rechtsgrundlage:</strong> Finanzierung der Gratisversion durch Werbung. Im Europäischen
+  Wirtschaftsraum, in Großbritannien und in der Schweiz beruht sie auf deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO,
+  § 25 Abs. 1 TDDDG und die entsprechenden Vorschriften in Großbritannien und der Schweiz). In den übrigen Ländern gilt das
+  für personalisierte Werbung mit Werbe-ID ebenso; nicht personalisierte Werbung beruht dort auf unserem berechtigten
+  Interesse, die Gratisversion zu finanzieren (Art. 6 Abs. 1 lit. f DSGVO); dem kannst du nach Art. 21 DSGVO
+  widersprechen. Mit Fangbuch Pro läuft in keinem Land
+  Werbung.</p>
+  <p><strong>Frühere Versionen (1.2 bis 1.4):</strong> Sie stellen diese eigene Frage noch nicht. Sie können auch nach einem Nein
+  in iOS nicht personalisierte Werbung zeigen und übertragen dafür Gerätedaten ohne Werbe-ID. Für den Europäischen
+  Wirtschaftsraum, Großbritannien und die Schweiz gilt die oben beschriebene Regel ab dem Update auf 1.5.</p>
   <p><strong>Mehr dazu:</strong> <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Datenschutzhinweise von Unity</a>.</p>
   <p>Eine eigene Analyse oder ein eigenes Tracking durch uns gibt es nicht.</p>
   <p><strong>Bewertungsfrage:</strong> Nach einigen neu eingetragenen Fängen bittet Fangbuch selten (höchstens
@@ -74,6 +90,8 @@
 
   <h2>6. Deine Rechte</h2>
   <p>Du hast nach DSGVO Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit.
+  Deine Einwilligung in Werbung kannst du jederzeit widerrufen, einer Verarbeitung aus berechtigtem Interesse
+  widersprechen (beides Abschnitt 5) und dich bei einer Datenschutz-Aufsichtsbehörde beschweren.
   Da deine Inhalte lokal liegen, kannst du sie jederzeit selbst löschen (Daten in der App entfernen oder die
   App deinstallieren). Für alle weiteren Anliegen kontaktiere uns unter der oben genannten E-Mail.</p>
 
@@ -94,7 +112,7 @@
   <h2>2. Principle: your data stays on your device</h2>
   <p>Fangbuch is privacy by design. Your catches (species, waters, measurements, photos, notes) are stored
   <strong>only locally on your device</strong> (Apple SwiftData). We run no servers of our own and do not
-  transmit this content to us. <strong>No account</strong> is required. From version 1.2 the free version shows an
+  transmit this content to us. <strong>No account</strong> is required. Since version 1.2 the free version can show an
   ad banner (section 5); <strong>no</strong> catches, waters, photos or angler/club details are passed to the ad partner.</p>
 
   <h2>3. Camera and photo picker (catch photos)</h2>
@@ -115,28 +133,42 @@
   service. The only ad network switched on is “ironSource Ads”.</p>
   <p><strong>Where:</strong> one banner (320×50) at the bottom of the catch list and the statistics. No banner in
   onboarding, on the unlock screen, during a purchase, while logging a catch, during export or in Settings.
-  Fangbuch Pro subscribers (also after “Restore purchases”) see no ads; the ad SDK is not started at all.</p>
-  <p><strong>When:</strong> right after the introduction, on the first launch of the free version, iOS asks
-  whether Fangbuch may track you (App Tracking Transparency). The ad SDK starts only once you have answered the
-  iOS prompt; nothing is sent to the ad partner before that. If iOS does not display the prompt (for example
-  because the app was not in the foreground), the SDK stays off and iOS asks again the next time you open the app;
-  until then the banner space only shows a short note with a “Continue” button that triggers the same iOS
-  prompt. Fangbuch checks whether you have a subscription locally on your device (StoreKit); with Fangbuch Pro
-  there is neither the prompt nor any ads. If you allow tracking,
+  Fangbuch Pro subscribers (also after “Restore purchases”) see no ads; the ad SDK is not started at all. Fangbuch
+  checks whether you have a subscription locally on your device (StoreKit).</p>
+  <p><strong>iOS asks first:</strong> right after the introduction, iOS asks in the free version whether Fangbuch may
+  track you (App Tracking Transparency). Before you answer, the ad SDK does not start and nothing is sent to the ad
+  partner. If iOS does not display the prompt (for example because the app was not in the foreground), the SDK stays off
+  and iOS asks again the next time you open the app.</p>
+  <p><strong>In the European Economic Area, the United Kingdom and Switzerland (from version 1.5):</strong> here there
+  are ads only with your consent. If you allowed tracking in iOS, Fangbuch then asks you itself whether it may show an ad
+  banner. The SDK starts only if you agree both times. If you say no to either, it does not start, reads no identifier and
+  transmits nothing. Fangbuch does not ask again, there is no ad space, and the free version does just as much. Fangbuch
+  works out on the device whether you are in this area, from the country of your App Store (including the last known one)
+  and the region set on the device. Either one is enough; if neither is known, the same rule applies. Fangbuch stores the
+  last known store country and your answer with its time only on your device.</p>
+  <p><strong>In all other countries:</strong> the SDK starts after your answer in the iOS prompt. If you allow tracking,
   the ad partner may use the advertising ID (IDFA) for more relevant ads; if you decline, the banner shows
-  non-personalised ads only. You can change this anytime in iOS under Settings &gt; Privacy &amp; Security &gt;
-  Tracking; Fangbuch shows the current state under Settings &gt; “Ads in the free version”.</p>
-  <p><strong>Which data:</strong> a device identifier (the advertising ID/IDFA only with your tracking permission,
-  otherwise the vendor identifier IDFV), the IP address (for a rough region), device and system details, data
-  about your interaction with ads and SDK performance, crash and diagnostic data. According to Unity this data is not linked to your
+  non-personalised ads only. If iOS did not display the prompt, the banner space only shows a short note until you answer,
+  with a “Continue” button that triggers the same iOS prompt.</p>
+  <p><strong>Withdrawing consent:</strong> at any time, for the future. If Fangbuch asked you itself, turn off “Allow ad
+  banner” under Settings &gt; “Ads in the free version”: the banner disappears at once, and from the next launch the SDK no
+  longer starts. You can turn it back on there too. You change the tracking permission in iOS under Settings &gt; Privacy
+  &amp; Security &gt; Tracking; Fangbuch shows the current state and takes you there.</p>
+  <p><strong>Which data, when the SDK runs:</strong> a device identifier (the advertising ID/IDFA only with your tracking
+  permission, otherwise the vendor identifier IDFV), the IP address (for a rough region), device and system details, data
+  about your interaction with ads and SDK performance, crash and diagnostic data. It is used to choose, deliver and bill
+  ads and to run and evaluate the SDK. According to Unity this data is not linked to your
   identity. It goes to Unity/ironSource and may be transferred to countries outside the EEA (e.g. the USA, Israel).
   Fangbuch does not use your location; your catches, waters, trips, rules, photos and your name, club and member
   number are never passed to the SDK.</p>
-  <p><strong>Purpose and legal basis:</strong> funding the free version through advertising. Personalised ads
-  using the advertising ID only with your consent via the iOS prompt (Art. 6(1)(a) GDPR, § 25(1) TDDDG, German
-  ePrivacy rules), which you can withdraw as described above. Non-personalised ads without the advertising ID are
-  based on our legitimate interest in funding the free version (Art. 6(1)(f) GDPR, § 25(2) no. 2 TDDDG); you can
-  object under Art. 21 GDPR by emailing us, or simply use Fangbuch Pro, which has no ads and no ad SDK at all.</p>
+  <p><strong>Purpose and legal basis:</strong> funding the free version through advertising. In the European Economic
+  Area, the United Kingdom and Switzerland it is based on your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG, German ePrivacy
+  rules, and the corresponding rules in the UK and Switzerland). In other countries the same applies to personalised ads
+  using the advertising ID; non-personalised ads are based there on our legitimate interest in funding the free version
+  (Art. 6(1)(f) GDPR), to which you can object under Art. 21 GDPR. With Fangbuch Pro there are no ads in any country.</p>
+  <p><strong>Earlier versions (1.2 to 1.4):</strong> they do not ask this question of their own yet. Even after a no in
+  iOS they can show non-personalised ads and transmit device data without the advertising ID for them. For the European
+  Economic Area, the United Kingdom and Switzerland, the rule described above applies from the update to 1.5.</p>
   <p><strong>More:</strong> <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity privacy policy</a>.</p>
   <p>We run no analytics or tracking of our own.</p>
   <p><strong>Rating request:</strong> after you have logged a few new catches, Fangbuch occasionally (at most once
@@ -144,7 +176,9 @@
   you have newly logged and when it last asked; the rating itself goes to Apple only.</p>
 
   <h2>6. Your rights</h2>
-  <p>Under the GDPR you have rights to access, rectification, erasure, restriction and portability. As your
+  <p>Under the GDPR you have rights to access, rectification, erasure, restriction and portability. You can
+  withdraw your consent to ads at any time, object to processing based on legitimate interest (both section 5) and
+  complain to a data protection supervisory authority. As your
   content is local, you can delete it anytime (remove data in the app or uninstall it). For anything else,
   contact us at the email above.</p>
 
@@ -154,7 +188,7 @@
   <h2>8. Changes</h2>
   <p>We may update this policy; the current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-12-19 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-26 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
