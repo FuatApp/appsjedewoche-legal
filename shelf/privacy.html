@@ -21,7 +21,8 @@
   <p>Shelf ist „privacy by design". Deine Lese-Daten (Bücher, Lese-Sessions, Bewertungen, Fortschritt)
   werden <strong>ausschließlich lokal auf deinem Gerät</strong> gespeichert (Apple SwiftData). Wir
   betreiben keine eigenen Server und übertragen diese Inhalte nicht an uns. Es ist <strong>kein Konto</strong>
-  erforderlich. Einzige Ausnahme von diesem Grundsatz ist die Werbung in der kostenlosen Version (Abschnitt 6).</p>
+  erforderlich. Einzige Ausnahme von diesem Grundsatz ist die Werbung in der kostenlosen Version (Abschnitt 6). Auch deine Antwort auf
+  Shelfs eigene Werbefrage liegt mit dem Zeitpunkt nur auf dem Gerät.</p>
 
   <h2>3. Kamera (Barcode-Scan)</h2>
   <p>Wenn du ein Buch per Barcode hinzufügst, wird die Kamera genutzt, um den Code <strong>direkt auf dem
@@ -38,31 +39,45 @@
   geräteinternen geteilten Speicher (App Group). Diese Daten verlassen das Gerät nicht.</p>
 
   <h2>6. Werbung in der kostenlosen Version</h2>
-  <p>Seit Version 1.1 zeigt die kostenlose Version von Shelf ein kleines Werbebanner (unten in Bibliothek und
+  <p>Die kostenlose Version von Shelf kann ein kleines Werbebanner zeigen (unten in Bibliothek und
   Statistik). Dafür nutzen wir das SDK <strong>Unity LevelPlay</strong> (Anbieter: ironSource Mobile Ltd.,
   ein Unternehmen von Unity Technologies; Netzwerk: ironSource Ads). <strong>Shelf Pro ist werbefrei</strong>:
-  Bei einem aktiven Abo – auch nach „Käufe wiederherstellen“ – wird das Werbe-SDK gar nicht gestartet.</p>
+  Bei einem aktiven Abo, auch nach „Käufe wiederherstellen“, wird das Werbe-SDK gar nicht gestartet.</p>
   <ul>
-    <li><strong>Erst erklären, dann iOS fragen lassen:</strong> Bevor das SDK startet, steht am Werbeplatz ein kurzer
-        Hinweis zur Werbung mit einem einzigen Knopf („Weiter“). Danach fragt iOS selbst nach der Tracking-Erlaubnis
-        (App-Tracking-Transparenz), sofern iOS dich dazu noch nicht gefragt hat. Shelf stellt dazu keine eigene
-        Ja/Nein-Frage. Personalisierte Werbung gibt es nur, wenn du im iOS-Dialog „Erlauben“ wählst; sonst zeigt
-        das Banner ausschließlich allgemeine, nicht personalisierte Anzeigen.</li>
-    <li><strong>Welche Daten:</strong> Zur Auslieferung und Abrechnung verarbeitet Unity LevelPlay Geräte- und
-        Werbedaten: IP-Adresse, Gerätetyp und Betriebssystem, Sprache, die werbebezogene Geräte-ID (IDFV; die
-        Werbe-ID IDFA nur mit deiner Tracking-Erlaubnis), eine aus der IP-Adresse abgeleitete grobe Region (Land bzw.
+    <li><strong>Zuerst fragt iOS:</strong> Direkt nach der Einführung fragt iOS nach der Tracking-Erlaubnis
+        (App-Tracking-Transparenz), sofern iOS dich dazu noch nicht gefragt hat. Vor deiner Antwort startet kein
+        Werbe-SDK.</li>
+    <li><strong>Im Europäischen Wirtschaftsraum, in Großbritannien und in der Schweiz (ab Version 1.2):</strong> Hier gibt
+        es Werbung nur mit deiner Einwilligung. Hast du das Tracking in iOS erlaubt, legt dir Shelf noch einen eigenen
+        Zettel vor und fragt, ob es Werbung zeigen darf. Nur wenn du beide Male zustimmst, startet das SDK. Bei einem Nein
+        an einer der beiden Stellen (oder wenn du den Zettel schließt) startet es nicht, liest keine Kennung aus und
+        überträgt nichts an Unity. Shelf fragt danach nicht erneut, und die kostenlose Version behält ihren vollen Umfang.
+        Ob du in diesem Gebiet bist, liest Shelf auf dem Gerät am Land deines App Stores und an der eingestellten Region
+        ab. Eine der beiden Angaben genügt; ist keine bekannt, gilt dieselbe Regel.</li>
+    <li><strong>In allen anderen Ländern:</strong> Nach der Antwort im iOS-Dialog startet das SDK. Personalisierte Werbung
+        gibt es nur, wenn du dort „Erlauben“ wählst; sonst zeigt das Banner allgemeine, nicht personalisierte
+        Anzeigen.</li>
+    <li><strong>Welche Daten, wenn das SDK läuft:</strong> Zur Auslieferung und Abrechnung der Werbung sowie zum Betrieb und zur Auswertung des SDK verarbeitet Unity LevelPlay
+        Geräte- und Werbedaten: IP-Adresse, Gerätetyp und Betriebssystem, Sprache, eine Geräte-Kennung des Anbieters (IDFV;
+        die Werbe-ID IDFA nur mit deiner Tracking-Erlaubnis), eine aus der IP-Adresse abgeleitete grobe Region (Land bzw.
         Region, kein genauer Standort), Interaktionen mit Anzeigen (Einblendung, Klick), Leistungsdaten sowie
         Absturz- und Diagnosedaten des Werbe-SDK. Deine Lese-Daten (Bücher, Sessions, Bewertungen) werden
         <strong>nicht</strong> übertragen.</li>
-    <li><strong>Rechtsgrundlage:</strong> Personalisierte Werbung nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a
-        DSGVO, § 25 Abs. 1 TDDDG). Allgemeine, nicht personalisierte Werbung zur Finanzierung der kostenlosen
-        Version auf Grundlage unseres berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO, § 25 Abs. 2 Nr. 2 TDDDG);
-        dieser Verarbeitung kannst du nach Art. 21 DSGVO widersprechen. Mit Shelf Pro entfällt sie ganz.</li>
-    <li><strong>Widerruf:</strong> Die Tracking-Erlaubnis verwaltet iOS: Einstellungen &gt; Datenschutz &amp; Sicherheit
-        &gt; Tracking. In Shelf zeigt Einstellungen &gt; Werbung den aktuellen Stand und führt mit einem Knopf direkt
-        dorthin. Ein Widerruf wirkt, sobald du zu Shelf zurückkehrst. Mit Shelf Pro entfällt die Werbung ganz.</li>
-    <li><strong>Drittlandübermittlung:</strong> Unity kann Daten in die USA übermitteln; Grundlage sind die
-        EU-Standardvertragsklauseln bzw. das EU-US Data Privacy Framework. Details:
+    <li><strong>Rechtsgrundlage:</strong> Im Europäischen Wirtschaftsraum, in Großbritannien und in der Schweiz deine
+        Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG und die entsprechenden Vorschriften in Großbritannien
+        und der Schweiz). In den übrigen Ländern für personalisierte Werbung ebenfalls deine Einwilligung, für allgemeine
+        Anzeigen unser berechtigtes Interesse, die kostenlose Version zu finanzieren (Art. 6 Abs. 1 lit. f DSGVO); dem
+        kannst du nach Art. 21 DSGVO widersprechen. Mit Shelf Pro läuft in keinem Land Werbung.</li>
+    <li><strong>Frühere Versionen (bis 1.1):</strong> Dort gibt es diese eigene Frage noch nicht. Sie können auch nach einem Nein
+        in iOS allgemeine, nicht personalisierte Anzeigen zeigen und übertragen dafür Gerätedaten ohne Werbe-ID. Mit dem Update auf
+        1.2 gilt die Regel für den Europäischen Wirtschaftsraum, Großbritannien und die Schweiz.</li>
+    <li><strong>Widerruf:</strong> jederzeit für die Zukunft. Unter Einstellungen &gt; Werbung schaltest du „Banner in der
+        Gratisversion“ aus: Das Banner verschwindet sofort, und ab dem nächsten Start läuft das SDK nicht mehr an. Dort
+        kannst du es auch wieder einschalten. Die Tracking-Erlaubnis verwaltet iOS unter Einstellungen &gt; Datenschutz
+        &amp; Sicherheit &gt; Tracking; Shelf zeigt den Stand an und führt dich mit einem Knopf in die iOS-Einstellungen.</li>
+    <li><strong>Drittlandübermittlung:</strong> Unity kann Daten in die USA und nach Israel übermitteln. Grundlage sind
+        für die USA die EU-Standardvertragsklauseln bzw. das EU-US Data Privacy Framework, für Israel der
+        Angemessenheitsbeschluss der EU-Kommission. Details:
         <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Datenschutzerklärung von Unity</a>.</li>
   </ul>
   <p>Darüber hinaus enthält Shelf keine Analyse-Werkzeuge.</p>
@@ -90,7 +105,8 @@
   <p>Shelf is privacy by design. Your reading data (books, sessions, ratings, progress) is stored
   <strong>only locally on your device</strong> (Apple SwiftData). We run no servers of our own and do not
   transmit this content to us. <strong>No account</strong> is required. The only exception to this principle is
-  advertising in the free version (section 6).</p>
+  advertising in the free version (section 6). Your answer to Shelf’s own ad question, with its time, is also kept only
+  on the device.</p>
 
   <h2>3. Camera (barcode scanning)</h2>
   <p>When you add a book by barcode, the camera is used to read the code <strong>entirely on device</strong>.
@@ -107,30 +123,40 @@
   container (App Group). This data never leaves your device.</p>
 
   <h2>6. Advertising in the free version</h2>
-  <p>Since version 1.1 the free version of Shelf shows a small banner ad (at the bottom of Library and Stats).
+  <p>The free version of Shelf can show a small banner ad (at the bottom of Library and Stats).
   It uses the <strong>Unity LevelPlay</strong> SDK (provider: ironSource Mobile Ltd., a Unity Technologies
-  company; network: ironSource Ads). <strong>Shelf Pro is ad-free</strong>: with an active subscription –
-  including after “Restore purchases” – the ad SDK is never started.</p>
+  company; network: ironSource Ads). <strong>Shelf Pro is ad-free</strong>: with an active subscription,
+  including after “Restore purchases”, the ad SDK is never started.</p>
   <ul>
-    <li><strong>A short note, then iOS asks:</strong> before the SDK starts, the ad space shows a short note about
-        the ads with a single button (“Continue”). After that, iOS itself asks for tracking permission (App Tracking
-        Transparency) if it has not asked you yet. Shelf asks no yes/no question of its own. Personalized ads are
-        shown only if you choose “Allow” in the iOS dialog; otherwise the banner shows generic, non-personalized
-        ads only.</li>
-    <li><strong>What data:</strong> to deliver and bill ads, Unity LevelPlay processes device and advertising data:
-        IP address, device type and OS, language, the vendor device ID (IDFV; the advertising ID IDFA only with
-        your tracking permission), a coarse region derived from the IP address (country or region, never a precise
-        location), ad interactions (impression, click), performance data and crash and diagnostic data of the ad
+    <li><strong>iOS asks first:</strong> right after the introduction, iOS asks for tracking permission (App Tracking
+        Transparency) if it has not asked you yet. No ad SDK starts before your answer.</li>
+    <li><strong>In the European Economic Area, the United Kingdom and Switzerland (from version 1.2):</strong> there are
+        ads only with your consent. If you allowed tracking in iOS, Shelf shows you a slip of its own and asks whether it
+        may show ads. The SDK starts only if you agree both times. If you say no to either (or close the slip), it does not
+        start, reads no identifier and sends nothing to Unity. Shelf does not ask again, and the free version keeps
+        everything it offers. Shelf works out on the device whether you are in this area, from the country of your App
+        Store and the region set on the device. Either one is enough; if neither is known, the same rule applies.</li>
+    <li><strong>In all other countries:</strong> the SDK starts after your answer in the iOS dialog. Personalized ads are
+        shown only if you choose “Allow” there; otherwise the banner shows generic, non-personalized ads.</li>
+    <li><strong>What data, when the SDK runs:</strong> to deliver and bill ads and to run and analyze the SDK, Unity LevelPlay processes device and
+        advertising data: IP address, device type and OS, language, the vendor device ID (IDFV; the advertising ID IDFA
+        only with your tracking permission), a coarse region derived from the IP address (country or region, never a
+        precise location), ad interactions (impression, click), performance data and crash and diagnostic data of the ad
         SDK. Your reading data (books, sessions, ratings) is <strong>not</strong> transmitted.</li>
-    <li><strong>Legal basis:</strong> personalized ads only with your consent (Art. 6(1)(a) GDPR, § 25(1) TDDDG).
-        Generic, non-personalized ads that fund the free version are based on our legitimate interest
-        (Art. 6(1)(f) GDPR, § 25(2) no. 2 TDDDG); you may object to this under Art. 21 GDPR. Shelf Pro removes it
-        entirely.</li>
-    <li><strong>Opt-out:</strong> iOS manages tracking permission: Settings &gt; Privacy &amp; Security &gt; Tracking.
-        In Shelf, Settings &gt; Ads shows the current status and a button that takes you straight there. A change
-        applies as soon as you return to Shelf. Shelf Pro removes ads entirely.</li>
-    <li><strong>Transfers outside the EU:</strong> Unity may transfer data to the USA based on the EU Standard
-        Contractual Clauses or the EU-US Data Privacy Framework. Details:
+    <li><strong>Legal basis:</strong> in the European Economic Area, the United Kingdom and Switzerland, your consent
+        (Art. 6(1)(a) GDPR, § 25(1) TDDDG and the corresponding rules in the UK and Switzerland). In other countries,
+        personalized ads are also based on your consent, and generic ads on our legitimate interest in funding the free
+        version (Art. 6(1)(f) GDPR); you may object to this under Art. 21 GDPR. Shelf Pro runs no ads in any country.</li>
+    <li><strong>Earlier versions (up to 1.1):</strong> They do not ask this question of their own yet. Even after a no in iOS they
+        can show general, non-personalised ads and send device data without the advertising ID for them. With the update to 1.2 the
+        rule for the European Economic Area, the United Kingdom and Switzerland applies.</li>
+    <li><strong>Withdrawing consent:</strong> at any time, for the future. Under Settings &gt; Ads, switch off “Banner in
+        the free version”: the banner disappears at once, and from the next launch the SDK no longer starts. You can switch
+        it back on there too. iOS manages tracking permission under Settings &gt; Privacy &amp; Security &gt; Tracking;
+        Shelf shows the status and has a button that takes you to iOS Settings.</li>
+    <li><strong>Transfers outside the EU:</strong> Unity may transfer data to the USA, based on the EU Standard
+        Contractual Clauses or the EU-US Data Privacy Framework, and to Israel, based on the EU Commission’s adequacy
+        decision. Details:
         <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Unity privacy policy</a>.</li>
   </ul>
   <p>Beyond that, Shelf contains no analytics tools.</p>
@@ -146,7 +172,7 @@
   <h2>9. Changes</h2>
   <p>We may update this policy; the current version is always available at this address.</p>
 
-  <footer>Effective / Stand: 2026-12-16 · © AppsJedeWoche</footer>
+  <footer>Effective / Stand: 2026-12-25 · © AppsJedeWoche</footer>
 </div>
 </body>
 </html>
